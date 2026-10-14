@@ -42,6 +42,7 @@
 | A-036 | [产品工程根迁入项目 workspace](A-036-product-workspace-root-migration.md) | build-engineer-windows-qt | T-040、H-018 | 0.1 | draft | D-016 confirmed；三 preset clean configure/build 通过，T-041/T-042 尚未执行，根 GitHub Actions 入口按决定暂时停用 |
 | A-037 | [T-041 迁移后独立工程回归与路径隔离证据](A-037-t041-post-migration-independent-regression.md) | tester-cpp-qt | T-041 | 0.1 | draft | 三 preset 最终各 166/166、0 skip 且路径隔离通过；保留一次 Debug 取消恢复瞬态失败，产品效果/自然度/真实 VFR/正式性能仍 deferred/not-evaluated |
 | A-038 | [T-042 迁移后个人未签名交付验证](A-038-t042-post-migration-personal-unsigned-delivery.md) | release-engineer-windows | T-042 | 0.1 | draft | 新 workspace 双次确定性重建及 TIGER 完整交付链通过；仅当前 SAC=0 个人范围，不含 SAC/WDAC、产品效果或生产发布结论 |
+| A-039 | [当前电脑从干净目录重建与验证路线](A-039-clean-machine-reproduction-route.md) | project-manager | T-043、T-044、T-045 | 0.3 | draft | T-045 由用户手动执行、助手协助并记录；当前 Qt 双配置 SDK 构建未完成，工具版本差异、SDK 消费基线及独立仓库入口关卡待核对 |
 
 ## 正文元信息样式（不是真实成果）
 
