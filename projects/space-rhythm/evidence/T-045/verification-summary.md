@@ -1,7 +1,7 @@
 # 用户手动完整复现过程记录
 
 - 任务：T-045；当前状态 `in_progress`。
-- 起始记录日期：2026-10-14；最近更新：2026-10-19。
+- 起始记录日期：2026-10-14；最近更新：2026-10-21。
 - 记录成员：project-manager；安装、编译、产品测试与部署执行人是本会话用户。
 - OPC 分支：`feature/space-rhythm/t-045-manual-reproduction`；目标为 `project/space-rhythm`。
 - 起始目标提交：`e0333e4ee9fffdb7c35095831b34ea4a9025c05c`；创建分支前已 fetch 并核对远程一致。
@@ -10,15 +10,19 @@
 
 用户手动执行本轮复现，助手提供分步命令、解释参数、分析日志、进行必要只读核对并记录。阶段通过绑定本轮实际输入、命令、返回码和结果；历史 T-041/T-042 的 PASS 作为对照，不替代本轮运行。
 
+## 当前排障约定
+
+2026-10-21 用户明确要求“暂时不用保持版本的一致，单纯的解问题”。当前优先解决实际配置和编译错误，使用本机已安装且满足项目实际兼容性要求的工具，不再将对齐历史 vcpkg tag、编译器补丁号或 Qt 二进制哈希作为当前排障的前置，也不要求为此额外安装独立固定版本 vcpkg。用户继续手动执行，助手继续协助诊断与记录；尚未执行的测试不记为通过。下文截至 2026-10-19 的固定版本路线和来源对照保留为历史参考，当前操作采用本节及下方 2026-10-21 的恢复命令。
+
 ## 阶段进展
 
 | 阶段 | 截至本次记录的事实 | 下一步 |
 |---|---|---|
 | R0 固定源码 | T-044 已完成 clone 和固定 checkout，2026-10-14 再次读取 HEAD 与工作树相符；独立仓库入口审计适配尚待处理 | R4/R6 前闭合旧路径及旧 OPC 提交检查 |
 | R1 开发环境 | 用户已安装 Build Tools 并开始 Qt 构建；当前 Qt cache 的工具输入与历史基线有差异 | 保存实际版本、源码归档来源及新 SDK 验收所需输入 |
-| R2 Qt SDK | 2026-10-19 用户报告已完成编译和安装；安装目录四个主要模块的八个双配置 DLL 均存在且版本为 6.11.2，配置文件与安装清单已生成 | 用户执行双配置消费 smoke；补齐来源证据并核对新 SDK 消费基线 |
-| R3 依赖冷构建 | 本轮尚无依赖冷构建通过记录 | SDK 消费基线核对后准备固定 vcpkg |
-| R4 三套工程回归 | 本轮尚无结果，`D:\space-rhythm\out` 尚不存在 | 依赖就绪且入口适配通过后，由用户执行三套回归 |
+| R2 Qt SDK | 2026-10-19 用户报告已完成编译和安装；安装目录四个主要模块的八个双配置 DLL 均存在且版本为 6.11.2，配置文件与安装清单已生成 | 当前直接使用现有 SDK 排障；使用测试和来源记录后续按实际执行补充 |
+| R3 依赖构建 | 2026-10-19 Release configure 因三个输入变量为空而失败；2026-10-21 已确认 VS 自带 vcpkg 和工具链可用，用户暂不要求历史版本一致 | 直接使用 VS 自带 vcpkg，在同一 CMD 初始化环境后重新配置 |
+| R4 三套工程回归 | 本轮尚无测试结果；产品 `out` 下已存在失败配置留下的 Release cache | 依赖就绪且入口适配通过后，由用户执行三套回归 |
 | R5 双次组包 | 本轮尚无结果 | 使用同一本轮输入生成并比较两次包 |
 | R6 个人交付验证 | 本轮尚无结果 | 验证安装、首启、工作流、修复、回滚、卸载与数据保留 |
 | R7 汇总 | 正在保存起始状态和既有失败处理 | 按阶段补齐结果，完成后交用户确认 |
@@ -295,7 +299,199 @@ SPACE_RHYTHM_CHECKPOINT event-loop-ok
 
 保留配置、双配置编译/安装、部署、PE 检查、运行的完整输出和返回码；这仅验证小型 QML/Multimedia 对象构造及事件循环，不是媒体解码、产品效果或整条产品回归通过。验证完成后关闭这个测试 CMD，避免临时 `QT_QPA_PLATFORM` 等环境设置影响后续手动操作。该手动步骤尚未执行，R2 保持进行中，下一阶段 R3 仍以前述 SDK 验收与消费基线核对为前置。
 
-## 后续关卡与记录要求
+## 项目源码的手动编译入口
+
+2026-10-19 用户询问源码编译方法，按当前阶段解释为 `D:\space-rhythm` 的产品源码。以下为用户手动执行的目标流程，已发生的 configure 失败按下方小节保存；进入完整产品 configure/build 验收前仍须完成上面的双配置 Qt smoke、源码归档核验及本轮 SDK 输入基线登记。目录准备和固定 vcpkg 获取可提前进行，不由这些准备动作认定 R2/R3 通过。
+
+静态核对得到：
+
+- 产品根 `CMakeLists.txt` 和 preset 均要求 CMake 3.31 或更新版本。Qt 构建 cache 使用的 3.29.1 不满足产品要求；本机 Build Tools 自带的 `cmake.exe` 文件版本为 `3.31.6-msvc6`，可通过下面的 PATH 显式选择。
+- 产品使用 Ninja 单配置生成器，Debug、Release、RelWithDebInfo 由三个 preset 分别配置，各有独立构建目录。Qt SDK 由 `QT_ROOT` 指定，vcpkg 只构建非 Qt 依赖。
+- `C:\sr\tools\vcpkg-2026.07.29\vcpkg.exe` 和产品 `out\vcpkg_installed` 在本次检查时不存在，尚需取得固定 vcpkg 并首次冷构建依赖。当前 preset 已启用 `media;audio-analysis;video-analysis`。
+- 根目录现有 `docs\windows-build.md` 支持初始化 x64 环境后直接使用 CMake presets。封装脚本 `Invoke-ProjectBuild.ps1` 仍固定 T-013 的三个旧 Qt 哈希和精确 `cl 19.44.35228`；本轮为新哈希及 `19.44.35229`，直接调用该封装会被既有校验拒绝。来源、版本、ABI 与新输入基线须独立闭合，原生 preset 编译成功也不代替封装入口和后续旧路径审计的适配验收。
+
+在新的 CMD 中初始化环境并选用满足要求的 CMake：
+
+```bat
+set "T045_VSROOT=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools"
+set "VSLANG=1033"
+call "%T045_VSROOT%\VC\Auxiliary\Build\vcvarsall.bat" x64 10.0.22621.0
+echo %ERRORLEVEL%
+set "QT_ROOT=D:\qt6112\output"
+set "VCPKG_ROOT=C:\sr\tools\vcpkg-2026.07.29"
+set "NINJA_PATH=%T045_VSROOT%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe"
+set "PATH=%T045_VSROOT%\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;%T045_VSROOT%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%QT_ROOT%\bin;%T045_VSROOT%\VC\Redist\MSVC\14.44.35112\debug_nonredist\x64\Microsoft.VC143.DebugCRT;%PATH%"
+set "VCPKG_DISABLE_METRICS=1"
+set "VCPKG_BINARY_SOURCES=clear"
+where cmake
+cmake --version
+echo %ERRORLEVEL%
+```
+
+确认优先解析到 Build Tools 的 CMake 3.31.6。每条关键命令之后检查返回码，非 0 即停止。确认 vcpkg 目标目录没有需要保留的内容后，首次获取和 bootstrap：
+
+```bat
+git clone --branch 2026.07.29 https://github.com/microsoft/vcpkg.git "%VCPKG_ROOT%"
+echo %ERRORLEVEL%
+git -C "%VCPKG_ROOT%" rev-parse HEAD
+echo %ERRORLEVEL%
+```
+
+HEAD 必须为 `9e593bb18ea69cc5095e012465dcd675a822ed0d`；不符时停止，不移动版本继续。核对通过后执行：
+
+```bat
+call "%VCPKG_ROOT%\bootstrap-vcpkg.bat" -disableMetrics
+echo %ERRORLEVEL%
+```
+
+Qt 验收及本轮输入基线就绪后，从产品根配置并编译 Debug：
+
+```bat
+cd /d D:\space-rhythm
+cmake --preset windows-msvc-x64-debug
+echo %ERRORLEVEL%
+cmake --build --preset windows-msvc-x64-debug --parallel 4
+echo %ERRORLEVEL%
+```
+
+首次 configure 会通过 vcpkg 下载并构建 GoogleTest、FFmpeg、OpenCV、KissFFT 等依赖，依赖安装树为 `out\vcpkg_installed`；不传复用已有依赖或关闭 manifest 安装的选项。Debug 编译目录为 `out\build\windows-msvc-x64-debug`。后续 Release 配置与编译为：
+
+```bat
+cmake --preset windows-msvc-x64-release
+echo %ERRORLEVEL%
+cmake --build --preset windows-msvc-x64-release --parallel 4
+echo %ERRORLEVEL%
+```
+
+Release 构建目录为 `out\build\windows-msvc-x64-release`。本节仅说明产品 configure/build；完整回归还需固定输入生成、测试环境、三套回归、证据和独立仓库入口适配，安装/组包与可分发运行闭包则在后续阶段单独验证。
+
+### CMake 版本过低导致 Release 预设读取失败
+
+2026-10-19 用户提供以下首次 Release configure 失败输出：
+
+```text
+D:\space-rhythm>cmake --preset windows-msvc-x64-release
+CMake Error: Could not read presets from D:/space-rhythm:
+Error: @5,14: "cmakeMinimumRequired" minor version 31 must be less than 29
+    "minor": 31,
+             ^
+```
+
+项目预设要求 CMake 至少为 3.31.0。错误中的 31 是项目要求的次版本，29 指当前工具的次版本；这是版本选择问题，配置尚未进入 vcpkg 或项目源码编译。保留项目的最低版本要求，改用满足要求的 CMake。
+
+助手只运行路径查询和两份 `cmake.exe --version`：
+
+| 本机工具路径 | 实测版本 |
+|---|---|
+| `C:\Program Files\CMake\bin\cmake.exe` | `3.29.1`；助手原有 PATH 命中的版本 |
+| `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe` | `3.31.6-msvc6` |
+
+用户在当前构建 CMD 中执行下面的切换与检查；`where cmake` 的第一项应为 Build Tools 目录，版本应为 `3.31.6-msvc6`：
+
+```bat
+set "PATH=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;%PATH%"
+where cmake
+cmake --version
+```
+
+在前述 MSVC x64、Qt 和固定 vcpkg 环境及验收前置就绪后，由用户重试 `cmake --preset windows-msvc-x64-release`，成功后再执行对应 build。PATH 设置仅作用于当前 CMD 及其子进程，新终端须重新初始化。本次未修改项目源码、未安装或卸载 CMake，也未代执行 configure/build；用户重试结果待取得。
+
+### Release 预设已读取但环境变量为空
+
+2026-10-19 用户重试 `cmake --preset windows-msvc-x64-release`，日志显示已进入 Build Tools 的 CMake 3.31，但关键预设值为：
+
+```text
+CMAKE_MAKE_PROGRAM=""
+CMAKE_PREFIX_PATH=""
+CMAKE_TOOLCHAIN_FILE:FILEPATH="/scripts/buildsystems/vcpkg.cmake"
+SPACE_RHYTHM_QT_ROOT=""
+Could not find toolchain file: /scripts/buildsystems/vcpkg.cmake
+CMake was unable to find a build program corresponding to "Ninja".
+CMAKE_C_COMPILER not set, after EnableLanguage
+CMAKE_CXX_COMPILER not set, after EnableLanguage
+```
+
+`CMakePresets.json` 从当前进程环境读取输入，缺少变量的对应关系为：
+
+| 变量 | 本次空值的影响 | 本轮约定值 |
+|---|---|---|
+| `VCPKG_ROOT` | 工具链路径变成 `/scripts/buildsystems/vcpkg.cmake` | `C:\sr\tools\vcpkg-2026.07.29` |
+| `NINJA_PATH` | `CMAKE_MAKE_PROGRAM` 为空 | Build Tools 的 `Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe` |
+| `QT_ROOT` | `CMAKE_PREFIX_PATH` 和 `SPACE_RHYTHM_QT_ROOT` 为空 | `D:\qt6112\output` |
+
+助手只读确认：VS 安装目录下的 `VC\vcpkg\vcpkg.exe` 已存在，固定的 `C:\sr\tools\vcpkg-2026.07.29` 目录及其工具链文件仍不存在；Ninja、MSVC 初始化脚本和 Qt CMake package 均存在。因此仅设置 `VCPKG_ROOT` 为约定路径还不够，须先按上一节取得并 bootstrap 固定 checkout，核对 HEAD 后再配置。VS 内置工具不代替本项目对独立固定 checkout 的版本核对。
+
+当前失败目录 `D:\space-rhythm\out\build\windows-msvc-x64-release\CMakeCache.txt` 已保存上述空值和错误工具链路径。用户应在同一个 CMD 完整执行上一节的 MSVC x64、CMake、Qt、固定 vcpkg 和 Ninja 初始化；通过下列检查确认值和工具存在：
+
+```bat
+echo %QT_ROOT%
+echo %VCPKG_ROOT%
+echo %NINJA_PATH%
+where cl
+cmake --version
+"%NINJA_PATH%" --version
+"%VCPKG_ROOT%\vcpkg.exe" version
+```
+
+前置就绪后，由用户重新生成该 Release 目录的配置缓存：
+
+```bat
+cd /d D:\space-rhythm
+cmake --fresh --preset windows-msvc-x64-release
+echo %ERRORLEVEL%
+```
+
+`--fresh` 的本机 CMake 3.31 帮助已核对为重新配置构建树并移除已有缓存。本次目标明确为失败的 Release 构建目录，助手没有执行缓存清理、下载、配置或编译；用户重试及冷依赖构建结果尚待取得。三个变量和 PATH 均为当前 CMD 的进程环境，新终端需重新初始化；后续 C/C++ 编译器检测仍以初始化后的实际输出为准。
+
+## 2026-10-21：使用现有工具恢复配置
+
+依照当前排障约定，针对上次空环境变量错误改用本机已有工具。只读检查确认以下文件存在：
+
+- `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\vcpkg\vcpkg.exe`。
+- 同一 vcpkg 根下的 `scripts\buildsystems\vcpkg.cmake`。
+- Build Tools 自带 CMake、Ninja 和 `vcvarsall.bat`。
+- `D:\qt6112\output\lib\cmake\Qt6\Qt6Config.cmake`。
+
+产品 HEAD 仍为 `58144c029091d8390e6e9616233c522c7423ec0e`，工作树 clean。助手没有启动下载、配置或编译。项目当前的最低 CMake 版本和已声明依赖按现有源码解析，后续若出现具体兼容性问题再针对实际错误处理；本次没有改动产品文件。
+
+补充只读核对发现，本机 SDK 22621 的 x64 `kernel32.lib`、`ucrt.lib`、`rc.exe` 均存在，SDK 26100 对应路径下三项均缺。因此由用户新开 CMD，选择当前可用的 SDK 22621 初始化 x64 环境；这是依据本机文件可用性选择输入，不要求对齐历史工具版本。`VCPKG_ROOT` 改为已安装的 VS 内置目录。
+
+```bat
+set "T045_VSROOT=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools"
+set "T045_CMAKE_ROOT=%T045_VSROOT%\Common7\IDE\CommonExtensions\Microsoft\CMake"
+set "VSLANG=1033"
+call "%T045_VSROOT%\VC\Auxiliary\Build\vcvarsall.bat" x64 10.0.22621.0
+echo %ERRORLEVEL%
+set "QT_ROOT=D:\qt6112\output"
+set "VCPKG_ROOT=%T045_VSROOT%\VC\vcpkg"
+set "NINJA_PATH=%T045_CMAKE_ROOT%\Ninja\ninja.exe"
+set "PATH=%T045_CMAKE_ROOT%\CMake\bin;%T045_CMAKE_ROOT%\Ninja;%QT_ROOT%\bin;%VCPKG_ROOT%;%PATH%"
+where cl
+cmake --version
+"%NINJA_PATH%" --version
+"%VCPKG_ROOT%\vcpkg.exe" version
+```
+
+初始化及工具检查成功后，在同一个 CMD 中重新配置失败的 Release 构建目录：
+
+```bat
+cd /d D:\space-rhythm
+cmake --fresh --preset windows-msvc-x64-release
+echo %ERRORLEVEL%
+```
+
+配置返回 0 后再编译：
+
+```bat
+cmake --build --preset windows-msvc-x64-release --parallel 4
+echo %ERRORLEVEL%
+```
+
+保留新的完整输出，按首个实际错误继续诊断。当前尚无这组命令的用户执行结果，配置、依赖构建和项目编译均未记为通过；历史版本差异不再阻止当前排障继续。
+
+## 历史复现关卡与记录要求
+
+以下保留原完整复现要求作后续对照；当前版本对齐方面以 2026-10-21 用户调整为准，不作为当前问题排查的前置。
 
 1. Qt 原始归档来源、实际工具版本、双配置安装、QML/Quick/Multimedia smoke 与 PE/CRT 核对须形成本轮证据；新 SDK 与历史哈希不同则按来源、配置和验收建立可审计输入，不取消消费检查。
 2. `Invoke-HeadlessTests.ps1` 的首次依赖复用、旧内嵌路径审计，以及 `Test-PersonalDelivery.ps1` 的旧路径和旧 OPC 提交比较，按 [T-044](../T-044/verification-summary.md) 的静态事实处理；产品跟踪文件目前未修改。
