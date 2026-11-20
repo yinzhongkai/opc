@@ -79,6 +79,11 @@
 
 - [第 4 章人工校审记录](work-records/t016-chapter4-manual-review-style.md)：按用户 2026-11-20 要求整理写作习惯、代码与注释排版、读者实验组织和书稿工程同步做法；第 4 章专属取舍及“踩坑实录”后续评估单列。与 A-004 一起作为后续逐章修订输入。
 
+## 第 5 章待确认版本（2026-11-21）
+
+- [T-018](../TASKS.md) 的书稿固定稿位于 `book-manuscript` 本地 `feature/t-018-chapter5-revision@6d5c17d1f3faeb4c1a996e471e885abeab71147f`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `88e1aed1697e2f9b3a94cb53abb72216e56338e9`。上一版通过独立局部复核，本次标签表述按用户意见修订，待最终确认。
+- [Yocto 实测报告](work-records/t018-chapter5-yocto-validation-20261121.md)、[配置与签名原始归档](work-records/t018-chapter5-config-raw-20261121.tar.gz) 和 [minboot 构建及启动原始归档](work-records/t018-chapter5-minboot-raw-20261121.tar.gz) 对应初始实测稿 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`。后续书稿回填和证据适用范围见任务内署名记录。
+
 ## 正文元信息样式（不是真实成果）
 
 ```text

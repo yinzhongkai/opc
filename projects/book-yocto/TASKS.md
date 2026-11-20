@@ -1210,14 +1210,14 @@
 
 ## T-018：chapter 5《写第一份 MACHINE 配置》修订与评审
 - 负责人：writer（正文修订）；project-manager（任务准备、评审协调与闭环）；reviewer（技术审校与真实环境核验）；architect、qemu-engineer、yocto-engineer（各自专业范围见本轮安排）；用户（通读意见与最终确认）。
-- 状态：in_progress（首轮五位成员自查/评审、回报及 PM 协调核对已完成，均需修订；待用户通读意见后统一修订，正文与新实测尚未启动）
+- 状态：in_review（统一修订、适用范围内的真实环境核验和独立复核已完成，待用户最终通读确认。）
 - 授权来源与日期：2026-11-20 用户在确认第 4 章结案后询问是否可推进第 5 章，随后明确指示“先创建一个feature分支吧”；先完成分支与任务准备。同日用户追加指示：“你调度下各个成员review一下吧，要求成员review完需要给你回消息，然后你在接着进行调度”。据此安排现有成员依次审查并向 project-manager 回报，由 project-manager 接续调度。
 - 变更类型：feature
 - OPC 开发分支与目标：`feature/book-yocto/t-018-chapter5-revision` → `project/book-yocto`；2026-11-20 按用户要求推送至 origin 同名分支并设置上游，尚未合入目标分支。
 - OPC 合入前目标提交：创建分支时为 `92e3513bded527c6aa50a26bd6c2651db993906f`；正式合入前须重新读取并记录实际目标头。
-- 成果物仓库及开发分支：`git@github.com:yinzhongkai/book-yocto.git`，`feature/t-018-chapter5-revision` → `main`；已在 `C:/Users/YinZh/Documents/workspace/book-yocto` 本机创建，尚未推送。创建基线为 `619c4efcd57a08818572f360b61b97abe2462ed0`，与 WORKSPACE revision 一致。
-- 成果物仓库合入后的最终提交：尚未产生；当前仅创建分支，未修改正文或工程，WORKSPACE revision 不变。
-- 目标与范围：修订书稿 `yocto/task06-5-写第一份MACHINE配置.md`，衔接第 4 章最终工程和叙事，明确当前最小 tiger 平台与后续完整 BSP 配置的边界；按既定要求完成真实环境核验、稳定版本评审、用户通读、统一修订和复核。首次分支准备未启动成员；本次追加授权进入现稿审查，按下述稳定版本与顺序执行，意见到齐前不改正文。
+- 成果物仓库及开发分支：`git@github.com:yinzhongkai/book-yocto.git`，`feature/t-018-chapter5-revision` → `main`。首轮评审使用 `C:/Users/YinZh/Documents/workspace/book-yocto` 的本地分支。本轮在 WORKSPACE 声明的 `D:/book-yocto` 从同一基线 `619c4efcd57a08818572f360b61b97abe2462ed0` 建立同名本地分支并保存修订草稿，尚未推送。
+- 成果物仓库合入后的最终提交：尚未产生。待确认的书稿已固定于本地开发分支提交 `6d5c17d1f3faeb4c1a996e471e885abeab71147f`；WORKSPACE revision 仍指向已合入基线。
+- 目标与范围：修订书稿 `yocto/task06-5-写第一份MACHINE配置.md`，衔接第 4 章最终工程和叙事，明确当前最小 tiger 平台与后续完整 BSP 配置的边界；按既定要求完成真实环境核验、稳定版本评审、用户通读、统一修订和复核。首轮评审所用正文在原提交中保留。用户追加授权先修订章节衔接，并在本轮增补 [D-017](DECISIONS.md) 的全书结构与路径清理，详见本任务通读记录。
 - 输入与依赖：T-016 / D-016 的最终章节及配套 `chapter4` 工程标签；D-007、D-010、D-011、D-013；A-003、A-004 v0.5、A-005 v0.2；[第 4 章人工校审与写作参考](artifacts/work-records/t016-chapter4-manual-review-style.md)。第 5 章涉及的 patch-only 一致性在本任务处理并向 T-017 回传实际版本；T-017 的其余全书范围继续保留，不并行启动。
 - 优先级：未设定（本轮按用户指示先准备第 5 章分支）
 - 完成条件与确认方式：①作者完成本章修订并与第 4 章及平台约束衔接；②本章命令、配置、路径与输出按 D-010 完成真实环境核验并保留证据；③冻结受评版本，按范围汇集成员及用户意见后统一修订、复核；④用户确认最终章节；⑤成果物与 OPC 按分支策略依次合入，回写精确版本、完成最终验证并清理开发分支。
@@ -1229,10 +1229,10 @@
   - 同日 yocto-engineer 已回报 revise、Y5-001～Y5-009 共 9 项，正式记录提交 `f4c2faddb488eae4352233527c8cc0af2a4ba2f4`；另列 VY5-01～09 九组未执行的 D-010 实测计划。project-manager 已核对仅本人小节变化、版本和工作树干净、成员已停止；下一位 reviewer，需独立核对 Y5-006 的目标自身无 provider 与依赖不完整查询状态区分。
   - 同日 reviewer 已回报 revise、R5-001～R5-012 共 12 项，正式记录提交 `18091d614fa1177061c2ad0997e8e1526d51265f`。project-manager 核对仅本人小节变化、冻结正文不变、工作树干净、成员已停止；五位均按用户要求回报后，完成本轮协调核对及 7 组事项归并。39 条署名意见包含重叠，不计为 39 个独立缺陷；用户意见尚待提交，未启动统一修订或实测。
   - 同日用户要求“把评审内容先提交下，然后推送到远程”。project-manager 核对评审内容均已本地提交、工作树干净，新增范围仅 TASKS / STATUS / PROJECT 且无 merge commit；已将包含五位署名意见及 PM 汇总的 `23f02924b35f20898bf61c2b602809e40cb4e7d8` 推送至 origin 的本任务 feature 分支，并读取远端引用确认一致。正文、工程及 WORKSPACE revision 不变；本次不合入长期分支。
-- 成果与验证证据：两个仓库的 Git 分支与精确创建基线；本任务及 STATUS / PROJECT 的准备和协调记录。分支准备时框架只读校验通过（24 角色、50 技能、1 实际项目、1 套模板、737 处本地链接），`git diff --check` 通过；后续五份署名记录、精确提交与各自验证范围见下方。作者自查及四位专业/独立评审均为 revise，共 39 条意见和 9 组未执行实测计划，PM 协调核对已完成；未产生本轮正文修订或新实测结论。
-- 合并与清理状态：OPC feature 分支已推送并跟踪 origin 同名分支；书稿 feature 分支仍仅本机保留，未新增正文提交。两个分支均未合入或清理，供后续本章工作使用。
-- 阻塞与下一位行动人：本轮成员审查、逐一回报和 PM 汇总已完成，当前待用户通读意见或明确无新增意见（D-007）；收到后由 project-manager 衔接 writer 统一修订、后续真实环境核验及按影响复核。服务器访问和 D-010 实测缺口未解除；本轮不自动启动修稿、构建或下一轮成员执行，T-018 整体尚未 completed。
-- 更新日期：2026-11-20
+- 成果与验证证据：首轮共 39 条署名意见（含重叠）。后续统一修订、[Yocto 实测及原始归档](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)和最终独立复核见下方。VY5-01～08 已取得适用证据，执行范围以各组记录为准；VY5-09 留对应后续平台阶段。
+- 合并与清理状态：11 月 20 日首轮评审汇总已推送 OPC 开发分支。截至本轮，新书稿、实测和复核提交保存在各自本地开发分支，待定稿确认及后续合入验证。
+- 阻塞与下一位行动人：用户最终通读并确认当前固定稿。若有新增意见，由项目经理登记并安排处理及复核。最终确认、合入、版本回写和分支清理均待完成。
+- 更新日期：2026-11-21
 
 ### 第 1 轮：第 5 章现稿自查与专业交叉评审（2026-11-20）
 - 安排来源：用户同日明确授权 project-manager 调度各成员 review，要求成员完成后回消息，再由 project-manager 接续调度；原文见本任务授权来源。此授权同时覆盖 project-manager 向下列同项目当前有效成员会话逐一发送安排，以及各成员完成后向 project-manager 当前有效会话回报；不授权成员自行唤醒下一位。
@@ -1250,7 +1250,7 @@
 | 4 | yocto-engineer | MACHINE/DISTRO/IMAGE、BBPATH、include/require、tune/features、provider/version、qemuboot 与配方集成；逐项列可验证对象、已有证据与 D-010 待实测项 | Y5-001 起 | 已完成并回报：revise，9 项；PM 已核对 |
 | 5 | reviewer | 独立通读全章，检查事实依据、机制、命令与输出、首次讲解次序及跨章/体例一致性；独立形成结论，区分静态审校与实测覆盖 | R5-001 起 | 已完成并回报：revise，12 项；PM 已核对 |
 | 6 | project-manager | 核对意见覆盖、版本、证据、跨任务依赖、修订前置条件及争议，汇总成员结果与下一步；不替专业成员签署技术结论 | 无新增独立问题；归并见下 | 协调核对与本轮汇总已完成 |
-| 同期通读 | 用户 | 依 D-007 提交通读意见或明确本轮无新增意见；与成员意见一并交 writer 统一处理 | U5-001 起 | 待用户通读反馈 |
+| 同期通读 | 用户 | 依 D-007 提交通读意见；与成员意见一并交 writer 统一处理 | U5-001～U5-003 | 已收到章首意见，待通读结束 |
 
 - 当前进度：5 位成员均已完成并回报，PM 核对及汇总完成；作者自查 8 条、架构 5 条、QEMU 5 条、Yocto 9 条、独立审校 12 条，共 39 条署名意见（含重叠），另有 9 组未执行的实测计划。当前待用户通读意见，正文继续冻结；本轮成员评审完成不表示通过、定稿或 T-018 整体完成。
 
@@ -1413,6 +1413,253 @@
 - 环境与范围条件：QEMU 成员本轮 SSH 连接被拒，其他成员未冒充重试或服务器核验；后续实测前须取得可访问、获准且版本匹配的声明工作区。公开固定源码及历史回执可支持本轮有界审查，不能填作新构建/运行结果。正文和工程均未修改，WORKSPACE revision 不变；T-017 的全书统稿范围继续保留，第 5 章未来实际修订提交再回传，不并行启动其分支。
 - 汇总校验：五位原署名小节、T-018 之前的历史任务及记录模板逐字保留；实际问题行编号唯一连续，8+5+5+9+12=39，VY5 计划 9 组；五个成员会话最终均 idle / completed。框架只读校验通过（24 角色、50 技能、1 实际项目、753 处本地链接），差异空白检查通过，本轮新增范围无 merge commit；以上均为治理与版本检查，不是章节实验。
 - 完成范围：用户本次要求的成员串行 review、每位回报及 PM 接续调度/汇总已完成；本章修订、D-010 实测、意见复核、最终批准及合入清理均未完成，T-018 保持 in_progress。本轮不继续唤醒其他成员或自行启动下一阶段。
+
+#### 用户通读意见（2026-11-20）
+
+- 来源为用户在 project-manager 会话提交的第 5 章通读意见，按冻结正文 Git `619c4efcd57a08818572f360b61b97abe2462ed0` 定位。project-manager 核对第 4 章定稿文本，以下交 writer 随本轮意见统一处理。
+
+| 编号 | 位置与用户意见 | 核对依据与修订方向 |
+|---|---|---|
+| U5-001 | L3，章首回顾。用户指出 `qemu-system-aarch64 -machine tiger -display none -S` 似乎不是上一章实际运行的命令。 | 第 4 章 §4.3.4 已用 `MACHINE=tiger` 构建 `minboot-image`，通过 `runqemu "$PWD/tmp/deploy/images/tiger/minboot-image-tiger.qemuboot.conf" nographic nonetwork` 启动裸固件并看到 UART 输出。§4.6.1 才通过 `qemuparams=-S` 暂停 CPU 以观察启动。第 5 章回顾应承接实际启动结果，命令可回指上一章。关联 W5-001、A5-001、Q5-001、Y5-001、R5-001。 |
+| U5-002 | L3，用户明确指出“chapter 4 的 tag 也打完了”这半句没必要提。 | 删去章首这句流程描述。第 4 章用于取得配套工程的 `chapter4` 标签仍按实际用途引用。关联 W5-005、R5-010 与 D-011。 |
+| U5-003 | L5，达哥开场说“QEMU 准备好了，但 Yocto 还不知道我们要给谁构建”，用户指出这句与上一章接不起来。 | 上一章的 Yocto 已经使用 `MACHINE=tiger` 构建并启动最小裸固件，结尾明确下一章转向完整 BSP 的 `MACHINE=tiger-aarch64`。开场先交代旧配置的用途，再说明为何另写 `tiger-aarch64.conf`，与 U5-001 一并处理。关联 W5-001、A5-001、Q5-001、Y5-001、R5-001。 |
+
+- 同日用户明确要求先结合第 4 章优化并保存第 5 章衔接。project-manager 据此在 `D:/book-yocto` 的 `feature/t-018-chapter5-revision` 保存局部草稿，落实 U5-001～U5-003。同步校准 `tiger` → `qemuarm64` 对照 → `tiger-aarch64` 的操作顺序、当前单核裸固件与后续 BSP 的参数边界，以及新增配置的保存和恢复方式，并移除章末打标流程。
+- 根据用户后续通读意见，删去第 5 章开头重复预告机型对照、切换和裸固件复跑的说明段。操作说明放在各自步骤处。
+- 根据用户后续通读意见，第 5 章标题统一为 H1/H2/H3。5.1.1 改为直接说明机型、发行版与镜像配方的职责，Fig-5-1 重排为固定列宽的等宽框图。原 5.1.3 的必要内容并入 5.1.2，相关后续章节已同步回指。
+- 随本轮落实 D-017，书稿中移除 15 个独立“踩坑实录”小节、17 处章末“延伸阅读”及尾声的推荐书目。已调整小结节号并清理回指。本机示例的 51 处构建初始化改成第 4 章的一行写法，统一具体主机文件位置与路径标签。CI 示例使用其工作区变量计算脚本与构建目录路径。
+- 验证：第 4 章与获批正文一致，首轮受评第 5 章仍可用原提交与 blob 定位。当前第 5 章草稿 SHA-256 `fb70028b6af03c12536e9a303c9eb3a21be764d3d237863eb591425c782a2231`。已检查 23 份书稿 Markdown 的围栏、废弃小节回指与文件路径标签，并核对 Fig-5-1 的列位置。第 5 章及包含新初始化命令的 61 个 Bash 代码块通过语法检查。草稿尚未提交或推送，未运行 BitBake 或 QEMU，后续通读、实测和复核继续按任务安排。
+
+### 统一修订、实测与复核安排（2026-11-21）
+
+- 授权：用户要求 project-manager 接续调度成员、逐位收取执行回报，要求复用第 4 章修改经验，明确实验可在 `ssh tiger` 上执行，并确认由当前项目经理会话接管、原会话保持停止。本轮以已登记的用户通读意见及五份首轮成员意见为修订输入，最终版本仍由用户确认。
+- 接续基线：OPC `feature/book-yocto/t-018-chapter5-revision@abad81514bcb55904849a1723a00340d091f5617`；书稿 `D:/book-yocto` 的 `feature/t-018-chapter5-revision@619c4efcd57a08818572f360b61b97abe2462ed0`。保留已保存的第 5 章草稿（SHA-256 `fb70028b6af03c12536e9a303c9eb3a21be764d3d237863eb591425c782a2231`）及其他章节已登记的 D-017 改动。正式受评版本在作者交付后固定。项目经理只读核对 `tiger:/home/oops/workspace/meta-tiger` 为干净的 `main@79d9696c1d37fcbf65724eb05a253b3168d2eab7`，Poky 为 `77d1feb37e280733684ae8a9449fb031d5d7ff40`，实测阶段由执行者复核。
+- 写作与实测要求：依据 [第 4 章人工校审经验](artifacts/work-records/t016-chapter4-manual-review-style.md)、A-004 v0.5、D-017。按读者实际操作顺序组织正文，将配置或命令、解释、观察对象及结果放在同一处，使用可取得的工程资产、统一的一行初始化命令和实际绝对路径。清理重复预告，检查围栏、等宽图表和跨章回指；真实输出保留原文。保持第 4 章 minboot 路线可复现，说明两个 MACHINE 的用途与切换恢复。实测按 D-010 和 VY5-01～09 保存环境、命令、输出、独立退出码和恢复证据，遵循 D-015。
+- 串行顺序：① writer 接续草稿，处理已登记意见并以原编号记录处理与待证项，交付稳定修订稿；② architect 核对平台契约及阶段边界；③ qemu-engineer 核对模型参数、最小启动和运行前提；④ yocto-engineer 在 `tiger` 上执行适用试验并交付证据，标识未执行或受阻项；⑤如需回填或纠正，writer 汇集本轮专业结果统一更新；⑥ reviewer 对固定版本连同实测证据独立复核。按实际变更安排必要复核，再交用户确认定稿。
+- 调度与回报：项目经理一次只通知一位。成员完成本阶段后回报项目、任务、成员 ID、受理版本、交付版本或文件位置、处理的问题编号、结论、证据与未覆盖项，随后停止。项目经理核对回执、版本和停止状态后再通知下一位。
+
+### writer 统一修订回执（2026-11-21）
+
+- 作者与任务：`book-yocto / writer`，T-018 统一修订。已交付固定修订稿，供平台、模型及实际环境核对。T-018 继续为 `in_progress`，后续以实测、复核和用户定稿闭环。
+- 接续草稿：书稿仓库 `git@github.com:yinzhongkai/book-yocto.git`，本机 `D:/book-yocto`，分支 `feature/t-018-chapter5-revision`。从 `619c4efcd57a08818572f360b61b97abe2462ed0` 接续，按路径逐项核对 20 份已登记 Markdown 的增删、删除的小节或相关路径/初始化改动及 SHA-256；第 5 章接续 SHA-256 为 `fb70028b6af03c12536e9a303c9eb3a21be764d3d237863eb591425c782a2231`。接续草稿独立保存于本地提交 `caacc12602ca4ccdfb196db45808985f0f2e687c`。
+- 固定修订：提交 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，Git blob `0180983dd2fd062e1b12b36e2488d24288d19757`，本机文件 SHA-256 `27b9d7661b6568682ce872b86c6411cfc3a1b7d1b10563927aaec187cd9130ba`，306 行。该提交只改第 5 章。其余 19 份接续变更仍与基准提交一致，第 4 章批准 blob 仍为 `b1311b25af54c4b0f03b5bdada1b193de67b487e`。未跟踪的 `yocto/debug.log` 仍在工作树，未读或暂存。两笔书稿提交留在本地 feature 分支。
+- 自查证据：`git diff --check` 通过。正文 22 个标题、24 组围栏及内部节号回指通过静态检查；15 个 Bash 块通过 `bash -n`，两幅等宽图的边框、竖线和汇合点已核对。文件路径注记均为绝对路径，全章只保留一处构建环境初始化命令。对照第 4 章定稿核对串口标记逐字一致。本轮未 SSH、运行 BitBake/QEMU、验证真实构建配置或取得第 5 章新输出。
+- 处理依据：D-007/D-010/D-011/D-013/D-014/D-016/D-017、A-003、A-004 v0.5、A-005 v0.2、第 4 章人工校审参考及固定配套版本。机制说明采用首轮已核对的锁定源码依据；本轮另核对 [BitBake 2.8 赋值说明](https://docs.yoctoproject.org/bitbake/2.8/bitbake-user-manual/bitbake-user-manual-metadata.html)、[Yocto 5.0 机型特性表](https://docs.yoctoproject.org/5.0/ref-manual/features.html#machine-features)、固定 [bitbake.conf](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/conf/bitbake.conf) 与 [linux-dummy 配方](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-kernel/linux/linux-dummy.bb)。
+- 作者取舍：把首选提供者和版本移为临时对照输入，实验后撤回，再提交机型文件。保留第 4 章真实配套标签的取件入口及第 5 章实验文件的普通 Git 提交。正文保留对后续 BSP 的配置和接口说明，当前可执行判据限定为配置与依赖诊断。各章的范围和后续工程选择按已有安排交专业成员核对。
+
+| 原编号 | 本稿处理及待证项 |
+|---|---|
+| U5-001 | 章首承接第 4 章真实的 `minboot-image` 和 `runqemu` 裸固件启动。§5.6.1 回指第 4 章 §4.3.4，复跑待 VY5-01。 |
+| U5-002 | 删去章首“打完标签”和本章章末打标流程。§5.1.2 保留工程取件用途。 |
+| U5-003 | 章首交代 Yocto 已使用 `tiger`，再引出后续 BSP 机型 `tiger-aarch64`。 |
+| W5-001 | §5.1.2、§5.2.3、§5.3.2、§5.6.1 明确 `tiger` → `qemuarm64` → `tiger-aarch64` 的起点、实验分支和恢复，待 VY5-01。 |
+| W5-002 | §5.4 把串口裸固件、QEMU 参数、未来 Linux/RTC/存储分别交代，待 VY5-04/08/09。 |
+| W5-003 | §5.5.2 把 `linux-tiger` 限为临时 PN，后续按真实上游与 patch 确认，待 VY5-06/09。 |
+| W5-004 | §5.5.2 改用首选 PV、末尾通配及源码锁定的表述，待 VY5-06。 |
+| W5-005 | 清理内部编号、旧长期 QEMU fork 及章末打标，保留有技术用途的 chapter4 配套资源和普通提交。 |
+| W5-006 | 保留用户已确认的 H1/H2/H3 和职责分图，落实弯引号、紧凑列表、绝对路径、等宽列和原有提示体例。 |
+| W5-007 | §5.5.3 按全局、候选、目标可提供性分步诊断，保存三种环境查询和干跑各自结果，待 VY5-05。 |
+| W5-008 | 去除未经验证的亲历、任务数、候选行集和耗时。§5.3.2、§5.5.3 显式列出签名、查询及结果待核。 |
+| A5-001 | 明确两种 MACHINE 的身份、对照目标和保存点。原配置及部署路线复跑待 VY5-01。 |
+| A5-002 | §5.4.3 使用当前单核 Cortex-A53 和固定 1024 MiB，四核与唤醒归后续契约，待 VY5-08/09。 |
+| A5-003 | §5.4.1/5.4.3 区分 EL3 raw BIOS 路线和未来 Linux Image/DTB/PL011 驱动，后续接入待 VY5-09。 |
+| A5-004 | §5.4.2 只声明本配置的 `serial`，RTC 留至对应实现与验证，待 VY5-04/09。 |
+| A5-005 | 区分 ext4/tar 产物与存储接口，保留 SPI NAND 首次读取 BL2/FIP 的前置门槛，待 VY5-04/09。 |
+| Q5-001 | 校准从 chapter4 配套检出、`tiger` 部署目录和 minboot 到新配置的步骤；原路线恢复待 VY5-01。 |
+| Q5-002 | §5.4.3 写明实际模型的单核和 RAM 约束，保留 TCG，查询待 VY5-08。 |
+| Q5-003 | 区分 raw BIOS、安全 EL3、宿主复位与未来 Linux 入口、DTB 和客户机复位，待 VY5-08/09。 |
+| Q5-004 | 当前配置未声明 RTC，未来启用依实际模型和驱动，待 VY5-04/09。 |
+| Q5-005 | §5.4.2/5.4.3 区分产物格式和存储能力；把控制器、实际 CS 与固件读取列为后续前置，待 VY5-09。 |
+| Y5-001 | 保留 `tiger.conf` 与 minboot 配方兼容边界，交代三机型和恢复路线，待 VY5-01。 |
+| Y5-002 | §5.2 区分先查包含者目录、随后查 BBPATH、首命中、缺文件和 sanity；实际命中及退出码待 VY5-02。 |
+| Y5-003 | §5.3/5.4.2/5.5.2 补齐 DEFAULTTUNE、普通/默认/弱默认、覆盖项与条件化 `+=`，待 VY5-03/04。 |
+| Y5-004 | §5.1.2 查变量来源与真实展开，§5.4 区分 feature、驱动、产物格式，待 VY5-01/04。 |
+| Y5-005 | §5.5.2 按 PN/PV 解释首选版本与暂定实验，实际版本和选择待 VY5-06。 |
+| Y5-006 | §5.5.3 区分目标自身不可提供与配方可选但下游依赖缺失，分别留 stderr/stdout 与退出码，待 VY5-05。 |
+| Y5-007 | §5.5.1/5.5.3 按 BBMASK、MACHINEOVERRIDES、PROVIDES、兼容和首选原因诊断；不预填候选与任务数，待 VY5-05。 |
+| Y5-008 | §5.4.3 交代 qemuboot 生成/部署、helper 与实际 argv 的前提，保留上一章标准类路线，待 VY5-08。 |
+| Y5-009 | §5.3.2 分开讨论任务签名、缓存复用和真实重编。覆盖范围及变化待 VY5-07。 |
+| R5-001 | §5.1.2/5.6.1 交代起点、保存和切回；原配方只适用 `tiger`，实际恢复待 VY5-01。 |
+| R5-002 | §5.4.3 限定为配置查询和依赖实验，写出今后启动所需生成、部署、模型和二进制条件，待 VY5-08/09。 |
+| R5-003 | §5.2 补 `genericarm64.conf` 反例、BBPATH 优先级及机型体检，待 VY5-02。 |
+| R5-004 | §5.3.1 补包含链，校准调优默认和值覆盖，保留 `+=` 的有条件解释，待 VY5-03/04。 |
+| R5-005 | §5.1.2 明确 IMAGE_INSTALL 用展开值，§5.4.2 不用 ext2 声明解释 ext4 产物，待 VY5-01/04。 |
+| R5-006 | §5.5.2 用 PV 解释首选，后续用真实配方校准 PN/PV 与源码，待 VY5-06。 |
+| R5-007 | §5.5.3 采用 Y5-006/R5-007 的条件化诊断，保存各查询和计划的独立结果，待 VY5-05。 |
+| R5-008 | §5.5.1/5.5.3 区分解析、屏蔽、跳过和选中，保留 dummy 用途和宿主兼容条件，待 VY5-05。 |
+| R5-009 | §5.3.2 去掉“全部重编/全部恢复”和耗时承诺，改用代表任务签名与 sstate 证据，待 VY5-07。 |
+| R5-010 | 删除旧独立仓库、对读者无用的内部编号和章末标签流程。 |
+| R5-011 | 标题、引号、等宽图、路径、代码块位置按批准体例和第 4 章经验调整，沿用接续稿对已确认专栏的删除。 |
+| R5-012 | 只引用第 4 章已核验的一行串口输出；本章未取得的结果保留待核，见所有 VY5 项。 |
+
+- 跨章回指待协调：书稿 `yocto/task17-16-发布与合规交付.md:193` 仍引用“15.8 章末”，现有第 15 章小结编号为 15.7。该句在接续草稿前已存在，保留现状，由项目经理按 D-017 衔接核对。
+
+#### 交给 Yocto 实测的命令与状态
+
+所有 VY5 项本阶段均未执行。后续用授权的 `tiger` 环境复核声明工程版本、锁定 Poky/BitBake/layer、可用空间和构建路径。保存初始 `local.conf`、实验机型文件及原 `tiger.conf`/minboot 配方摘要，按状态记录命令、stdout、stderr、独立退出码、前提和恢复。按 D-015 保留持久 QEMU 源码和 Git 历史。
+
+| 编号 | 后续输入、命令与判据 |
+|---|---|
+| VY5-01 | §5.1.2/5.6.1。按 `tiger` → `qemuarm64` → `tiger-aarch64` → `tiger` 记录 `bitbake-getvar --value MACHINE`、`bitbake -e` 和 `bitbake -e core-image-minimal`；对照三类变量来源和根目录。逐字恢复 `local.conf` 并核对旧配方/配置摘要；在已获准恢复验证的执行范围内复跑 `bitbake minboot-image` 和 chapter4 已发布启动命令，记录 UART 和实际退出。 |
+| VY5-02 | §5.2。用 `bitbake-layers show-layers`、可解析状态的 `bitbake -e` 记录 BBLAYERS、BBPATH 及首个命中；新文件缺失时执行 `bitbake -n core-image-minimal`，记录诊断原文与退出码。恢复受控同名/缺文件实验，确认实际来源。 |
+| VY5-03 | §5.3.1/5.3.2/5.5.2。在隔离增量中核对 `include`/`require` 的缺文件与语法错误，比较已有 DEFAULTTUNE、重复默认与覆盖项，使用 `bitbake -e` 及目标配方环境记录 DEFAULTTUNE、TUNE_FEATURES、TUNE_CCARGS、TUNE_ARCH、PACKAGE_ARCH、OVERRIDES 和赋值历史，恢复原输入。 |
+| VY5-04 | §5.4.1/5.4.2。查询 MACHINE_FEATURES、IMAGE_FSTYPES、KERNEL_IMAGETYPE、SERIAL_CONSOLES 的最终值。用 `git grep` 和实际配方环境核对特性消费者，分别验证已有/未有普通值时的 `+=`、前导空白及后续默认。Linux 登录和存储运行需等相应接口。 |
+| VY5-05 | §5.5.1～5.5.3。保留无临时首选和追加暂定 `linux-tiger` 两态，记录实际全局偏好、BBMASK、兼容候选及跳过原因。分别执行 `bitbake -e`、`bitbake -e core-image-minimal`、`bitbake -e virtual/kernel`、`bitbake -n core-image-minimal`；筛选输出时另记 `grep` 状态。撤回两行后重查原值。 |
+| VY5-06 | §5.5.2。用 `bitbake-layers show-recipes` 和可提供配方的 `bitbake -e` 核对实际 PN/PV。等真实候选或获准的隔离机制用例具备后，比较可匹配／不可匹配的首选版本、告警及实际选择；同步核对上游提交或校验和与 patch。 |
+| VY5-07 | §5.3.2。获准后用 `bitbake -S none` 对代表任务保存 A53/A57/恢复三态签名，并用 `bitbake-dumpsig`、`bitbake-diffsigs` 核对依赖。真实任务、setscene 和编译另取证；保留缓存并核对恢复字节及签名。 |
+| VY5-08 | §5.4.3。读 QB 变量、IMAGE_CLASSES 与实际继承。现稿的新机型只做解析；具体运行对象获准后，再核对 do_write_qemuboot_conf／do_deploy、实际 `.qemuboot.conf`、产物、helper 路径及摘要、完整 argv，排除宿主 QEMU 回退或未支持的默认设备。 |
+| VY5-09 | §5.4.3/5.5.2。等待真实内核提供者与后续平台契约，锁定 PN/PV/配方上游/补丁，按首次使用阶段验证 Image/DTB/入口、串口所需驱动及 SPI NAND/TF-A 读取接口。当前配置解析可先独立验证。 |
+
+下一位按已登记顺序为 `architect`，输入为上述固定书稿及 A-005 v0.2 / D-014、D-016 的 chapter4 正文和配套工程边界。随后由项目经理衔接 QEMU 专业核对与 Yocto 实测；原编号的复核结果留给实际核对人记录。
+
+### architect 的统一修订稿复核（2026-11-21）
+
+- 复核人：`book-yocto / architect`。结论：**revise**。A5-002、A5-003、A5-004 的正文问题已解决。A5-001 的首次阅读路径已对齐，第 5 章续做时对同名机型配置的处理仍需补足。A5-005 已修正存储能力表述，首次读取 SPI NAND 的验收输入仍需明确。两处文稿修订可在后续专业核对和实测安排中汇集处理。
+- 固定版本：书稿 `D:/book-yocto`、`feature/t-018-chapter5-revision@96d127f0bc51478c9e2c3067a36afd3c4a749b5e`，`yocto/task06-5-写第一份MACHINE配置.md`，Git blob `0180983dd2fd062e1b12b36e2488d24288d19757`，工作树 SHA-256 `27b9d7661b6568682ce872b86c6411cfc3a1b7d1b10563927aaec187cd9130ba`，306 行。已核对书稿远端地址、分支、HEAD、main 祖先及正文摘要。第 4 章仍为 D-016 批准的 blob `b1311b25af54c4b0f03b5bdada1b193de67b487e`。OPC 起点 `84cb94de1e906d187359da004d88060766d5f5a3`，`project/book-yocto` 为其祖先。书稿已跟踪文件干净，既有未跟踪 `yocto/debug.log` 未读、未暂存。
+- 核对依据：刷新 TEAM、本人及项目经理配置、WORKSPACE、角色和技能引用，以 Git 内容比较确认根规则、角色及四项技能正文未变。读取 T-018 最新安排、作者交付和原 A5 意见，完整读取固定第 5 章，核对固定第 4 章 §4.1、§4.2、§4.3.4、§4.5、§4.6 和结尾。依据 [A-005 v0.2](artifacts/A-005-tiger-platform-design.md) 与 D-014 的最小平台边界，以及 D-016 的最终实现。按[第 4 章人工校审参考](artifacts/work-records/t016-chapter4-manual-review-style.md)核对取件、初始化、操作顺序、配置与观察点。本轮采用[配套发布回执](artifacts/work-records/t016-chapter4-release-20261120.json)固定 `chapter4 → 79d9696c1d37fcbf65724eb05a253b3168d2eab7`，以[既有构建和复位回执](artifacts/work-records/remove-tests-minboot-result.json)界定已证实的 minboot 行为。
+
+| 原编号 | 修订稿位置与结果 | 剩余输入和处理人 |
+|---|---|---|
+| A5-001 | **部分解决。** L3–7、L37–59、L125–136、L265–300 已按第 4 章 §4.1、§4.3.4 和章末接续。从 `chapter4` 的 `tiger` 和 minboot 出发，经 `qemuarm64` 对照转入 `tiger-aarch64`；新配置有本地保存点，复跑回到 `tiger` 的部署目录。L94–106 遇到已有同名配置时只要求保留原内容，随后仍走“机型文件缺失”演示。已有文件命中时将观察到另一种状态，而且 L125–136 允许复用已有分支。 | writer 明确只在所有搜索根均无匹配时执行缺失演示。续做时跳过该演示，确认命中的是预期文件后接续；确认恢复备份对应本次开场的 `tiger` 配置。yocto-engineer 在 VY5-01/02 保留实际命中、切换和恢复证据，并按 chapter4 的原目标、配置路径和 UART 标记复跑。 |
+| A5-002 | **已解决（正文）。** L178–185、L192–194 的 TCG、单核 Cortex-A53 和固定 1024 MiB 对齐第 4 章 L91–99、L693–698 与 A-005 §3。`?=` 说的是配置默认值，模型仍检查核数和 RAM。四核只列为后续首次使用前需确认的能力。 | qemu-engineer 核对固定模型的实际参数、允许的核数和内存；后续如启用四核，先确认拓扑、次核入口和唤醒、适用的 PSCI 通道、每核中断及复位。新机型的变量与启动器实际消费按 VY5-08 的适用范围取证。 |
+| A5-003 | **已解决（正文）。** L154–160、L192–194、L209–221、L304–306 区分安全 EL3 的 ROM/raw BIOS、轮询 PL011 和宿主复位，与未来 Linux Image、DTB、登录设备及客户机复位。当前配置没有 `QB_DEFAULT_KERNEL=Image` 的启动承诺，`linux-tiger` 明示为临时 PN，旧 `minboot-image` 沿用已发布的标准 `qemuboot` 路线。 | 首次实际启动 Linux 前，由对应工程成员按 VY5-09 提供真实 PN/PV、上游和 patch、选定启动路径、Image/DTB 的装载地址与入口/异常级、串口描述和驱动。后续以实际 `.qemuboot.conf`、helper 二进制、完整 argv 和运行证据确认接通。 |
+| A5-004 | **已解决（正文）。** L164–170、L192–194 只声明当前有依据的 `serial`，RTC 留到后续。第 4 章 §4.2 的三个实际地址窗口及 A-005 §4.1a 的 RTC 预留支持这一边界。 | VY5-04 核对 `serial` 在锁定层中的消费者。若后续启用 RTC，由工程成员先落实模型、时钟、中断、复位、设备描述和驱动，再验证运行。 |
+| A5-005 | **部分解决。** L164–170 已将 tar/ext4 解释为产物格式，删除 ext2/FAT 能力暗示。L194 正确把前置条件放在首次读取 BL2/FIP 之前，但只列控制器、片选和固件读取路径。遗漏 A-005 §6/§7.1 明确要求的芯片最小读模型、后端镜像布局及读出字节的对账判据。 | writer 在 L194 补明首次使用门槛。qemu-engineer 与 yocto-engineer 在采用 SPI NAND 的章节分别给出主控/实际片选/芯片读模型与 TF-A IO/后端镜像布局，并保留读出数据和输入镜像一致的证据，按选型核对 ECC 与坏块处理。若初次 TF-A 实验用其他介质，注明该实验覆盖的介质。第 5 章解析实验可独立验证。 |
+
+- 覆盖边界：此次为固定书稿与既有证据的静态架构核对。未 SSH、未核验服务器当前检出、未执行 BitBake、QEMU、runqemu 或 VY5-01～09，未改书稿、设计、工程或其他成员记录。第 4 章冷启动、两次宿主复位与 UART 结果来自既有证据。调度和回报依据为当前项目经理会话中核对过的用户原始授权，后续由项目经理衔接。
+
+### qemu-engineer 的统一修订稿复核（2026-11-21）
+
+- 复核人 `book-yocto / qemu-engineer`，结论 **revise**。Q5-003、Q5-004 的正文问题已解决。Q5-001 的首次阅读路径已对齐，续做路径仍需补明；Q5-002 的 CPU/加速器和固定内存已校准，仍需补 RAM 热插拔边界；Q5-005 的产物与存储表述已修订，首次读取的验收条件仍需补齐。
+- 固定版本为 `D:/book-yocto` 的 `feature/t-018-chapter5-revision@96d127f0bc51478c9e2c3067a36afd3c4a749b5e`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `0180983dd2fd062e1b12b36e2488d24288d19757`，工作树 SHA-256 `27b9d7661b6568682ce872b86c6411cfc3a1b7d1b10563927aaec187cd9130ba`，306 行。第 4 章仍为 D-016 批准的 blob `b1311b25af54c4b0f03b5bdada1b193de67b487e`。已核对书稿远端地址、分支、HEAD、main 祖先及正文摘要，已跟踪文件无改动，既有未跟踪 `yocto/debug.log` 未读、未暂存。OPC 起点 `19be2e2499483e1ca141d47caf9dde3a39dc116a`，`project/book-yocto` 为其祖先。
+- 已刷新 TEAM、本人及项目经理配置、WORKSPACE、任务安排与相关决定，以 Git 内容对比核对根规则、角色、三项有效技能及相关成果。已从当前项目经理会话 `01a1f978-4a24-7453-ad19-baaf25561235` 核验用户原始调度与逐人回报授权 `01a1f9aa-0c3c-7e61-9bd6-00857fe28dba`、本轮接管确认和 `tiger` 实测地点授权，并核对项目经理已交出仓库执行。
+- 实际读取固定第 5 章全文、第 4 章 §4.1、§4.3.4、§4.5.2～4.5.3、§4.6.2～4.7，及作者交付、架构复核、A-005 v0.2 最小平台及首次使用契约和[第 4 章人工校审参考](artifacts/work-records/t016-chapter4-manual-review-style.md)。在 `tiger` 只读核对干净的工程 `main@79d9696c1d37fcbf65724eb05a253b3168d2eab7`、本地 `chapter4` 解引用为同一提交、Poky HEAD `77d1feb37e280733684ae8a9449fb031d5d7ff40`。以 `git show` 完整读取该工程提交的 `conf/machine/tiger.conf`、`recipes-test/minboot/minboot_0.1.bb`、`recipes-core/images/minboot-image.bb` 及 `recipes-devtools/qemu/files/0001-arm-add-minimal-tiger-machine.patch`。前三份 blob 与[最终构建回执](artifacts/work-records/remove-tests-minboot-result.json)一致，补丁 blob 为 `b9a2c06c74f9b90c4f8762c1bb35a488ebf548de`，直接核对其中 `tiger_init`、机型类及 Kconfig/Meson 注册。执行证据引用[配套发布回执](artifacts/work-records/t016-chapter4-release-20261120.json)、[最终监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)及[早期模型验证报告](artifacts/work-records/t016-qemu-model-validation.md)各自的固定版本。
+
+| 原编号 | 修订稿位置与结果 | 剩余输入与责任 |
+|---|---|---|
+| Q5-001 | **部分解决。** L3–7、L37–59、L265–300 从已发布的 `chapter4`、`MACHINE=tiger` 与 minboot 接续，经 `qemuarm64` 对照转入 `tiger-aarch64` 的配置解析。固定工程两份 minboot 配方均限定 `^tiger$`，切回后用原 `tiger` 部署目录、`minboot-image-tiger.qemuboot.conf` 与 UART 观察点复跑，符合第 4 章。L94–106、L125–132 对续做时已有同名配置仍缺明确分支，L44–48 的既有备份也需判定是否属于本次恢复点。 | writer 补明所有搜索根均无匹配时才走缺失演示。已有同名文件时保留内容，核对实际首命中是否为预期的 `meta-tiger` 文件，再续做；创建分支命令仅供首次使用。恢复前确认 `local.conf.before` 保存的是本次实验前的 `tiger` 配置。Yocto 在 VY5-01/02 留存实际命中、切换、恢复字节与原 minboot 路线的证据。 |
+| Q5-002 | **部分解决。** L178–194 已使用 `-machine tiger -accel tcg -cpu cortex-a53 -smp 1 -m 1024`，并查询 `QB_SMP` 和 `QB_MEM`。固定补丁限定 TCG、A53、当前及最大核数均为 1、RAM 恰好 1024 MiB，且要求最大 RAM 与初始 RAM 一致。原问题中的 RAM 热插拔限制尚未写明。 | writer 在 L185 的固定内存说明旁补一句当前模型不支持 RAM 热插拔。VY5-08 核对新机型实际展开的参数；四核能力及核数、内存拒绝路径的重跑留给对应模型验证安排。 |
+| Q5-003 | **已解决（正文）。** L154–160、L192–194、L209–221 把 `KERNEL_IMAGETYPE`、`SERIAL_CONSOLES` 和临时 PN 限定在各自用途。固定补丁拒绝 kernel、initrd、DTB 输入，需要可读、非空且不超过 1 MiB 的 raw BIOS。ROM 从地址 0 映射，CPU 经 `rvbar=0` 从安全 EL3h 启动，PSCI 关闭。固定 minboot 配置把 kernel、fstype、rootfs 设为 `none`，既有监控器记录覆盖宿主复位。 | VY5-08 对新机型保留配置解析范围。首次实际运行 Linux 前，按 VY5-09 锁定固件链或直通启动路线、Image/DTB 装载及入口/异常级、PL011 设备描述/时钟/中断/驱动，检查实际部署配置和 argv。客户机复位需按选定接口另取运行证据。 |
+| Q5-004 | **已解决（正文）。** L164–170、L192–194 只把 `serial` 用于当前串口说明，RTC 留到后续。固定补丁的设备装配为轮询 PL011 UART0，接第一个串口后端，时钟为 24 MHz，UART IRQ 未接，未实例化 RTC。 | VY5-04 核对声明的 `serial` 消费者及变量展开。RTC 的模型、时钟、中断、复位及 guest 证据随其首次实际使用补齐。 |
+| Q5-005 | **部分解决。** L164–170 已把 tar/ext4 限定为镜像产物格式，固定模型的 ROM、RAM、PL011 装配没有块设备或 SPI NAND。L194 的阶段正确，仍需写明芯片最小读模型、后端镜像布局及字节一致性判据。 | writer 按 A-005 §6／§7.1 补条件。在首次通过 SPI NAND 读取 BL2/FIP 的阶段，QEMU 侧须有主控、实际 CS 及芯片 reset/status/最小读行为；与 Yocto 对齐 TF-A SPI 初始化和读取路径、后端格式、区间与长度，并按选型核对所需 ECC/坏块条件。验收以实际读出的 BL2/FIP 字节与输入镜像对应区间一致为准。使用其他测试介质时记录其覆盖范围，本章先独立验证配置解析。 |
+
+- 给 Yocto 的运行判据。VY5-01 使用 `MACHINE=tiger`、已发布 `chapter4` 资产和 §5.6.1 的绝对部署路径，按第 4 章 §4.3.4 核对宿主 `/dev/net/tun` 前提、实际 helper/argv、串口 `TIGER-CH4: Hello from UART0!` 以及退出结果。VY5-08 在当前 `tiger-aarch64` 先保存 QB 变量及赋值来源，生成/部署与启动证据只对应实际选定并具备条件的可运行对象。按 D-010 记录每个状态、命令、原始 stdout/stderr、独立退出码和恢复证据，按 D-015 保留持久 QEMU 源码及 Git 历史。
+- 覆盖边界。完成固定正文、对应工程源码和既有证据的静态复核。未重跑 BitBake、QEMU、runqemu、模型矩阵或 VY5-01～09，也未核验服务器当前展开的 31 项补丁、持久源码及 QEMU 二进制。第 4 章监控器和早期模型矩阵结论沿用各自证据版本。书稿、模型、构建和服务器配置均未修改，保留 T-018 原评审及任务状态。
+
+### yocto-engineer 的实测与统一修订稿复核（2026-11-21）
+
+- 结论 **revise**。已核验当前项目经理会话中用户的串行执行及回报授权、本轮接管确认和 `ssh tiger` 实测授权。OPC 起点 `d8708b8871389ca1085f2f94322fa949f46f0e6b`。固定书稿 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`，第 5 章 blob `0180983dd2fd062e1b12b36e2488d24288d19757`，SHA-256 `27b9d7661b6568682ce872b86c6411cfc3a1b7d1b10563927aaec187cd9130ba`。
+- VY5-01～04 / Y5-001～004。三机型的配置与镜像查询均退出 0，恢复后读回 `tiger`。验证机型缺失的 sanity 报错及退出 1、`BBPATH` 首命中、`include`/`require`、默认和 override、镜像格式与串口变量。固定稿须补上续做/备份条件和 `MACHINE_FEATURES` 实际回填。仅声明 `serial` 时得到 `serial rtc qemu-usermode`，补测排除 `rtc` 后得到 `serial qemu-usermode`。
+- VY5-05～06 / Y5-005～007。按全局 `-e`、镜像 `-e`、内核 `-e`、dry-run 的次序，无临时首选的退出码为 `0/0/0/0`，选中 `linux-dummy 1.0`，完整 dry-run 3415 项。追加暂定首选的退出码为 `0/1/1/1`。内核目标缺 `virtual/kernel`，镜像 `-e` 另报 `kernel-module-loop` 运行依赖链。`qemuarm64` 用实际 `linux-yocto` 验证 `6.6%` 匹配 `6.6.151+git`，`999.0%` 告警后回退。
+- VY5-07～09 / Y5-008～009。`zlib:do_compile` 的 A53/A57 签名不同，恢复 A53 后回到原签名。本轮改用 A57 的 sigdata 验证选项，独立目标环境查询曾超时。`tiger-aarch64` 实测 QB 展开且 `core-image-minimal` 无 qemuboot 生成任务。隔离发布版 `minboot-image` 实际构建 741 项成功，匹配配置与 helper/argv，观察到 UART 标记，`Ctrl+a`、`x` 后退出 0。VY5-09 待真实内核与平台接口。调优后的实际编译、缓存命中、新机型启动和后续平台运行仍缺证据。
+- 证据与终态。详见 [D-010 实测报告与 Y5 回填说明](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)，原始 argv、stdout、stderr、退出码、配置输入和签名随报告归档。共享机上的既有 QEMU `externalsrc` 覆盖被保留，发布态从单独的临时构建目录复跑。共享配置、部署文件摘要和 Poky、`meta-tiger`、持久 QEMU 源码的分支、HEAD 与工作树核对一致。书稿和正式工程基线保留，本轮申请由项目经理衔接作者回填及独立复核。
+
+### writer 实测回填与第二次统一修订（2026-11-21）
+
+- 作者与任务：`book-yocto / writer`，T-018。依据 2026-11-21 的串行调度，读取三份最新专业意见和 [Yocto 实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)，以原始记录回填并交付独立评审候选稿。任务保持 `in_progress`。
+- 接续版本：OPC 起点 `4a44768b49f4cd19f6fa19a0c25e85e66e352df5`。书稿 `D:/book-yocto` 的 `feature/t-018-chapter5-revision@96d127f0bc51478c9e2c3067a36afd3c4a749b5e`，第 5 章 blob `0180983dd2fd062e1b12b36e2488d24288d19757`，文件 SHA-256 `27b9d7661b6568682ce872b86c6411cfc3a1b7d1b10563927aaec187cd9130ba`。
+- 固定评审稿：书稿同一分支 `a6784577136504f8b72867999331a22849a39b90`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `222c7cc1239795deec09a0c1faa7f41a5627b64a`，文件 SHA-256 `edca6999099ac48c78ed020be96adf45b9dfe47073ca96333ef7b5ecdbf13cd0`，530 行。第 5 章的证据从上一固定稿的实际输入取得，正文中的隔离目录与读者示例路径有别；主配置的 BitBake 设置及顺序与实测相同，可选 RTC 排除行单独注明。
+- D-017 跨章回指：独立书稿提交 `36535140d8ee559a91e99fc85e023057a49164f0` 仅修改 `yocto/task17-16-发布与合规交付.md:193`。第 15 章 15.7 节仍有 `bitbake tiger-image`、`bash /home/oops/workspace/meta-tiger/scripts/mknandimg.sh` 和启动命令，因此改指 15.7 的 dev 态总装步骤，保留第 16 章使用 prod 构建实际核验产物的判断。第 15 章正文无改动。
+- 原始证据：本机重新核对 [配置、诊断和签名归档](artifacts/work-records/t018-chapter5-config-raw-20261121.tar.gz) 的 SHA-256 `23e6ce5929651b8bad78a640a89e61ca350cda7760231d83b174423b8b64ddde`、[发布版 minboot 归档](artifacts/work-records/t018-chapter5-minboot-raw-20261121.tar.gz) 的 SHA-256 `f4984548fbe605ccb647688f19dcbbd5c22247e9b2f359d7855a4ebc2b2d460f`。在归档内对照输入状态、命令及退出码、stdout/stderr、配置搜索、签名 dump、部署资产和 helper/argv；原始归档和报告原样保留。
+
+| 编号 | 第二次作者处理及证据范围 |
+|---|---|
+| A5-001、Q5-001、Y5-001～002、W5-001、R5-001/003、VY5-01～02 | §5.1.2、§5.2.3、§5.3.2、§5.6.1 增补本次实验备份来源、同名时跳过缺失演示、首命中核对及续做分支。核对 `01-*-global/image`、`01-recovered-machine` 与 `02-*` 的三机型查询、恢复后读回 `tiger`、缺失时退出 1 和 build/layer 首命中。保留 qemuarm64 展开行及 `IMAGE_INSTALL` 引号内 的原始尾随空格。 |
+| Y5-003、R5-004、VY5-03 | §5.2.2、§5.3.2、§5.5.2 回填缺失与有语法错的 `include/require`、预设 DEFAULTTUNE、实际 A53 调优、`?=`、`??=` 和机型覆盖结果；出处 `03-*`。预设 A57 但只包含 A53 时，保留默认名且 A57 对应定义未展开。 |
+| A5-004、Q5-004、Y5-004、R5-005、VY5-04 | §5.4.1～2 回填 `Image`、串口变量和两种 `+=` 结果，说明默认回填的 `rtc` 不支持板级能力判断。补测的可选 `MACHINE_FEATURES_BACKFILL_CONSIDERED += "rtc"` 与其输出单列，做完撤回，未把它混入后面的 provider 和签名主配置。证据为 `04-*` 和 `04-rtc-optout`。 |
+| Q5-002、A5-002、Y5-008、R5-002、VY5-08 | §5.4.3 补固定 RAM 热插拔限制，五项 QB 值逐项与实际查询一致。新机型镜像在所测配置的任务表没有 `do_write_qemuboot_conf`。§5.6.1 引用隔离发布态的真实 `bitbake minboot-image`（741 项统计、721 项无需重跑、退出 0）和 `runqemu`（UART、受控退出 0）。实际启动使用隔离路径，其参数和主配置对应，启动配置及 raw BIOS 与共享目录的对应文件摘要一致。覆盖冷启动与退出；第 4 章原有复位证据属其原执行。 |
+| W5-007、Y5-006～007、R5-007～008、VY5-05 | §5.5.3 回填 `0/0/0/0` 与 `0/1/1/1`，前态实际选中 `linux-dummy 1.0`。3415 项来自使用已有下载目录并禁网后的完整 dry-run；两次超时仍按原回执注明。分别对照内核 `virtual/kernel`、镜像 `kernel-module-loop` 运行依赖链和 dry-run 的 `virtual/kernel` 构建依赖链，候选原文、独立退出码及撤回前后状态取自 `05-*`。 |
+| W5-003～004、Y5-005、R5-006、VY5-06 | §5.5.4 用实际的 qemuarm64/`linux-yocto` 对照。回填 `6.6%` 选中值、`999.0%` 告警与退出 0 后回退，以及 `SRCREV_machine`。出处 `06-*`；暂定 `linux-tiger` 的真实选择仍待工程阶段。 |
+| W5-008、Y5-009、R5-009/012、VY5-07 | §5.4.4 回填 A53/A57/恢复 A53 时同一代表任务 `zlib 1.3.1:do_compile` 的签名。A57 的配方环境查询超时，编译参数取自对应签名 dump；恢复后签名与起点一致。证据为 `07-*`；此组不提供 sstate 命中、实际编译、全量签名或耗时结论。 |
+| A5-005、Q5-005、A5-003、Q5-003、VY5-09 | §5.4.3 补 SPI NAND 首次读 BL2/FIP 的芯片最小读模型、后端布局和实际读取字节对账，以及所需 ECC/坏块条件和其他介质的覆盖范围。真实内核配方与 patch、Image/DTB 装载和入口、串口驱动、SPI NAND/TF-A IO、Linux 或新机型启动仍是后续输入。 |
+
+- 自查：`git diff --check`、框架结构与本地链接校验通过；第 5 章 24 个标题、52 组围栏、两幅等宽图、本章节号回指及 23 个 Bash 代码块语法检查通过。20 处正文输出节选逐行、按原顺序在相应原始文件核对，包括空白。实测退出码矩阵、首命中和主配置值已同归档交叉核对。本轮作者操作均为文稿编辑与静态检查。
+- 范围与下一位：两个书稿提交均保存在本地 feature 分支，其余章节、原 D-017 接续成果、第 4 章批准 blob `b1311b25af54c4b0f03b5bdada1b193de67b487e` 和发布证据保持不变。既有未跟踪 `yocto/debug.log` 保留。由项目经理核对并衔接 reviewer 独立复核固定稿及上述证据，之后按登记流程由用户确认定稿。
+
+### reviewer 的独立复核（2026-11-21）
+
+- `book-yocto / reviewer`。结论 **revise**。关键输出与归档相符，正文的工作区准备、发布态复跑和 dry-run 输入仍需补齐。可作为带问题清单的审阅稿呈用户，达到可照做的定稿状态前须处理 R5-013、R5-014 并按改动范围复核。
+- 本次锁定书稿 `D:/book-yocto` 的 `feature/t-018-chapter5-revision@a6784577136504f8b72867999331a22849a39b90`，`yocto/task06-5-写第一份MACHINE配置.md` 共 530 行，blob `222c7cc1239795deec09a0c1faa7f41a5627b64a`，工作区文件 SHA-256 `edca6999099ac48c78ed020be96adf45b9dfe47073ca96333ef7b5ecdbf13cd0`。第 4 章 blob 与 D-016 批准值 `b1311b25af54c4b0f03b5bdada1b193de67b487e` 一致，书稿已跟踪文件干净。OPC 起点 `e71b7ac4ad2e56a511f26b1faf444a26b39e4226`，两边的目标长期分支均为当前 feature 的祖先。依据当前项目经理会话内用户直接授权逐位调度及回报，以及用户确认该会话接管本轮；项目经理交出仓库后开始复核。
+- 完整通读固定第 5 章，核对第 4 章 §4.1、§4.3.4、§4.5～4.7，读取作者两次回执、三份专业意见、相关决定、[第 4 章人工校审参考](artifacts/work-records/t016-chapter4-manual-review-style.md)和 [Yocto 实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)。直接核对[配置归档](artifacts/work-records/t018-chapter5-config-raw-20261121.tar.gz)和 [minboot 归档](artifacts/work-records/t018-chapter5-minboot-raw-20261121.tar.gz)的输入、命令、返回码、原始输出和恢复记录。两包 SHA-256 分别为 `23e6ce5929651b8bad78a640a89e61ca350cda7760231d83b174423b8b64ddde`、`f4984548fbe605ccb647688f19dcbbd5c22247e9b2f359d7855a4ebc2b2d460f`，与原记录一致。实测归原执行者，实测稿为 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`。本次通过原始输入与后续正文对照判断证据适用范围。
+
+| 原编号 | 结论 | 固定稿位置与证据 |
+|---|---|---|
+| R5-001 | 部分解决 | L3–7、L35–72、L110–182、L468–524 已把第 4 章的 `tiger` 裸固件接到两个 MACHINE 的用途、同名文件续做、备份和恢复；VY5-01 确认三机型查询及恢复为 `tiger`。L37–44、L499–517 仍缺与实际隔离输入相符的读者步骤，见 R5-013。 |
+| R5-002 | 已解决（能力与配置边界） | L200–208、L260–304 核对单核 A53/TCG、1024 MiB、无 RAM 热插拔、raw BIOS/EL3/轮询 UART。`08-new-image-vars` 和 `08-new-image-tasks` 支持 `IMAGE_CLASSES` 与当前任务表无 qemuboot 生成任务；`08-minboot-tasks` 有该任务。SPI NAND 首次读取的芯片、后端、TF-A 和实际字节对账条件已写明。 |
+| R5-003 | 已解决 | L76–142 写明可选包含、首命中以及随后 sanity 检查。`02-layer-only`、`02-shadow` 的 marker 和实际 includes 行均能区分层内和构建目录的命中；`02-missing` 在确实缺失时退出 1。正文给出已有机型文件时跳过缺失演示的分支，并补 `genericarm64.conf`。 |
+| R5-004 | 已解决 | L101–108、L146–192、L354–356 对照 VY5-03 的缺失/语法错四态、A53 实际变量、已在 `local.conf` 预设 A57 只含 A53 定义、两类默认值及机型 override。包含链按 `arch-armv8a.inc` 的下游多级展开，L258 的 `+=` 前提与两个实测输入一致。 |
+| R5-005 | 已解决 | L33、L63–70、L222–258 区分赋值来源、最终变量、机型能力和镜像格式。VY5-01/04 核对 `IMAGE_INSTALL` 引号内尾随空格、`IMAGE_FSTYPES` 前导空格与预设 cpio 的结果。只写 `serial` 时 OE-Core 回填得到 `serial rtc qemu-usermode`，临时排除 `rtc` 得 `serial qemu-usermode`；归档的后续 provider 与签名输入恢复了主配置。 |
+| R5-006 | 核心问题已解决 | L344–356、L439–464 用 VY5-06 的 `06-match`、`06-miss` 核对 `6.6%` 匹配 `6.6.151+git`、`999.0%` 告警且返回 0，`SRCREV_machine` 对应机器源码。暂定 PN、PV 首选和源码基线已区分；告警展示见 R5-015。 |
+| R5-007 | 已解决（查询与诊断） | L358–437 逐条保存 BitBake 退出码再筛选，两态分别为 `0/0/0/0` 与 `0/1/1/1`。核对 `05-preferred-kernel.stderr` 的 `virtual/kernel`、镜像查询额外的 `kernel-module-loop` 运行依赖链和 dry-run 的 `virtual/kernel` 构建依赖链。两条失败的目标查询确无 PN/PV；限定为本次现场输入。计划的复现输入见 R5-014。 |
+| R5-008 | 已解决 | L333–342、L394–437 以两态候选和实际首选解释兼容性、`BBMASK` 与 `linux-dummy`。归档前态选中 `linux-dummy 1.0`，后态因首选 `linux-tiger` 被跳过，其余五个候选按机型兼容性被跳过。正文把缺少虎板实用内核与能排出计划分开。 |
+| R5-009 | 已解决 | L306–329 对照 `07-*-signature-source.txt`、签名 dump 和 `07-diff-a53-restored`。三次签名生成退出 0，A53 与恢复为 `511f04b1…`，A57 为 `31616821…`，恢复对比退出 0 且无差异。A57 独立 `-e zlib` 超时 124，参数来自对应 sigdata。结论限定于 `zlib 1.3.1:do_compile` 的签名。 |
+| R5-010 | 已解决 | 第 5 章已移除内部 task 编号、章末交付 tag 和旧独立 fork 叙事，保留第 4 章配套工程 `chapter4` 的真实获取用途。D-017 的旧回指核对见下。 |
+| R5-011 | 已解决（体例） | 核对 H1/H2/H3、章首对话、紧凑列表、单行绝对路径初始化、配置和解释相邻、两幅等宽图的列及 52 对围栏，23 个 Bash 块通过本机 `bash -n`。真实摘录保留关键空格。读者环境衔接仍见 R5-013、R5-014。 |
+| R5-012 | 部分解决 | 关键输出可追溯。3415 来自缓存下载、禁网后的 `-n` 日志；741 来自独立发布树 `bitbake minboot-image`，其中 721 项无需重跑。`08-release-runqemu` 原始记录核实 helper sysroot 的 QEMU 8.2.7、raw BIOS 与实际 argv、UART 标记、`Ctrl+a` 后 `x` 和退出 0。主线的原始输入还未完整接入正文步骤，见 R5-013、R5-014。 |
+
+| 新编号 | 严重度与位置 | 可验证问题和修订验收（原稿责任人 `writer`） |
+|---|---|---|
+| R5-013 | **P1，阻断按正文复现**。第 5 章 L37–58、L161–182、L499–517 | 入口实际指向共享 `build` 和当前工程，实测用的是从 `chapter4` 导出的层及排除了共享 devtool workspace 的隔离树。`00-layer-isolated.stdout`、minboot 的 `build-input.json` 与 `commands.jsonl` 明示两套树、各自的层配置及命令 cwd。共享配置实测前确有 QEMU `externalsrc`；L499 虽提醒另建发布态目录，但只示范原目录的 `runqemu` 路径，也没有给出从新目录得到 `MACHINE=tiger`、登记发布层和核对 `EXTERNALSRC` 的完整步骤。照抄可能继续使用旧部署产物或开发中的 QEMU，无法对应本章宣称的发布版复跑。请给出可操作的发布态分支，用绝对路径明确新构建目录、已恢复的 `local.conf`、正常 layer 和版本、发布前检查，以及指向同一构建树新产物的启动命令。入口也要明确共享目录可沿用的前提及启用覆盖时的安全隔离办法。若引用 741/721，注明实测使用既有下载目录并配置了本地 sstate 镜像，不从计数推断缓存命中项。验收以有效机型、配方来源、部署配置、helper/argv、UART 与退出码匹配为准。 |
+| R5-014 | **P2，影响 dry-run 对照的可复现性**。第 5 章 L360–391 | 退出码表将 0 列为无首选态的观测值，但当前操作顺序只在结果段提到下载目录和禁网，未交代何时在隔离配置中设 `DL_DIR`、`BB_NO_NETWORK`、校验本地 uninative 已备齐并给足等待时间。完整退出 0 的 `05-offline-before-complete` 输入包含两行显式设置，普通首次尝试与禁网短时限均记录 124。把准备或故障分支移到执行前，限定退出码 0 和 3415 项只对应归档输入，对照结束后说明恢复哪些设置。保留超时与候选缺失的区别。 |
+| R5-015 | **P3，影响读者观察告警**。第 5 章 L443–461 | 将原始 `06-miss.stdout` 按正文 L446 的正则筛选，只显示 FILE、PN/PV、首选和 SRCREV，正文随后讲解的 `WARNING` 不在终端筛选结果中。告警确实保存在 `kernel-version.env`。补一条读该文件中首选告警的筛选或明确打开文件核对，保留这次查询退出 0 的事实。 |
+
+- D-017 的 `36535140d8ee559a91e99fc85e023057a49164f0` 只更正 chapter 16 L193。chapter 15 的 §15.7 L927–935 仍包含 dev 态的 `bitbake tiger-image`、绝对路径的 `mknandimg.sh` 和启动，改指 §15.7 准确，chapter 16 的 prod 重新总装条件仍适用。亦检查第 5 章专栏标题、初始化和主机路径，旧 `15.8` 及被清理专栏的标题检索无命中。
+- 本次独立复核覆盖 VY5-01～08 保存的适用观测及对应正文。VY5-09、`tiger-aarch64` 的实际启动、真实内核/DTB、Linux 串口、SPI NAND/TF-A 及完整启动链仍按首次使用阶段取证。签名试验没有实际编译、全量任务、缓存命中或耗时对照。minboot 本次运行覆盖冷启动和退出，第 4 章宿主复位使用其原证据。本轮未连接 SSH、重跑 BitBake/QEMU 或核验服务器现时状态；未跟踪的 `yocto/debug.log` 未读取、未暂存。书稿、工程、他人结论和任务状态由原责任人继续维护。
+
+### writer 针对性修订回复（2026-11-21）
+
+- `book-yocto / writer` 完成 T-018 的 R5-013～015 针对性修订，待 reviewer 复核。OPC 输入为 `814cf108bf7a364fe4e7937112a6e6484568b5ab`，书稿输入为 `a6784577136504f8b72867999331a22849a39b90`、第 5 章 blob `222c7cc1239795deec09a0c1faa7f41a5627b64a`。
+- 固定修订稿位于 `D:/book-yocto` 的 `feature/t-018-chapter5-revision@134b944a5048bc748ff29f3d8305946250b4e986`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，Git blob `2ded3c850f53d30bd8724679072281df394eface`，工作区文件 SHA-256 `b134273719a099426ddd1623b5db9458c58b409f1dcb22c797f94fc57e3f92a6`，664 行。
+- 依据 [Yocto 实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md) 和两份原始归档。配置包 SHA-256 `23e6ce5929651b8bad78a640a89e61ca350cda7760231d83b174423b8b64ddde`，minboot 包 SHA-256 `f4984548fbe605ccb647688f19dcbbd5c22247e9b2f359d7855a4ebc2b2d460f`，均重新核对一致。原始运行归 Yocto 执行轮，本轮只编辑并静态检查。
+
+| 编号 | 作者处理 | 实际依据与覆盖边界 |
+|---|---|---|
+| R5-013 | §5.1.2 补取 `chapter4`、核对工程及 Poky 提交、判断共享层和 QEMU `externalsrc` 的具体检查。配置实验的命令、备份和机型文件统一指向读者自己的 `build-chapter5` 和独立工程副本。§5.6.1 从 `chapter4` 导出发布层、复制已恢复的 `tiger` 配置，四层登记、版本、有效机型、QEMU 配方及 patch 来源、`TMPDIR` 下的新部署目录、构建和启动始终使用 `/home/oops/workspace/build-chapter5-release`。 | 配置包 `00-layer-original.stdout`、`00-active-workspace-append.stdout`、`00-layer-isolated.stdout`；minboot 包 `build-input.json`、`commands.jsonl`、`01-release-machine`、`08-release-qemu-env`、`01-release-build`、`08-assets.json` 和 `08-release-runqemu`。归档使用两套临时隔离树，正文用固定目录复述。741/721 保留为使用已有下载、禁网和配置本地 sstate 镜像的实际摘要，不推断镜像命中项。读者目录下的整套步骤本轮未实跑。 |
+| R5-014 | §5.5.3 在命令前列出现有下载目录、锁定主机的完整 uninative 归档 SHA-256 校验、临时 `DL_DIR`／`BB_NO_NETWORK`、等待及备份。完成后撤回两行临时首选，用备份恢复实验 `local.conf`，保留日志。将超时与依赖缺失分开，3415 只对应归档输入下完整结束的计划。 | 配置包 `05-before-plan` 记录 180.006 秒及退出 124，日志含实际 uninative 文件和期望摘要。`05-offline-before` 为 210.012 秒和退出 124，`05-offline-before-complete` 用时 499.287 秒、退出 0。禁网的首选态依赖诊断退出 1。三种 `-e` 退出码仍按主配置的独立查询。正文中的归档校验、备份和恢复命令通过静态检查，未在新目录复跑。 |
+| R5-015 | §5.5.4 在 `999.0%` 对照下增加对保存的 `kernel-version.env` 的精确告警筛选，保留查询退出 0 并回退到已存在版本的事实。 | 对照 `06-miss` 的 `commands.jsonl` 与原始 stdout，确认新增筛选词与保存的实际告警逐字一致。该处无需新增 BitBake 运行证据。 |
+
+- 自查结果：`git diff --check`、框架配置及链接校验通过。24 个标题、65 组围栏、32 个 Bash 代码块的语法、两幅图和内部节号检查通过，20 处正文输出从原始记录逐行核对。检查了临时设置先于 dry-run、备份恢复、两套构建树路径以及发布态三处工作目录检查。新增读者步骤的端到端执行仍未验证。
+- 本轮只提交第 5 章与本作者回复，提交均为本地。第 4 章批准正文及其发布证据保持冻结，既有 `yocto/debug.log` 保留。VY5-09、新机型启动、实际全量编译与缓存命中仍待后续取证。下一位为 reviewer，针对本固定版本复核三项修改。
+
+### reviewer 的针对性复核（2026-11-21）
+
+- `book-yocto / reviewer`，结论 **revise**。隔离建树、同树构建与启动、首选告警均有对应步骤。归档中两次成功操作都在 uninative 安装失败、BitBake 自动禁用 uninative 后完成，正文仍需注明该实测条件。当前可作为带说明的审阅稿，补清 R5-016 后再交用户最终通读确认。
+- 固定书稿 `D:/book-yocto`，`feature/t-018-chapter5-revision@134b944a5048bc748ff29f3d8305946250b4e986`，`yocto/task06-5-写第一份MACHINE配置.md`，664 行，blob `2ded3c850f53d30bd8724679072281df394eface`，工作区文件 SHA-256 `b134273719a099426ddd1623b5db9458c58b409f1dcb22c797f94fc57e3f92a6`。与上一受评提交 `a6784577136504f8b72867999331a22849a39b90` 相比只修改该章，第 4 章仍为 D-016 的获批 blob `b1311b25af54c4b0f03b5bdada1b193de67b487e`。OPC 起点 `21c08b1cc35445fdca06655386499ba61280e343`，两个目标分支均为对应 feature 的祖先。已刷新在册身份、任务与工作区，核对当前项目经理会话内用户直接授权的串行调度与回报。
+- 读取原 R5-013～015、作者回复和本次完整差异，按 [第 4 章人工校审参考](artifacts/work-records/t016-chapter4-manual-review-style.md)及 [Yocto 实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)对照[配置归档](artifacts/work-records/t018-chapter5-config-raw-20261121.tar.gz)和 [minboot 归档](artifacts/work-records/t018-chapter5-minboot-raw-20261121.tar.gz)。两包重新核对 SHA-256，分别为 `23e6ce5929651b8bad78a640a89e61ca350cda7760231d83b174423b8b64ddde` 和 `f4984548fbe605ccb647688f19dcbbd5c22247e9b2f359d7855a4ebc2b2d460f`。32 个 Bash 块通过本机 `bash -n`，并在归档 stdout 上执行了相关筛选。
+
+| 原编号 | 结果 | 依据与剩余边界 |
+|---|---|---|
+| R5-013 | **已解决（隔离与路径）** | L35–94 固定 Poky 和 `chapter4`，从工程副本和四层 `BBLAYERS` 开始，保留共享 devtool 与持久源码。L568–648 先恢复实验 `tiger`，再导出 `chapter4`，在独立发布树依次核对机型、配方和部署路径、构建及启动。`00-layer-isolated.stdout` 与 `build-input.json` 支持四层和隔离输入，原始 `08-release-qemu-env.stdout` 可筛到固定配方及 tiger 补丁，最终环境无 `EXTERNALSRC` 两项。实际 `bitbake minboot-image` 和 `runqemu` 使用同一个归档临时构建目录和该目录的 `.qemuboot.conf`，UART 与退出 0 有据。正文的读者目录、Git 克隆、复制和新增的构建前检查未经端到端运行。741/721 统计的 uninative 条件仍见 R5-016。 |
+| R5-014 | **部分解决** | L402–515 把 `DL_DIR`、`BB_NO_NETWORK`、配置备份和等待条件提到命令前，结束后恢复原值。`05-before-plan`、`05-offline-before` 分别于 180.006 秒、210.012 秒退出 124，无首选的完整禁网试验于 499.287 秒退出 0，3415 项；有首选的禁网 dry-run 退出 1，并记录 `virtual/kernel` 依赖链。三条 `-e` 的 `0/0/0`、`0/1/1` 来自主配置，正文已分别注明。现在的命令块会在禁网设置下同时执行三条 `-e`，该组合未实跑。归档未证实正文 SHA-256 检查后的启用态，见 R5-016。 |
+| R5-015 | **已解决** | L519–545 对 `kernel-version.env` 新增 `grep -F`。将同一模式应用到 `06-miss.stdout`，退出 0 并匹配一行 `999.0%` 首选告警。原 `bitbake -e virtual/kernel` 退出 0，最终 `PV` 是 `6.6.151+git`。 |
+
+- **R5-016（P2，证据适用范围）**。第 5 章 L404–429、L459–462、L608–640。首轮 `05-before-plan.stdout` 给出的 SHA-256 是 Poky 请求的期望值。归档没有保存完整 tar.xz 通过该校验的回执。`05-offline-before-complete.stdout` 第 22 行和 `01-release-build.stdout` 第 22 行均记录 `Disabling uninative as unable to install uninative tarball`，安装命令链返回 127，随后两个外层 BitBake 命令均退出 0。原始日志无法将 127 唯一归因于解包或重定位这一步。完整归档校验是可保留的读者准备步骤；3415 和 741/721 目前只由自动禁用后的运行支持。请在两处摘要附近注明该现场条件及可能的环境差异。若要确认 uninative 正常启用时的任务统计、缓存和发布运行，需对应输入的新证据。这项补充可直接依据已保存日志修订。
+- 本轮通过固定正文和归档完成静态复核，未 SSH、运行新增读者流程、核验服务器现时文件，或重新运行 BitBake、QEMU。VY5-09、新机型真实启动及后续启动链仍在原覆盖范围之外。书稿、工程、原证据和其他成员记录没有写入；既有 `yocto/debug.log` 未读取、未暂存。
+
+### writer 对 R5-016 的处理回复（2026-11-21）
+
+- 固定稿位于 `D:/book-yocto` 的 `feature/t-018-chapter5-revision@68ed2d671aac062ae0e2cb5aaa040f544ad6f264`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `36e47d6d83aa5edc769343de334b86f74e9da3b5`，工作区文件 SHA-256 `79464d4b42024183d581e601c1cd453f5fd190b1a5774afde9a4a707ba516939`。接续书稿 `134b944a5048bc748ff29f3d8305946250b4e986`，OPC 起点 `79f9168c1437022253858476113b6dd20b07664a`。
+- R5-016 已按作者范围处理，待复核。第 5 章 §5.5.3 L459 和 §5.6.1 L637 分别注明 3415 项 dry-run 计划与 741/721 项实际发布版构建统计只覆盖各自归档现场。两次运行的 uninative 安装命令链均返回 127，BitBake 自动禁用后继续，外层命令均退出 0。uninative 正常启用时的任务统计尚无对应实测。
+- 证据为 [配置归档](artifacts/work-records/t018-chapter5-config-raw-20261121.tar.gz) 的 `t018-yocto-2syawj9m/evidence/05-offline-before-complete.stdout:22` 和 [minboot 归档](artifacts/work-records/t018-chapter5-minboot-raw-20261121.tar.gz) 的 `t018-minboot-2pi8qc_l/evidence/01-release-build.stdout:22`。同目录 `commands.jsonl` 分别记录 `bitbake -n core-image-minimal` 与 `bitbake minboot-image` 的外层退出码 0。两份归档的 SHA-256 与原记录一致。
+- 局部差异检查通过：仅替换两段说明，逆替换后与输入稿逐字节一致，两条摘要原文、命令和其余正文均保留。`git diff --check` 及框架结构与本地链接校验通过。本轮以既有证据限定统计范围，未重跑实验。书稿与本回复均保存为本地提交。
+
+### reviewer 的最后一次局部复核（2026-11-21）
+
+- `book-yocto / reviewer`，结论 **pass**。R5-016 和 R5-014 的剩余问题均已解决，可将本固定稿交用户最终通读确认。书稿位于 `D:/book-yocto`，`feature/t-018-chapter5-revision@68ed2d671aac062ae0e2cb5aaa040f544ad6f264`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `36e47d6d83aa5edc769343de334b86f74e9da3b5`，文件 SHA-256 `79464d4b42024183d581e601c1cd453f5fd190b1a5774afde9a4a707ba516939`。OPC 起点 `e3b4997420224867c6f7bf61a28d6e2007c02835`。已核对 R5-016、作者回复、用户串行调度与回报授权。上一受评稿与固定稿的差异仅为第 5 章 L459、L637 两段替换，命令和统计原文无变化。
+- **R5-016 已解决。** 对照[配置归档](artifacts/work-records/t018-chapter5-config-raw-20261121.tar.gz)的 `05-offline-before-complete.stdout:22` 和 [minboot 归档](artifacts/work-records/t018-chapter5-minboot-raw-20261121.tar.gz)的 `01-release-build.stdout:22`。两个日志均记录 uninative 安装命令链返回 127，BitBake 自动禁用后继续。各自 `commands.jsonl` 记录外层 `bitbake -n core-image-minimal` 和 `bitbake minboot-image` 均退出 0。L459 将 3415 限定为该次禁网 dry-run 的计划数，L637 将 741 项、其中 721 项无需重跑限定为该次实际构建，并保留 721 的计数边界。两处均明确 uninative 正常启用时尚无对应任务统计。两份归档 SHA-256 与原记录一致。
+- **R5-014 已解决。** 本轮补齐的是归档运行条件和退出码与统计的对应关系，前置下载目录、禁网、等待和恢复步骤沿用上一轮核对。复核范围限两处改动，已有证据支持原执行环境和上述结果。未经 SSH 重跑，未覆盖 uninative 正常启用时的运行与统计、读者路径的端到端执行，也未新增 VY5-09 或后续平台启动证据。
+
+### project-manager 串行交付核对（2026-11-21）
+
+- 用户指定的作者、架构师、QEMU 工程师、Yocto 工程师和独立评审者均已依次交付并向项目经理回报，各轮均在成员停止后衔接下一位。固定书稿提交 `68ed2d671aac062ae0e2cb5aaa040f544ad6f264`、第 5 章 blob `36e47d6d83aa5edc769343de334b86f74e9da3b5` 和工作树 SHA-256 `79464d4b42024183d581e601c1cd453f5fd190b1a5774afde9a4a707ba516939` 已核对一致；第 4 章批准 blob 仍为 `b1311b25af54c4b0f03b5bdada1b193de67b487e`。
+- 复核记录 `2aabab8c924dd3fa2fd79b0bbde8d0b6a3a35d2b` 为 `pass`，R5-013～016 已逐项闭环。两份 Yocto 原始归档的本地 SHA-256 与实测报告一致。实测覆盖 BitBake 2.8.1 下的机型切换/恢复、配置及提供者诊断、代表任务签名与发布版 minboot 构建和启动。新书稿的隔离目录步骤经静态复核，整套读者步骤尚未端到端运行；uninative 正常启用时的相同统计、新机型完整启动与 VY5-09 均无本轮实测结论。
+- T-018 进入 `in_review`，将固定稿交用户最终通读确认。第 16 章 D-017 的旧节号回指已独立修订并核对，T-017 继续排队。
+
+### 用户通读后的标签表述修订（2026-11-21）
+
+- 用户指出 §5.1.2 在正文列出完整提交号不易读，建议改用标签。项目经理按其意见将配套工程写成 `chapter4`，将 Poky 写成基于 `yocto-5.0.20` 的 Scarthgap 版本，并用 `git describe` 输出和工作树检查供读者核对。
+- 在 `tiger` 核对 `chapter4` 解引用为 `79d9696c1d37fcbf65724eb05a253b3168d2eab7`。实测 Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40` 位于 `yocto-5.0.20` 之后，书稿新增的 `git describe` 命令实际输出 `yocto-5.0.20-82-g77d1feb37e`，`git status --short` 无输出。差异检查通过。
+- 更新后的待确认提交为 `6d5c17d1f3faeb4c1a996e471e885abeab71147f`，第 5 章 blob `88e1aed1697e2f9b3a94cb53abb72216e56338e9`，工作树 SHA-256 `ddd2e5f44f938c44113d36caa8d6547e8362cb6738ad2c8231d7154f42056cfe`。独立复核 `pass` 对应其父提交 `68ed2d671aac062ae0e2cb5aaa040f544ad6f264`，本次版本说明由项目经理按用户通读意见核对。T-018 待用户最终确认。
 
 ## 记录样式（不是真实任务）
 
