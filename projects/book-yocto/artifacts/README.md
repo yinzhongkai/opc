@@ -9,7 +9,7 @@
 | 成果 ID | 名称与正文链接 | 负责人 | 关联任务 | 版本 | 状态 | 批准决定 |
 |---|---|---|---|---|---|---|
 | A-001 | [书稿现状评估](A-001-书稿现状评估.md) | writer | T-001 | 0.1 | draft | 尚无 |
-| A-002 | [书稿打磨计划](A-002-book-polishing-plan.md) | project-manager | T-002、T-016、T-017 | 0.8 | draft | 范围与验收依据 D-001~D-013（confirmed）；v0.8 依据用户采用增员建议、PROJECT 配置记录及 H-003，在 T-016 内前置 architect 平台设计、专业核对与用户确认，保留 QEMU/Yocto 分工及 `meta-tiger` patch 模型；计划文本待确认 |
+| A-002 | [书稿打磨计划](A-002-book-polishing-plan.md) | project-manager | T-002、T-016、T-017 | 0.9 | draft | v0.9 第 5 节增补 22 篇正文的版次材料、叙事和动手练习建议，等待 D-018 确认。第 1～4 节沿用 v0.8 的项目计划及原范围 |
 | A-003 | [知识点校验清单](A-003-知识点校验清单.md) | writer | T-003 | 0.1 | draft | 尚无 |
 | A-004 | [体例约定](A-004-体例约定草案.md) | writer | T-005、T-013 | 0.5 | approved | v0.5 于 2026-09-27 经用户明确批准（“批准 A-004 v0.5”）；新增硬件型号、粗体/反引号边界及等宽文本规则正式生效 |
 | A-005 | [tiger 平台设计说明](A-005-tiger-platform-design.md) | architect | T-016；跨章影响供 T-017 使用 | 0.2 | approved | [D-014](../DECISIONS.md)（confirmed）；2026-10-11 用户明确“批准 v0.2”，固定获批提交 `08bdf9c08d6d8cbd8836df3771ffd28231470059`、原 blob `26c5fdca1103f37ac3e752208c429231b8191eee`；QEMU `5287e43`、Yocto `b3fbff3` 均 pass。本次仅元信息回写，技术正文不变；后续候选与未验证边界保留，实现/运行未执行 |
@@ -79,9 +79,11 @@
 
 - [第 4 章人工校审记录](work-records/t016-chapter4-manual-review-style.md)：按用户 2026-11-20 要求整理写作习惯、代码与注释排版、读者实验组织和书稿工程同步做法；第 4 章专属取舍及“踩坑实录”后续评估单列。与 A-004 一起作为后续逐章修订输入。
 
-## 第 5 章待确认版本（2026-11-21）
+## 第 5 章待确认版本（2026-11-22）
 
-- [T-018](../TASKS.md) 的书稿固定稿位于 `book-manuscript` 本地 `feature/t-018-chapter5-revision@6d5c17d1f3faeb4c1a996e471e885abeab71147f`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `88e1aed1697e2f9b3a94cb53abb72216e56338e9`。上一版通过独立局部复核，本次标签表述按用户意见修订，待最终确认。
+- [T-018](../TASKS.md) 的新版书稿位于 `book-manuscript` 本地 `feature/t-018-chapter5-revision@e9c425b64b92994d065cb494691057b45ffffecd`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `b2e12bb9a1e294bfccc20c3423015a47b1d15e35`。本次试行从配套工程讲解配置，待差异复核和最终确认。
+
+- 本章候选配套工程位于 `tiger:/home/oops/workspace/meta-tiger` 的本地 `feature/t-018-chapter5-revision@5b7959372407848867b33a5d9e76733c0e197cbb`，包含 `conf/machine/tiger-aarch64.conf`，blob `253af93d338c56301e858d7405612c628a2583fd`。服务器本地标签 `chapter5` 待发布。
 - [Yocto 实测报告](work-records/t018-chapter5-yocto-validation-20261121.md)、[配置与签名原始归档](work-records/t018-chapter5-config-raw-20261121.tar.gz) 和 [minboot 构建及启动原始归档](work-records/t018-chapter5-minboot-raw-20261121.tar.gz) 对应初始实测稿 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`。后续书稿回填和证据适用范围见任务内署名记录。
 
 ## 正文元信息样式（不是真实成果）

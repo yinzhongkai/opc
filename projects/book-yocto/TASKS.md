@@ -1208,15 +1208,16 @@
 - 阻塞与下一位行动人：T-016 已提供最终章节、工程版本和配套标签，该前置依赖已解除。后续由 project-manager 按最新长期分支及原定范围衔接；各组件后续实际 patch/配方/验证依赖仍按原完成条件核对，本轮不创建 T-017 分支或启动成员执行。
 - 更新日期：2026-11-20（仅同步 T-016 已完成及前置依赖解除；T-017 仍为 todo）
 
-## T-018：chapter 5《写第一份 MACHINE 配置》修订与评审
+## T-018：chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审
 - 负责人：writer（正文修订）；project-manager（任务准备、评审协调与闭环）；reviewer（技术审校与真实环境核验）；architect、qemu-engineer、yocto-engineer（各自专业范围见本轮安排）；用户（通读意见与最终确认）。
-- 状态：in_review（统一修订、适用范围内的真实环境核验和独立复核已完成，待用户最终通读确认。）
+- 状态：in_review（已完成配套工程叙事试行与关键路径实测，待新版差异复核及用户定稿确认。）
 - 授权来源与日期：2026-11-20 用户在确认第 4 章结案后询问是否可推进第 5 章，随后明确指示“先创建一个feature分支吧”；先完成分支与任务准备。同日用户追加指示：“你调度下各个成员review一下吧，要求成员review完需要给你回消息，然后你在接着进行调度”。据此安排现有成员依次审查并向 project-manager 回报，由 project-manager 接续调度。
 - 变更类型：feature
 - OPC 开发分支与目标：`feature/book-yocto/t-018-chapter5-revision` → `project/book-yocto`；2026-11-20 按用户要求推送至 origin 同名分支并设置上游，尚未合入目标分支。
 - OPC 合入前目标提交：创建分支时为 `92e3513bded527c6aa50a26bd6c2651db993906f`；正式合入前须重新读取并记录实际目标头。
 - 成果物仓库及开发分支：`git@github.com:yinzhongkai/book-yocto.git`，`feature/t-018-chapter5-revision` → `main`。首轮评审使用 `C:/Users/YinZh/Documents/workspace/book-yocto` 的本地分支。本轮在 WORKSPACE 声明的 `D:/book-yocto` 从同一基线 `619c4efcd57a08818572f360b61b97abe2462ed0` 建立同名本地分支并保存修订草稿，尚未推送。
-- 成果物仓库合入后的最终提交：尚未产生。待确认的书稿已固定于本地开发分支提交 `6d5c17d1f3faeb4c1a996e471e885abeab71147f`；WORKSPACE revision 仍指向已合入基线。
+- 配套工程仓库及开发分支：`tiger:/home/oops/workspace/meta-tiger`，`feature/t-018-chapter5-revision` → `main`。配套提交 `5b7959372407848867b33a5d9e76733c0e197cbb` 由服务器本地 `chapter5` 标签定位，待发布。
+- 成果物仓库合入后的最终提交：尚未产生。新版书稿固定于本地开发分支提交 `e9c425b64b92994d065cb494691057b45ffffecd`；WORKSPACE revision 仍指向已合入基线。
 - 目标与范围：修订书稿 `yocto/task06-5-写第一份MACHINE配置.md`，衔接第 4 章最终工程和叙事，明确当前最小 tiger 平台与后续完整 BSP 配置的边界；按既定要求完成真实环境核验、稳定版本评审、用户通读、统一修订和复核。首轮评审所用正文在原提交中保留。用户追加授权先修订章节衔接，并在本轮增补 [D-017](DECISIONS.md) 的全书结构与路径清理，详见本任务通读记录。
 - 输入与依赖：T-016 / D-016 的最终章节及配套 `chapter4` 工程标签；D-007、D-010、D-011、D-013；A-003、A-004 v0.5、A-005 v0.2；[第 4 章人工校审与写作参考](artifacts/work-records/t016-chapter4-manual-review-style.md)。第 5 章涉及的 patch-only 一致性在本任务处理并向 T-017 回传实际版本；T-017 的其余全书范围继续保留，不并行启动。
 - 优先级：未设定（本轮按用户指示先准备第 5 章分支）
@@ -1660,6 +1661,13 @@
 - 用户指出 §5.1.2 在正文列出完整提交号不易读，建议改用标签。项目经理按其意见将配套工程写成 `chapter4`，将 Poky 写成基于 `yocto-5.0.20` 的 Scarthgap 版本，并用 `git describe` 输出和工作树检查供读者核对。
 - 在 `tiger` 核对 `chapter4` 解引用为 `79d9696c1d37fcbf65724eb05a253b3168d2eab7`。实测 Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40` 位于 `yocto-5.0.20` 之后，书稿新增的 `git describe` 命令实际输出 `yocto-5.0.20-82-g77d1feb37e`，`git status --short` 无输出。差异检查通过。
 - 更新后的待确认提交为 `6d5c17d1f3faeb4c1a996e471e885abeab71147f`，第 5 章 blob `88e1aed1697e2f9b3a94cb53abb72216e56338e9`，工作树 SHA-256 `ddd2e5f44f938c44113d36caa8d6547e8362cb6738ad2c8231d7154f42056cfe`。独立复核 `pass` 对应其父提交 `68ed2d671aac062ae0e2cb5aaa040f544ad6f264`，本次版本说明由项目经理按用户通读意见核对。T-018 待用户最终确认。
+
+### 第 5 章试行配套工程叙事（2026-11-22）
+
+- 用户要求先修订第 5 章。按 [D-018](DECISIONS.md) 先行试用第 4 章的实验组织顺序。§5.1.2 检出本章配套版本，§5.2.3 确认实际包含路径，§5.3.2 对照 `chapter4` 到 `chapter5` 的增量，§5.4～5.5 解读配置及做可撤回的对照，§5.6 恢复并衔接第 4 章裸固件。书稿同时更新目录标题；第 4 章批准 blob `b1311b25af54c4b0f03b5bdada1b193de67b487e` 已核对。
+- 工程候选提交 `5b7959372407848867b33a5d9e76733c0e197cbb` 的父提交为 `79d9696c1d37fcbf65724eb05a253b3168d2eab7`，只增加 `conf/machine/tiger-aarch64.conf`，blob `253af93d338c56301e858d7405612c628a2583fd`、SHA-256 `86006e52196ac7263e68f669a9d324b7d948755efeecfa435cb1bc190a215297`。文件与配置归档 `input-states.jsonl` 中实测的完整配置逐字节一致。服务器本地注释标签 `chapter5` 对象 `2c44a101597a79cb7aae78d6908355ec2f43052f`，解引用到该候选提交。GitHub 尚无该标签，正文面向读者的远端取件仍待配套发布。
+- 在 `tiger` 隔离构建目录用原归档对应的 Poky 和 BitBake 2.8.1 检查四层配置。BitBake 实际读取工程层的预置文件，A53、镜像格式、串口与 `QB_*` 的展开符合既有实测；默认内核查询返回 0 选中 `linux-dummy`，临时选择 `linux-tiger` 时查询返回 1，诊断为 `Nothing PROVIDES 'virtual/kernel'`。恢复两份配置后字节对账通过，机型重新读到 `tiger`。随后用 `git clone --branch chapter5 --single-branch` 核对标签检出和文件摘要，服务器共享工程及 Poky 工作树干净。
+- 书稿输入为 `6d5c17d1f3faeb4c1a996e471e885abeab71147f`，新版为 `e9c425b64b92994d065cb494691057b45ffffecd`，第 5 章 blob `b2e12bb9a1e294bfccc20c3423015a47b1d15e35`、本机文件 SHA-256 `353e26ff5cc5394791d9f13e652e471fb924e3b7ac0422aef187253db4442693`。本轮检查了 31 个 Bash 块语法、配套文件的 10 行设置与目录标题。整套读者步骤、裸固件构建启动和 VY5-09 未重跑，先前回执及归档按各自版本适用。T-018 仍为 `in_review`，本轮仅处理第 5 章；书稿、配套工程及记录本轮均保留在本地开发分支。
 
 ## 记录样式（不是真实任务）
 
