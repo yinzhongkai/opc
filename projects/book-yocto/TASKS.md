@@ -1210,14 +1210,14 @@
 
 ## T-018：chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审
 - 负责人：writer（正文修订）；project-manager（任务准备、评审协调与闭环）；reviewer（技术审校与真实环境核验）；architect、qemu-engineer、yocto-engineer（各自专业范围见本轮安排）；用户（通读意见与最终确认）。
-- 状态：in_review（已完成配套工程叙事试行与关键路径实测，待新版差异复核及用户定稿确认。）
+- 状态：in_review（用户已通读认可当前第 5 章正文，待新版差异复核、证据覆盖核对及配套发布收尾。）
 - 授权来源与日期：2026-11-20 用户在确认第 4 章结案后询问是否可推进第 5 章，随后明确指示“先创建一个feature分支吧”；先完成分支与任务准备。同日用户追加指示：“你调度下各个成员review一下吧，要求成员review完需要给你回消息，然后你在接着进行调度”。据此安排现有成员依次审查并向 project-manager 回报，由 project-manager 接续调度。
 - 变更类型：feature
 - OPC 开发分支与目标：`feature/book-yocto/t-018-chapter5-revision` → `project/book-yocto`；2026-11-20 按用户要求推送至 origin 同名分支并设置上游，尚未合入目标分支。
 - OPC 合入前目标提交：创建分支时为 `92e3513bded527c6aa50a26bd6c2651db993906f`；正式合入前须重新读取并记录实际目标头。
-- 成果物仓库及开发分支：`git@github.com:yinzhongkai/book-yocto.git`，`feature/t-018-chapter5-revision` → `main`。首轮评审使用 `C:/Users/YinZh/Documents/workspace/book-yocto` 的本地分支。本轮在 WORKSPACE 声明的 `D:/book-yocto` 从同一基线 `619c4efcd57a08818572f360b61b97abe2462ed0` 建立同名本地分支并保存修订草稿，尚未推送。
-- 配套工程仓库及开发分支：`tiger:/home/oops/workspace/meta-tiger`，`feature/t-018-chapter5-revision` → `main`。配套提交 `5b7959372407848867b33a5d9e76733c0e197cbb` 由服务器本地 `chapter5` 标签定位，待发布。
-- 成果物仓库合入后的最终提交：尚未产生。新版书稿固定于本地开发分支提交 `e9c425b64b92994d065cb494691057b45ffffecd`；WORKSPACE revision 仍指向已合入基线。
+- 成果物仓库及开发分支：`git@github.com:yinzhongkai/book-yocto.git`，`feature/t-018-chapter5-revision` → `main`。首轮评审使用 `C:/Users/YinZh/Documents/workspace/book-yocto` 的本地分支。本轮在 WORKSPACE 声明的 `D:/book-yocto` 从同一基线 `619c4efcd57a08818572f360b61b97abe2462ed0` 建立同名分支。11 月 30 日将用户通读稿和本轮跨章修改提交为 `186501de58bdfe9b08a2baea0c2d5d54eef9cc0e`，已推送并核对远端分支头。
+- 配套工程仓库及开发分支：`tiger:/home/oops/workspace/meta-tiger`，`feature/t-018-chapter5-revision` → `main`。11 月 30 日已将现有提交 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a` 推送至 `git@github.com:yinzhongkai/meta-tiger.git` 的开发分支并核对远端分支头。指向该提交的 `chapter5` 标签仍在服务器本地，待发布。
+- 成果物仓库合入后的最终提交：尚未产生。11 月 22 日试行稿固定于 `e9c425b64b92994d065cb494691057b45ffffecd`。11 月 30 日用户确认的正文已固定于上述书稿开发分支提交，其 Git blob 与 [D-019](DECISIONS.md) 一致。WORKSPACE revision 仍指向已合入基线。
 - 目标与范围：修订书稿 `yocto/task06-5-写第一份MACHINE配置.md`，衔接第 4 章最终工程和叙事，明确当前最小 tiger 平台与后续完整 BSP 配置的边界；按既定要求完成真实环境核验、稳定版本评审、用户通读、统一修订和复核。首轮评审所用正文在原提交中保留。用户追加授权先修订章节衔接，并在本轮增补 [D-017](DECISIONS.md) 的全书结构与路径清理，详见本任务通读记录。
 - 输入与依赖：T-016 / D-016 的最终章节及配套 `chapter4` 工程标签；D-007、D-010、D-011、D-013；A-003、A-004 v0.5、A-005 v0.2；[第 4 章人工校审与写作参考](artifacts/work-records/t016-chapter4-manual-review-style.md)。第 5 章涉及的 patch-only 一致性在本任务处理并向 T-017 回传实际版本；T-017 的其余全书范围继续保留，不并行启动。
 - 优先级：未设定（本轮按用户指示先准备第 5 章分支）
@@ -1232,8 +1232,8 @@
   - 同日用户要求“把评审内容先提交下，然后推送到远程”。project-manager 核对评审内容均已本地提交、工作树干净，新增范围仅 TASKS / STATUS / PROJECT 且无 merge commit；已将包含五位署名意见及 PM 汇总的 `23f02924b35f20898bf61c2b602809e40cb4e7d8` 推送至 origin 的本任务 feature 分支，并读取远端引用确认一致。正文、工程及 WORKSPACE revision 不变；本次不合入长期分支。
 - 成果与验证证据：首轮共 39 条署名意见（含重叠）。后续统一修订、[Yocto 实测及原始归档](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)和最终独立复核见下方。VY5-01～08 已取得适用证据，执行范围以各组记录为准；VY5-09 留对应后续平台阶段。
 - 合并与清理状态：11 月 20 日首轮评审汇总已推送 OPC 开发分支。截至本轮，新书稿、实测和复核提交保存在各自本地开发分支，待定稿确认及后续合入验证。
-- 阻塞与下一位行动人：用户最终通读并确认当前固定稿。若有新增意见，由项目经理登记并安排处理及复核。最终确认、合入、版本回写和分支清理均待完成。
-- 更新日期：2026-11-21
+- 阻塞与下一位行动人：项目经理按 D-019 所记内容标识衔接新版差异核对，重点确认配套标签取件、共享构建目录和有效机型配置的读者步骤能否复现。已有实测在适用范围内复用，新增或变化的步骤按影响复核和补证。随后核对配套发布、合入、版本回写和分支清理。
+- 更新日期：2026-11-30
 
 ### 第 1 轮：第 5 章现稿自查与专业交叉评审（2026-11-20）
 - 安排来源：用户同日明确授权 project-manager 调度各成员 review，要求成员完成后回消息，再由 project-manager 接续调度；原文见本任务授权来源。此授权同时覆盖 project-manager 向下列同项目当前有效成员会话逐一发送安排，以及各成员完成后向 project-manager 当前有效会话回报；不授权成员自行唤醒下一位。
@@ -1668,6 +1668,36 @@
 - 工程候选提交 `5b7959372407848867b33a5d9e76733c0e197cbb` 的父提交为 `79d9696c1d37fcbf65724eb05a253b3168d2eab7`，只增加 `conf/machine/tiger-aarch64.conf`，blob `253af93d338c56301e858d7405612c628a2583fd`、SHA-256 `86006e52196ac7263e68f669a9d324b7d948755efeecfa435cb1bc190a215297`。文件与配置归档 `input-states.jsonl` 中实测的完整配置逐字节一致。服务器本地注释标签 `chapter5` 对象 `2c44a101597a79cb7aae78d6908355ec2f43052f`，解引用到该候选提交。GitHub 尚无该标签，正文面向读者的远端取件仍待配套发布。
 - 在 `tiger` 隔离构建目录用原归档对应的 Poky 和 BitBake 2.8.1 检查四层配置。BitBake 实际读取工程层的预置文件，A53、镜像格式、串口与 `QB_*` 的展开符合既有实测；默认内核查询返回 0 选中 `linux-dummy`，临时选择 `linux-tiger` 时查询返回 1，诊断为 `Nothing PROVIDES 'virtual/kernel'`。恢复两份配置后字节对账通过，机型重新读到 `tiger`。随后用 `git clone --branch chapter5 --single-branch` 核对标签检出和文件摘要，服务器共享工程及 Poky 工作树干净。
 - 书稿输入为 `6d5c17d1f3faeb4c1a996e471e885abeab71147f`，新版为 `e9c425b64b92994d065cb494691057b45ffffecd`，第 5 章 blob `b2e12bb9a1e294bfccc20c3423015a47b1d15e35`、本机文件 SHA-256 `353e26ff5cc5394791d9f13e652e471fb924e3b7ac0422aef187253db4442693`。本轮检查了 31 个 Bash 块语法、配套文件的 10 行设置与目录标题。整套读者步骤、裸固件构建启动和 VY5-09 未重跑，先前回执及归档按各自版本适用。T-018 仍为 `in_review`，本轮仅处理第 5 章；书稿、配套工程及记录本轮均保留在本地开发分支。
+
+### 全书图题排版（2026-11-26）
+
+- 用户确认图题采用图下居中，并要求在全书统一。逐章核对现有 12 个带编号图题，以第 5 章两处为样式，将第 2、3、4、6、8 章的 10 处图题移到对应图块后并居中。Markdown 解析检查确认图题紧邻原图块，图题编号和图块内容一致。修改保存在书稿工作区。
+
+### 第 5 章重排与第 4、5 章串口问候语修订（2026-11-27）
+
+- 用户要求按目录、完整配置、字段含义重排第 5 章。新版沿用前四章的 `build`、Poky 与已登记的工程层。§5.2.1 先放图，§5.2.2 使用实际的包含语句，§5.5.1 使用 `bitbake-layers show-recipes` 和 `bitbake -e virtual/kernel`，§5.6 复用第 4 章的构建与启动步骤。书稿草稿保存在工作区，旧固定稿及旧实测分别引用其原版本。
+- 配置查询在 `tiger` 临时树复用共享构建的配置，验证了 `qemuarm64` 展开的四项设置、`tiger-aarch64.conf` 的实际包含路径、`DEFAULTTUNE="cortexa53"`、Yocto 配方查询选中的 `linux-dummy 1.0` 和恢复后的 `tiger`。共享配置 SHA-256 前后相同。
+- 用户确认将固件串口行改为 `TIGER: Hello from UART0!`。第 4 章配套 `bugfix/t-018-minboot-uart-greeting@8d656011f6d5ff296d206a8939a45df9cd971bb7` 与第 5 章配套 `feature/t-018-chapter5-revision@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a` 均修改 `recipes-test/minboot/files/main.c`，两候选版本之间只差本章的机型配置。书稿两章的源码、串口示例和取件命令已对应更新。
+- `tiger` 在独立发布态使用原下载和本地 sstate 镜像，实际构建并部署新 minboot，执行 `runqemu` 看到新串口行，按 `Ctrl+a`、`x` 后退出 0。证据在 `/tmp/book-yocto-t018-uart-Qnhku9nl` 的 `build.log` 与 `runqemu.log`。本轮只实测冷启动，原监控器复位证据保留在旧版。新版候选标签 `chapter4.1`、`chapter5.1` 已在 `tiger` 本地创建，远端取件待发布。
+
+- 用户明确每章只用一个标签，稿中恢复 `chapter4`、`chapter5`，第 5 章统一采用 `MACHINE` 术语。查询 GitHub 确认只有已发布的 `chapter4` 对应旧提交 `79d9696c1d37fcbf65724eb05a253b3168d2eab7`。删除本轮生成且未发布的两个小数后缀标签，将服务器本地未发布的 `chapter5` 指向 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，标签对象为 `255ce7f604f24dfc40757a88c6a51300b6e9bf05`，并核对其源码已含新版问候语。第 4 章新版问候语仍由修订分支提供，现有发布标签取到的是旧版源码。
+
+- 用户指出日常使用的 `meta-tiger` 目录看不到 `tiger-aarch64.conf`。核对后将 `tiger:/home/oops/workspace/meta-tiger` 的干净工作树从第 4 章 `main` 切到第 5 章开发分支。文件摘要与已实测的 `chapter5` 配置一致，现有 `build/conf/bblayers.conf` 引用此工程目录。GitHub 的 `main` 仍为第 4 章版本，尚未有第 5 章标签。
+
+### 按配套成品讲解新增代码（2026-11-27）
+
+- 用户确认 `chapter5` 按现有成品展示。§5.1.2 的完整代码块与标签内 `conf/machine/tiger-aarch64.conf` 逐字节一致。§5.2～5.4 讲解本章配套设置，§5.5 用原配置查看默认内核提供者。移除临时改动配置的 RTC 与首选项对照步骤，历史试验继续由原始归档定位。
+- 更新第 6、8 章对已移除小节的直接回指。两章现稿中的旧占位设置、后续构建诊断及源码版本关系，在各章按实际配套版本改写和核验时对账。[D-018](DECISIONS.md) 已记录用户认可的全书体例。
+
+### 对话引入与按功能分组（2026-11-29）
+
+- 按用户明确的第 5 章写法，用阿凯与达哥的对话承接裸固件并引出后续 BSP。§5.1 先展示目录、文件路径和完整的配套配置，后续按配置读取、Cortex-A53 调优、内核与串口、硬件特性与镜像、QEMU 参数讲解，并以当前内核提供者查询收束。构建环境初始化随首次选择本章配置放在 §5.2.3。
+- 核对完整配置的 SHA-256 与配套文件一致，两处图题位置和 Bash 语法通过静态检查，第 11、12 章的受影响回指已更新。
+
+### 用户通读确认当前正文（2026-11-30）
+
+- 用户表示“第5章我读完了，看着是可以的”。已按 [D-019](DECISIONS.md) 记录当前工作树正文的 Git blob 摘要及文件 SHA-256，本轮用户通读完成，无新增正文修改意见。
+- 后续核对以这一版正文为对象。既有独立复核通过稿 `68ed2d671aac062ae0e2cb5aaa040f544ad6f264` 使用的隔离构建流程，与当前稿的 `chapter5` 取件、共享 `build` 及 `bitbake-getvar` 查询步骤有差异。收尾前对受影响部分复核和补证，并核对正文引用的配套标签是否已可由读者取得。VY5-09 继续留在对应平台阶段。
 
 ## 记录样式（不是真实任务）
 
