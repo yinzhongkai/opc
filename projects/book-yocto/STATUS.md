@@ -1,8 +1,8 @@
 # 项目状态摘要
 
-- 汇总日期与信息截至点：2026-12-01。用户已通读认可第 5 章当前正文（D-019）。T-018 正在收尾，T-016 已结案，T-017 保持 todo。
+- 汇总日期与信息截至点：2026-12-01。用户已通读认可第 5 章（D-019），并指示暂缓 T-018 两项核对，先启动第 6 章 T-019（D-020）。
 - 维护人：project-manager（按 [PROJECT.md](PROJECT.md) 指定的协调记录维护人）。
-- 当前阶段：P1/P2 完成，P3 已闭环 chapter 1–4；T-001～T-016 均为 completed。第 4 章交付记录见 T-016，`chapter4` 标签固定工程提交 `79d9696c1d37fcbf65724eb05a253b3168d2eab7`，PM-C4-01 与 H-002/H-003 均已关闭。第 5 章书稿与配套工程均已进入各自的 `main`，T-018 为 `in_review`，待核对新版书稿差异及实测覆盖。T-017 保持 todo。
+- 当前阶段：P1/P2 完成，P3 已完成第 1～4 章，T-001～T-016 为 completed。第 5 章书稿和配套工程已进入各自的 `main`，T-018 保持 `in_review`。第 6 章《集成 TF-A》已启动，T-019 为 `in_progress`。
 - 任务进展：
   - T-001 书稿现状评估（writer）：completed，产出 [A-001](artifacts/A-001-书稿现状评估.md) v0.1（draft）。
   - T-002 起草全书打磨计划（project-manager）：completed，[A-002](artifacts/A-002-book-polishing-plan.md) 当前 v0.9（draft），增补逐章叙事建议，采用范围见 D-018。
@@ -21,8 +21,9 @@
   - T-015 chapter 3 命令、配置与输出真实环境核验（reviewer）：completed（2026-09-27 project-manager 复核通过）——12 组核验 9 组通过、3 组局部不符；构建和两次 `yocto-check-layer` 成功，错误实验均恢复，远端 `meta-tiger` 提交为 `0e3da48`；N-1/N-2/O-1 已流转至 T-014。
   - T-016 chapter 4《让 QEMU 长出 tiger 这块板》修订与第 1 轮评审：completed（2026-11-20 用户明确确认可标记完成；正文、工程证据、合入推送、配套标签、版本回写、分支清理和交接均已核对，详见任务最终结案记录）。
   - T-017 全书四仓库叙事迁移为 `meta-tiger` patch-only 模型：todo（已登记 19 个受影响文件；T-016 前置依赖已解除，尚未创建配对分支或启动修订/评审）。
-  - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。本轮用户通读所对应的工作树正文摘要见 D-019；已发布的 `chapter5` 标签指向工程提交 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。 [任务与实测范围](TASKS.md)
-- 团队状态：作者、架构师、QEMU 工程师、Yocto 工程师和独立评审者均已按用户要求交付并逐位回报。项目经理已核对该轮回执，并单独记录之后的第 5 章试行稿与实测。
+  - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。用户认可正文，配套 `chapter5` 标签已发布。剩余两项核对按 D-020 暂缓。 [任务与实测范围](TASKS.md)
+  - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_progress`。已从各自主线创建 OPC 的 `feature/book-yocto/t-019-chapter6-tfa`，以及书稿和配套工程的 `feature/t-019-chapter6-tfa`。 [任务与分支基线](TASKS.md)
+- 团队状态：第 5 章已有各成员交付与回报。第 6 章由项目经理完成启动准备，下一位行动人为 architect，按串行约定核定本章启动契约。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 当前工作区基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 GitHub 分支头一致。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
 - 关键成果：第 4 章正文已获用户确认定稿（D-016）；A-004 v0.5 approved、A-002 v0.9 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。当前工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。
@@ -31,7 +32,8 @@
   - **平台设计确认及回写已完成**：用户批准 A-005 v0.2（D-014），architect 元信息/索引回写已核验，技术正文保持不变；SPI NAND/CS/watchdog 等后续依赖仍在首次使用前补齐，不纳入本章最小实现。
   - **第 4 章及 T-016 已完成**：正文及工程版本不变，chapter4 标签已发布，50 项静态核对通过，PM-C4-01 closed；最终核对及用户完成确认已写回 [T-016](TASKS.md)，见[配套发布记录](artifacts/work-records/t016-chapter4-release-20261120.md)。本轮只作台账结案，未新增构建、运行或专业审校结论。
   - **H-002/H-003 已关闭**：用户于 2026-11-20 明确确认新增成员已完成、可以关闭，project-manager 据此写回 [HANDOFFS](HANDOFFS.md)，两条状态均为 closed；当前无未结交接。
-  - **T-018 已回写书稿和工程的主线版本，待新版差异复核**。当前正文采用 `chapter5` 取件、共享 `build` 和 `bitbake-getvar` 查询，需按影响核对证据。第 4 章正文的串口问候语与 `chapter4` 标签中的固件输出存在差异。VY5-09 留对应后续平台阶段。T-017 待本轮关闭后衔接。 [任务记录](TASKS.md) · [实测证据](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
+  - **T-018 两项核对暂缓**。第 5 章新版读者步骤和实测证据覆盖，以及第 4 章书稿与 `chapter4` 固件串口输出差异，均留在 T-018。VY5-09 留对应后续平台阶段。 [用户决定](DECISIONS.md) · [任务记录](TASKS.md)
+  - **T-019 先核定启动契约与工程版本**。现基线尚无 TF-A 集成文件。architect 先明确 BL1、BL2、BL31 的装载与验收边界，工程成员再锁定 `meta-arm` 和 TF-A 基线，提供构建与运行证据。T-017 中与第 6 章直接相关的内容随本章处理，其余跨章工作继续排队。 [任务记录](TASKS.md)
   - **用户持续事项**：继续全书通读校验；A-003 中原四仓库依赖和 chapter 8 的 X-1 将在对应修订轮统一处理。
 - 通读期协作约定（2026-09-13 用户确认，2026-09-19 D-007 补充）：通读中发现的问题按类型分流，拿不准的一律先汇集到 project-manager 会话分类、登记并跟踪到关闭；**受评章节的用户通读意见在 writer 统一修订前提交，与成员评审意见一并处理**。
 

@@ -1210,7 +1210,7 @@
 
 ## T-018：chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审
 - 负责人：writer（正文修订）；project-manager（任务准备、评审协调与闭环）；reviewer（技术审校与真实环境核验）；architect、qemu-engineer、yocto-engineer（各自专业范围见本轮安排）；用户（通读意见与最终确认）。
-- 状态：in_review（用户已通读认可当前第 5 章正文，书稿和配套工程的主线版本已回写，待新版差异复核和证据覆盖核对。）
+- 状态：in_review（用户已认可当前正文，书稿与工程主线版本已回写。按 [D-020](DECISIONS.md) 暂缓两项剩余核对。）
 - 授权来源与日期：2026-11-20 用户在确认第 4 章结案后询问是否可推进第 5 章，随后明确指示“先创建一个feature分支吧”；先完成分支与任务准备。同日用户追加指示：“你调度下各个成员review一下吧，要求成员review完需要给你回消息，然后你在接着进行调度”。据此安排现有成员依次审查并向 project-manager 回报，由 project-manager 接续调度。
 - 变更类型：feature
 - OPC 开发分支与目标：原开发分支为 `feature/book-yocto/t-018-chapter5-revision`，目标为 `project/book-yocto`。原开发分支内容已整理纳入项目分支，原提交链存于本地 `refs/archive/book-yocto/t-018-chapter5-revision`。 [框架升级记录](PROJECT.md)
@@ -1232,7 +1232,7 @@
   - 同日用户要求“把评审内容先提交下，然后推送到远程”。project-manager 核对评审内容均已本地提交、工作树干净，新增范围仅 TASKS / STATUS / PROJECT 且无 merge commit；已将包含五位署名意见及 PM 汇总的 `23f02924b35f20898bf61c2b602809e40cb4e7d8` 推送至 origin 的本任务 feature 分支，并读取远端引用确认一致。正文、工程及 WORKSPACE revision 不变；本次不合入长期分支。
 - 成果与验证证据：首轮共 39 条署名意见（含重叠）。后续统一修订、[Yocto 实测及原始归档](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)和最终独立复核见下方。VY5-01～08 已取得适用证据，执行范围以各组记录为准；VY5-09 留对应后续平台阶段。
 - 合并与清理状态：2026-12-01 已核对成果物的 GitHub 主线与本地检出。旧 OPC 和书稿开发分支已转存至本地归档引用，工程临时分支已清理。书稿原开发头 `186501de58bdfe9b08a2baea0c2d5d54eef9cc0e` 的文件树与现主线一致，原历史存于书稿仓库的本地 `refs/archive/t-018-chapter5-revision`。
-- 阻塞与下一位行动人：项目经理按 D-019 组织新版差异核对，重点确认配套标签取件、共享构建目录和有效机型配置的读者步骤能否复现，并核对第 4 章书稿与 `chapter4` 固件输出的差异。已有实测按原范围引用，新增或变化的步骤按影响复核和补证。
+- 阻塞与下一位行动人：按 [D-020](DECISIONS.md) 暂缓。恢复时由项目经理按 D-019 组织核对新版取件、共享构建目录、配置查询及实测覆盖，并核对第 4 章书稿与 `chapter4` 固件串口输出的差异。已有实测按原范围引用。
 - 更新日期：2026-12-01
 
 ### 第 1 轮：第 5 章现稿自查与专业交叉评审（2026-11-20）
@@ -1708,6 +1708,32 @@
 - GitHub 书稿 `main` 与本机一致，正文 `yocto/task06-5-写第一份MACHINE配置.md` 的 Git blob 为 `330e1696244f064991c01a0b2b8ada08d6d7d8fd`，与 D-019 的通读确认一致。
 - `tiger:/home/oops/workspace/meta-tiger` 的 `main` 从 `79d9696c1d37fcbf65724eb05a253b3168d2eab7` 快进到 T-018 功能分支头并推送。GitHub `main` 和 `chapter5` 均解析到 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。BitBake 检查了 `MACHINE`、`DEFAULTTUNE`、`KERNEL_IMAGETYPE` 和 `SERIAL_CONSOLES` 的实际解析，minboot 源码通过 C 编译语法检查。原临时 bugfix 提交 `8d65601` 由工程仓库本地的 `refs/archive/t-018-minboot-uart-greeting` 保存。
 - `chapter4` 标签中的固件输出为 `TIGER-CH4: Hello from UART0!`，当前第 4 章书稿采用 `TIGER: Hello from UART0!`。后一行与工程 `main` 及 `chapter5` 中的实现一致。
+
+## T-019：第 6 章《集成 TF-A》配套工程、书稿修订与评审
+
+- 主要负责人：project-manager（章节计划、推动交付及验收）。architect 负责启动阶段与接口契约，yocto-engineer 负责上游配方、平台 patch 集成及构建运行取证，qemu-engineer 负责本章确需的模型改动及模型测试，writer 负责章节蓝图与正文，reviewer 负责独立审校，用户负责最终通读确认。
+- 状态：in_progress（启动准备已完成，首阶段为核对 TF-A 集成与启动边界）。
+- 授权来源与日期：2026-12-01，用户明确要求先暂缓 T-018 两项核对，直接启动下一章并创建 feature 分支。见 [D-020](DECISIONS.md)。
+- 变更类型：feature。
+- OPC 开发分支与目标：`feature/book-yocto/t-019-chapter6-tfa` → `project/book-yocto`，启动基线 `a92807084a1b6603c139e4a2d77e7b89731ba4df`。
+- OPC 合入前目标提交：合入前实录，以届时核对的项目长期分支为准。
+- 成果物仓库及开发分支：
+  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。第 6 章现稿 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`。
+  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。
+- 成果物仓库合入后的最终提交：尚未产生。
+- 目标与范围：承接第 5 章的 `tiger-aarch64` 配置，交付可取得、可复验的 TF-A 集成工程及第 6 章正文。用 `meta-arm` 实际上游配方与 `meta-tiger` 的追加文件、补丁和必要配置实现 tiger 差异。以已准备的配套工程讲解依赖、配方匹配、平台参数、构建和部署产物。T-017 中与本章直接相关的源码和交付表述在本任务处理。
+- 输入与依赖：[D-010、D-013、D-017、D-018](DECISIONS.md)、[A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)、[A-005 v0.2](artifacts/A-005-tiger-platform-design.md) 的已批准最小平台及后续接口约束、第 5 章已确认正文和 `chapter5` 工程。待锁定实际 Poky、`meta-arm` 与 TF-A 的兼容版本和层依赖，待确认本章使用的装载方式、介质、产物和可运行到的阶段。
+- 优先级：未设定。按用户指示作为当前推进章节。
+- 完成条件与确认方式：
+  1. 固定上游版本、层依赖、启动契约和本章验收终点，完成所需技术核对及设计确认。若本章采用 SPI NAND 读取 BL2 或 FIP，按 A-005 先验证介质、模型、实际片选和 TF-A IO，保留读回字节与输入镜像的比对证据。
+  2. 在清理临时 workspace 覆盖后实测配方选择、`MACHINE`、平台与构建参数、部署文件及其内容，并按所选启动终点保留启动命令、介质输入和实际日志。分别记录成功构建、产物验证和实际运行覆盖。用精确提交及可取得的工程引用交付。
+  3. 章节开头承接第 5 章已完成的机型配置。正文从实际工程取件和读代码开始，替换现稿的内部 fork、占位 `SRCREV`、假定产物和启动日志。按既定体例说明实际步骤、预期输出与适用范围。
+  4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
+- 进展：2026-12-01 核对三仓主线与 GitHub 分支头一致，已创建并切换三个本轮 feature 分支。工程基线内已有 `tiger-aarch64.conf` 和最小固件，尚无第 6 章 TF-A recipe append 或平台补丁。书稿 §6.5 仍引用内部 `tf-a-tiger` fork 和占位 `SRCREV`，§6.7 用 `-bios bl1.bin` 推定能跑完整 TF-A 链路。两处均待工程结果替换。
+- 成果与验证证据：初始分支、书稿 blob、工程树与 `chapter5` 指向已核对。本章设计、构建和运行证据待后续专业交付。
+- 合并与清理状态：三仓处于各自本地或 `tiger` checkout 的开发分支，尚未推送本轮分支、合入主线或创建 `chapter6` 标签。
+- 阻塞与下一位行动人：先由 architect 按 A-005 核定 BL1 入口、BL2 的来源和装载、BL2 至 BL31 的介质及无 BL33 时的验收信号。再由工程成员按契约锁定上游版本和完成配套验证，writer 据实际交付完成正文，reviewer 独立审校。按项目约定串行安排。
+- 更新日期：2026-12-01。
 
 ## 记录样式（不是真实任务）
 
