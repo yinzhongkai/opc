@@ -1732,7 +1732,7 @@
 - 进展：2026-12-01 核对三仓主线与 GitHub 分支头一致，已创建并切换三个本轮 feature 分支。工程基线内已有 `tiger-aarch64.conf` 和最小固件，尚无第 6 章 TF-A recipe append 或平台补丁。书稿 §6.5 仍引用内部 `tf-a-tiger` fork 和占位 `SRCREV`，§6.7 用 `-bios bl1.bin` 推定能跑完整 TF-A 链路。两处均待工程结果替换。
 - 成果与验证证据：初始分支、书稿 blob、工程树与 `chapter5` 指向已核对。本章设计、构建和运行证据待后续专业交付。
 - 合并与清理状态：三仓处于各自本地或 `tiger` checkout 的开发分支，尚未推送本轮分支、合入主线或创建 `chapter6` 标签。
-- 阻塞与下一位行动人：architect 已交付候选启动契约。reviewer 接续固定稿独立预审。工程成员按 [D-021](DECISIONS.md) 准备开发环境和工程输入。进入具体启动路线的实现前确认装载介质与 BL31 验收终点，writer 据实际交付完成正文。
+- 阻塞与下一位行动人：architect 已交付候选启动契约。yocto-engineer 先按 [D-021](DECISIONS.md) 锁定层和配方版本、导出源码并核对机型适配。进入具体启动路线的实现前确认装载介质与 BL31 验收终点。writer 在功能和证据交付后据实修订。
 - 更新日期：2026-12-01。
 
 ### 第 6 章代码准备与事先审校（2026-12-01）
@@ -1783,6 +1783,7 @@
 - 按 [D-021](DECISIONS.md) 调整 T-019。yocto-engineer 先核对可取得的 Scarthgap `meta-arm` 精确提交、锁版 TF-A 配方及有效机型匹配，在本章构建配置中依次注册 `meta-arm-toolchain` 和 `meta-arm`。按第 4 章的实际源码目录布局，首次导出示例采用 `devtool modify trusted-firmware-a /home/oops/workspace/sources/trusted-firmware-a`。执行前核对开发配置、目的目录和已有检出，保持共享构建配置可恢复。
 - 在导出的 Git 检出中将 tiger 源码变更整理为可审阅提交。以 `devtool finish trusted-firmware-a /home/oops/workspace/meta-tiger` 为交付入口，核对生成的 `.bbappend` 和补丁，补齐适用机型、平台参数、层依赖、构建目标与部署配置。正式文件从声明的工程 feature 分支交付。本地源码和 Git 历史保留。
 - 退出临时 `devtool` 覆盖后，以锁定的层版本和配套工程重建，核对配方解析、补丁应用、部署文件及按已确认启动终点取得的证据。qemu-engineer 继续沿用 QEMU 的现有持久检出处理本章确需的模型增量。writer 和 reviewer 按这个开发与交付边界核对叙事，读者主线按 D-018 使用准备好的配套工程。
+- 2026-12-01 用户追加“先把功能开发好，再对着功能进行书上编写”。工程准备和实测优先。先做与启动介质无关的上游版本锁定、层注册、配方检查和源码导出。已登记的预审问题作为后续核对输入。功能、配套提交、构建产物和运行证据齐备后，再安排 writer 修订和 reviewer 依据实际版本复核。
 
 ## 记录样式（不是真实任务）
 
