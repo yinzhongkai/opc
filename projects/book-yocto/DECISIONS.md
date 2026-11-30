@@ -227,6 +227,16 @@
 - 替代关系：仅调整 T-018 与 T-019 的执行顺序，D-019 的用户通读结论和各次实测的适用范围有效。
 - 记录人及更新日期：project-manager，2026-12-01。
 
+## D-021：沿用 QEMU 的本地源码开发流程集成 TF-A
+
+- 状态：confirmed
+- 提出者及确认人：建项用户（PROJECT 默认最终确认人）。
+- 来源与日期：2026-12-01，用户提出引入 `meta-arm` 后参考 QEMU 导出源码再开发，最后生成 `.bbappend` 放入 `meta-tiger`，并明确要求通知各成员改用这套方案。
+- 结果：锁定并注册 `meta-arm-toolchain` 和 `meta-arm`，以 `meta-arm` 的 `trusted-firmware-a` 配方取件。在 `tiger` 上沿用 D-015 的实际源码父目录 `/home/oops/workspace/sources/`，专用开发检出为 `/home/oops/workspace/sources/trusted-firmware-a`。用 `devtool modify` 导出配方锁定的源码和已应用补丁，在该 Git 检出中开发和提交。交付时将配方追加文件、tiger 的源码补丁和所需配置纳入 `meta-tiger`，解除开发态源码覆盖后重新构建验证。
+- 适用范围与影响：用于 T-019 的 TF-A 代码准备和书稿取件说明。开发源码目录保留提交历史，正式工程继续按 D-013 通过 `meta-tiger` 分发。启动介质与 BL31 验收终点按 T-019 的架构交接另行确认。
+- 替代关系：补充 D-013 与 D-015，落实第 6 章的开发与补丁交付路径。
+- 记录人及更新日期：project-manager，2026-12-01。
+
 ## 记录样式（不是真实决定）
 
 ```text

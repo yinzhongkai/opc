@@ -23,7 +23,7 @@
   - T-017 全书四仓库叙事迁移为 `meta-tiger` patch-only 模型：todo（已登记 19 个受影响文件；T-016 前置依赖已解除，尚未创建配对分支或启动修订/评审）。
   - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。用户认可正文，配套 `chapter5` 标签已发布。剩余两项核对按 D-020 暂缓。 [任务与实测范围](TASKS.md)
   - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_progress`。已从各自主线创建 OPC 的 `feature/book-yocto/t-019-chapter6-tfa`，以及书稿和配套工程的 `feature/t-019-chapter6-tfa`。 [任务与分支基线](TASKS.md)
-- 团队状态：第 5 章已有各成员交付与回报。第 6 章已固定事先审校的受评稿，项目经理初查和独立预审安排已写入 T-019。架构师先核定本章启动契约，独立评审者随后进行预审。
+- 团队状态：第 5 章已有各成员交付与回报。第 6 章受评稿已固定，架构师已交付候选启动契约，独立评审者接续预审。按 D-021 更新 TF-A 源码开发和补丁交付流程。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 当前工作区基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 GitHub 分支头一致。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
 - 关键成果：第 4 章正文已获用户确认定稿（D-016）；A-004 v0.5 approved、A-002 v0.9 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。当前工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。
@@ -33,7 +33,7 @@
   - **第 4 章及 T-016 已完成**：正文及工程版本不变，chapter4 标签已发布，50 项静态核对通过，PM-C4-01 closed；最终核对及用户完成确认已写回 [T-016](TASKS.md)，见[配套发布记录](artifacts/work-records/t016-chapter4-release-20261120.md)。本轮只作台账结案，未新增构建、运行或专业审校结论。
   - **H-002/H-003 已关闭**：用户于 2026-11-20 明确确认新增成员已完成、可以关闭，project-manager 据此写回 [HANDOFFS](HANDOFFS.md)，两条状态均为 closed；当前无未结交接。
   - **T-018 两项核对暂缓**。第 5 章新版读者步骤和实测证据覆盖，以及第 4 章书稿与 `chapter4` 固件串口输出差异，均留在 T-018。VY5-09 留对应后续平台阶段。 [用户决定](DECISIONS.md) · [任务记录](TASKS.md)
-  - **T-019 先核定启动契约与工程版本**。现基线尚无 TF-A 集成文件。architect 先明确 BL1、BL2、BL31 的装载与验收边界，工程成员再锁定 `meta-arm` 和 TF-A 基线，提供构建与运行证据。T-017 中与第 6 章直接相关的内容随本章处理，其余跨章工作继续排队。 [任务记录](TASKS.md)
+  - **T-019 已确定源码开发流程，待确认启动路线**。TF-A 源码按配方导出到持久检出，提交后将 `.bbappend` 和补丁交付到 `meta-tiger`。架构师提出的启动介质和 BL31 验收终点待确认。T-017 中与第 6 章直接相关的内容随本章处理，其余跨章工作继续排队。 [开发流程](DECISIONS.md) · [任务记录](TASKS.md)
   - **用户持续事项**：继续全书通读校验；A-003 中原四仓库依赖和 chapter 8 的 X-1 将在对应修订轮统一处理。
 - 通读期协作约定（2026-09-13 用户确认，2026-09-19 D-007 补充）：通读中发现的问题按类型分流，拿不准的一律先汇集到 project-manager 会话分类、登记并跟踪到关闭；**受评章节的用户通读意见在 writer 统一修订前提交，与成员评审意见一并处理**。
 
