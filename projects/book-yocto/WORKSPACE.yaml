@@ -5,11 +5,11 @@ workspace:
     book-manuscript:
       repository: git@github.com:yinzhongkai/book-yocto.git
       branch: main
-      revision: 619c4efcd57a08818572f360b61b97abe2462ed0
+      revision: 7eee7220c20b23a2c4cb9785051d6681a7a9ef1a
       checkout: ../book-yocto
     meta-tiger:
       repository: git@github.com:yinzhongkai/meta-tiger.git
       branch: main
-      revision: 79d9696c1d37fcbf65724eb05a253b3168d2eab7
+      revision: cdf0add3bac20883ec4dd30495b5ab3db8c1f45a
       host: tiger
       checkout: /home/oops/workspace/meta-tiger

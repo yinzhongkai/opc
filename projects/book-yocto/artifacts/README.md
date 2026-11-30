@@ -4,7 +4,7 @@
 
 后续章节写作、修订和复核可结合[体例约定 A-004](A-004-体例约定草案.md)及[第 4 章人工校审与后续写作参考](work-records/t016-chapter4-manual-review-style.md)，对照本轮已经明确的读者偏好和具体改法。
 
-当前交付主线为书稿 `book-yocto/main@619c4efcd57a08818572f360b61b97abe2462ed0` 和工程 `meta-tiger/main@79d9696c1d37fcbf65724eb05a253b3168d2eab7`，与 [WORKSPACE](../WORKSPACE.yaml) 一致。以下阶段报告、蓝图和交接保留当时状态及旧提交作为历史依据，当前交付版本以此处和工作区声明为准。
+当前交付主线为书稿 `book-yocto/main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `meta-tiger/main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 [WORKSPACE](../WORKSPACE.yaml) 一致。以下阶段报告、蓝图和交接保留当时状态及旧提交作为历史依据，当前交付版本以此处和工作区声明为准。
 
 | 成果 ID | 名称与正文链接 | 负责人 | 关联任务 | 版本 | 状态 | 批准决定 |
 |---|---|---|---|---|---|---|
@@ -79,7 +79,11 @@
 
 - [第 4 章人工校审记录](work-records/t016-chapter4-manual-review-style.md)：按用户 2026-11-20 要求整理写作习惯、代码与注释排版、读者实验组织和书稿工程同步做法；第 4 章专属取舍及“踩坑实录”后续评估单列。与 A-004 一起作为后续逐章修订输入。
 
-## 第 5 章待确认版本（2026-11-22）
+## 第 5 章书稿与配套工程
+
+- [T-018](../TASKS.md) 的当前书稿位于 `book-manuscript` 的 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`，路径 `yocto/task06-5-写第一份MACHINE配置.md`。其 blob `330e1696244f064991c01a0b2b8ada08d6d7d8fd` 与 D-019 一致。配套工程位于 `tiger:/home/oops/workspace/meta-tiger` 的 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，可通过已发布的 [`chapter5` 标签](https://github.com/yinzhongkai/meta-tiger/tree/chapter5) 获取，机型配置路径为 `conf/machine/tiger-aarch64.conf`。
+
+### 试行版本（2026-11-22）
 
 - [T-018](../TASKS.md) 的新版书稿位于 `book-manuscript` 本地 `feature/t-018-chapter5-revision@e9c425b64b92994d065cb494691057b45ffffecd`，路径 `yocto/task06-5-写第一份MACHINE配置.md`，blob `b2e12bb9a1e294bfccc20c3423015a47b1d15e35`。本次试行从配套工程讲解配置，待差异复核和最终确认。
 
