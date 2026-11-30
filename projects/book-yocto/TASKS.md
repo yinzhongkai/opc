@@ -1890,6 +1890,21 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - **R6-004（§6.3.4，L190）**。按 TF-A 固定 Makefile 解释 `NEED_BL33 := no` 跳过 BL33 打包项。§6.4.1 保留 `fiptool info` 的两条原始结果，BL2 和 BL31 是该产物实测条目；A6-001 与系统实测的两份 `fip-info.stdout` 逐字一致。[上游固定 Makefile](https://github.com/TrustedFirmware-A/trusted-firmware-a/blob/569e16caad976a0684147da1ecc6333fd9b7f813/Makefile#L1451) · [系统实测归档](artifacts/work-records/t019-chapter6-tfa-system-raw-20261201.tar.gz)
 - **检查及下一步**。第 6 章 18 个 Bash 块通过 `bash -n`。标题、代码围栏、绝对路径、章内回指、归档校验和、正向 argv/UART 及提交差异检查通过。书稿目录、其他章节和 `yocto/debug.log` 保留。本轮四项修订使用已归档证据。工程公开 `chapter6` 标签仍待发布；发布后从干净检出取标签并记录解引用提交，核对版本化动态追加和板级补丁与固定候选一致，在新构建树按本章已测缓存条件核对公开 TF-A 取件、同树产物和 BL31 停驻。全空缓存联网首建、正常启用 uninative 的组合构建与其他既有范围外用例仍无新增实测。
 
+### reviewer 对 R6-001～004 的针对性复核（2026-12-01）
+
+- `book-yocto / reviewer`，结论 **pass**。四条意见均闭环，当前固定稿可交用户通读。公开 `chapter6` 标签的读者取件仍按 A6-001 作为发行条件单独核验。
+- 固定书稿 `D:/book-yocto`，`feature/t-019-chapter6-tfa@9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，`yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `abcfdf794dd0fc6bd4464880531d6bea0a787a12`，文件 SHA-256 `1787104cbd2c7f303b7b0f2731caa2f0862c582dbc3f9e887520606efd213607`。OPC 起点 `feature/book-yocto/t-019-chapter6-tfa@4ed05cc594d7ef446bff4168f54d96949aea1dd5`。两个本地目标分支均为对应 feature 的祖先。按协议刷新 TEAM、本人配置、WORKSPACE、当前任务和决定，规则、角色及技能版本经比较未变化。工程证据仍对应已核对的 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。从上一受评提交 `669b76e16dfc29ade847121828b5d43d7556fcfc` 到本稿仅第 6 章正文变化。已阅读全部差异与作者回复，18 个 Bash 代码块通过本机 `bash -n`。
+
+| 编号 | 复核结果 | 固定稿及依据 |
+|---|---|---|
+| R6-001 | **已闭环** | L220～310 给出读者本机可准备的缓存路线。旧 `DL_DIR`/`SSTATE_DIR` 在子 shell 查询，本章保留独立构建目录。`rsync` 的排除项与 `03-seed-cache.argv` 一致，已有 TF-A 时改用新下载目录，sstate 镜像与 `05-cache.inc` 一致。`04b-public-fetch.argv/exit` 和 `04b-public-do_fetch.log` 证实仅该探针启用 premirror-only、官方 GitHub HTTPS 从公开源取件并退出 0。`07-build.argv/stdout/exit` 证实收敛 AArch64 后首个完成的组合构建带 `-R`，实际执行 QEMU 编译及 helper sysroot 任务，1071 项中 1051 项无需重跑，uninative 安装返回 127 后被禁用，外层退出 0。`08-fiptool.argv/exit` 对上工具构建，`12-plain-*` 对上产物生成后的复跑，fetch 2/2、组合构建 1071/1071 均无需重跑，产物摘要复核通过。无缓存时的公网取件和签名边界已写明。 |
+| R6-002 | **已闭环** | L345～363 逐例对照 `11-reader-system` 的实际 argv、修改样本和输出。省略 `fip=`、magic 首字节置零、首条目偏移改为 `0x01000001`、截短到 256 字节，均与对应归档字节相符；四条原始 UART 诊断逐项匹配，未进入 BL2，PC 为 `0x2a5c`。归档分别显示 QMP `quit` 和宿主退出 0。传入不存在文件的宿主错误已按固定补丁的打开文件分支标注为源码核查。 |
+| R6-003 | **已闭环** | L116 明确两个工程根目录及 `TIGER_LAYER` 用法。`01-bblayers.conf`、`05-appends.stdout` 对应本地候选，能从其根目录找到 `conf/layer.conf` 和版本化动态追加；节选的公开路径另有说明。 |
+| R6-004 | **已闭环** | L190 将 `NEED_BL33 := no` 的作用限定于跳过 BL33，其他条目按固定 TF-A Makefile 的条件描述。读者与系统两份 `fip-info.stdout` 逐字一致，正文两项分别为 BL2 `0x88/0x5149`、BL31 `0x51D1/0x7011`。 |
+
+- 本轮重新核对[读者原始归档](artifacts/work-records/t019-chapter6-a6-001-reader-raw-20261201.tar.gz)和[系统原始归档](artifacts/work-records/t019-chapter6-tfa-system-raw-20261201.tar.gz)的 SHA-256，两者均与原记录一致。正向八条 UART 按原顺序匹配，仍覆盖同目录的固件与 helper、BL31 早期停驻和 `Ctrl+A` 后 `x` 退出 0。
+- 本轮为固定稿、路径和原始证据的静态复核。未重新 SSH、构建、运行 QEMU 或端到端执行新增读者步骤；全空缓存联网首建、uninative 正常启用时的组合构建、后续运行时服务及启动链沿用既有证据边界。公开标签发布后仍须从干净检出核对解引用提交、对应工程内容和同树读者流程。书稿及配套工程无写入，既有 `yocto/debug.log` 未读取、未暂存。
+
 ## 记录样式（不是真实任务）
 
 ```text
