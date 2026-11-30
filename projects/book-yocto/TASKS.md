@@ -1814,6 +1814,14 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 "$QEMU" -machine "tiger,fip=$FIP" -accel tcg -cpu cortex-a53 -smp 1 -m 1024 -bios "$BL1" -nic none -display none -serial stdio -monitor none
 ```
 
+### yocto-engineer 的 TF-A 平台、正式配方与启动验收（2026-12-01）
+
+- 执行人 `book-yocto / yocto-engineer`。D-021、D-022 的本轮工程实现和实测完成，供架构复核。OPC 起点 `1c02cd160096cb7b29732b32c305c659d86c3c15`，固定书稿 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`，第 6 章 blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`。Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，BitBake 2.8.1，meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`，TF-A 配方 2.10.4 的上游 `SRCREV_tfa=569e16caad976a0684147da1ecc6333fd9b7f813`。
+- **工程交付。** TF-A 持久源码 `tiger:/home/oops/workspace/sources/trusted-firmware-a` 的 `devtool@d9bce9bf95d134bdc5c94cad93df5d6578254685`。经 `devtool finish` 导出，正式配套工程 `tiger:/home/oops/workspace/meta-tiger` 为 `feature/t-019-chapter6-tfa@46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。仅登记 `meta-arm` collection 时加载版本锁定的动态 append，补丁和参数仅匹配 `tiger-aarch64`。构建与部署目标 `bl1 bl2 bl31 fip`，`PLAT=tiger`，`DEBUG=1`，平台 `NEED_BL33=no`。导出补丁稳定 patch-id 与源码提交相同，正式 `do_patch` 后的 `plat/tiger` 与持久源码逐文件相符。
+- **正式重建。** `tiger:/home/oops/workspace/build-t019-tfa-formal` 按锁定层配置重建，配方环境无 workspace 层及 `EXTERNALSRC`。`bitbake trusted-firmware-a` 退出 0，完成 934 项任务，其中 878 项无需重跑。实际产物在该构建的 `tmp/deploy/images/tiger-aarch64`，独立 raw BL1 为 24053 字节，FIP 为 49634 字节，FIP 仅含偏移 `0x88` 的 BL2（20809 字节）与偏移 `0x51d1` 的 BL31（28689 字节）。三个阶段的 ELF、链接 map 和部署哈希已归档。
+- **运行结果。** 在既有 QEMU 8.2.7 helper（模型源码 `77e4e217d1e9444fdef89f16402486535104806d`）上，以正式 BL1 和 FIP 运行。物理读回的 ROM BL1、实长 FIP 与输入逐字节相符，BL2/BL31 的 FIP 解包、实际 DDR 装载和正式二进制也逐字节相符。GDB 核对 `0x0/EL3h → 0x40100000/安全 EL1h → 0x40400000/EL3h`，BL31 early setup 验证交接后输出停止标记，终态为 ELF `tiger_park` 内的 `0x40404420/EL3t`。无 GDB 冷启动同样到达该终点。缺失 FIP、坏 magic、越界 ToC 和截断 FIP 均在 BL1 给出区别明确的读异常或格式诊断并停驻，无 BL2 执行。正式六例的 QEMU 宿主进程均经 QMP 退出 0。
+- **回归与交接。** 无 meta-arm 的旧 `MACHINE=tiger` 通过配方解析、minboot dry-run 和实际 `runqemu`，UART 为 `TIGER: Hello from UART0!`，QMP 退出 0。TF-A 开发覆盖已解除，共享 build 配置、QEMU 模型和工作区、书稿及原有数据已复核。本轮只覆盖 BL31 早期入口和受控停止。详见 [TF-A 系统实测报告](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) 和[原始证据归档](artifacts/work-records/t019-chapter6-tfa-system-raw-20261201.tar.gz)（SHA-256 `9e05c15a327177b71e1a9e80bd99c1121c345e05463b4c591f74abdbdb31591f`）。项目经理衔接架构复核、正文修订和独立审校，T-019 整体继续 `in_progress`。
+
 ## 记录样式（不是真实任务）
 
 ```text
