@@ -1712,7 +1712,7 @@
 ## T-019：第 6 章《集成 TF-A》配套工程、书稿修订与评审
 
 - 主要负责人：project-manager（章节计划、推动交付及验收）。architect 负责启动阶段与接口契约，yocto-engineer 负责上游配方、平台 patch 集成及构建运行取证，qemu-engineer 负责本章确需的模型改动及模型测试，writer 负责章节蓝图与正文，reviewer 负责独立审校，用户负责最终通读确认。
-- 状态：in_progress（启动准备已完成，首阶段为核对 TF-A 集成与启动边界）。
+- 状态：in_review（正式配套工程及本地候选读者路径已实测，书稿独立复核通过，待用户通读确认与发行核验）。
 - 授权来源与日期：2026-12-01，用户明确要求先暂缓 T-018 两项核对，直接启动下一章并创建 feature 分支。见 [D-020](DECISIONS.md)。
 - 变更类型：feature。
 - OPC 开发分支与目标：`feature/book-yocto/t-019-chapter6-tfa` → `project/book-yocto`，启动基线 `a92807084a1b6603c139e4a2d77e7b89731ba4df`。
@@ -1730,9 +1730,9 @@
   3. 章节开头承接第 5 章已完成的机型配置。正文从实际工程取件和读代码开始，替换现稿的内部 fork、占位 `SRCREV`、假定产物和启动日志。按既定体例说明实际步骤、预期输出与适用范围。
   4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
 - 进展：2026-12-01 核对三仓主线与 GitHub 分支头一致，已创建并切换三个本轮 feature 分支。工程基线内已有 `tiger-aarch64.conf` 和最小固件，尚无第 6 章 TF-A recipe append 或平台补丁。书稿 §6.5 仍引用内部 `tf-a-tiger` fork 和占位 `SRCREV`，§6.7 用 `-bios bl1.bin` 推定能跑完整 TF-A 链路。两处均待工程结果替换。
-- 成果与验证证据：初始分支、书稿 blob、工程树与 `chapter5` 指向已核对。本章设计、构建和运行证据待后续专业交付。
+- 成果与验证证据：固定书稿 `9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，配套工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。正式配方构建、只读 FIP 启动、BL31 早期停驻、旧 minboot 回归和本地候选读者路径均有实测。R6-001～004 已复核闭环。见[系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md)和[读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)。
 - 合并与清理状态：三仓处于各自本地或 `tiger` checkout 的开发分支，尚未推送本轮分支、合入主线或创建 `chapter6` 标签。
-- 阻塞与下一位行动人：D-022 的正式工程已交付并通过架构复核。yocto-engineer 补做 A6-001 读者路径实测，在同一新构建目录生成 TF-A 和 QEMU，验证公开上游输入以及 BL31 运行终点。writer 再根据固定工程及实测证据修订正文。
+- 阻塞与下一位行动人：用户通读确认当前固定稿。随后依确认结果推进 `chapter6` 发行，从干净检出核对标签解引用、发布树与同树读者流程，再完成主线合入、精确版本回写和开发分支清理。
 - 更新日期：2026-12-01。
 
 ### 第 6 章代码准备与事先审校（2026-12-01）
@@ -1904,6 +1904,13 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 
 - 本轮重新核对[读者原始归档](artifacts/work-records/t019-chapter6-a6-001-reader-raw-20261201.tar.gz)和[系统原始归档](artifacts/work-records/t019-chapter6-tfa-system-raw-20261201.tar.gz)的 SHA-256，两者均与原记录一致。正向八条 UART 按原顺序匹配，仍覆盖同目录的固件与 helper、BL31 早期停驻和 `Ctrl+A` 后 `x` 退出 0。
 - 本轮为固定稿、路径和原始证据的静态复核。未重新 SSH、构建、运行 QEMU 或端到端执行新增读者步骤；全空缓存联网首建、uninative 正常启用时的组合构建、后续运行时服务及启动链沿用既有证据边界。公开标签发布后仍须从干净检出核对解引用提交、对应工程内容和同树读者流程。书稿及配套工程无写入，既有 `yocto/debug.log` 未读取、未暂存。
+
+### project-manager 的第 6 章通读交付核对（2026-12-01）
+
+- 已按用户授权完成成员串行协调。核对架构复核 `fb8d7499cdca0e6a3ec70bd21207352ce1ce3014`、正式工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`、A6-001 本地候选实测 `03dbab3fac717ba8fec0faf7ed328a21ce96039a` 与独立复核 `84f05049c463880cb9090114184af850ef8189b0`。四份 T-019 原始归档的本地 SHA-256 与工程成员的记录一致。
+- 交用户通读的唯一固定稿为 `D:/book-yocto` 的 `feature/t-019-chapter6-tfa@9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，文件 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `abcfdf794dd0fc6bd4464880531d6bea0a787a12`，文件 SHA-256 `1787104cbd2c7f303b7b0f2731caa2f0862c582dbc3f9e887520606efd213607`。书稿、工程和独立复核均匹配固定版本。
+- D-022 的验收为只读 FIP 逐级装载 BL2、运行到 BL31 早期并受控停驻。同目录生成 QEMU helper 与固件的证据对应 A6-001 本地候选和报告中的缓存条件。发布后仍须从干净检出对账公开标签和配套工程。全空缓存首建、uninative 正常启用、SPI NAND、完整 BL31 服务及 BL33/Linux 留原证据边界。
+- 已达到通读条件。用户的最终章节确认和公开发行尚待记录，任务状态为 `in_review`。第 7 章存量的旧源码与 FIP 叙述留至该章修订。
 
 ## 记录样式（不是真实任务）
 

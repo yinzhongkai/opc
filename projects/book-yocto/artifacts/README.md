@@ -90,6 +90,11 @@
 - 本章候选配套工程位于 `tiger:/home/oops/workspace/meta-tiger` 的本地 `feature/t-018-chapter5-revision@5b7959372407848867b33a5d9e76733c0e197cbb`，包含 `conf/machine/tiger-aarch64.conf`，blob `253af93d338c56301e858d7405612c628a2583fd`。服务器本地标签 `chapter5` 待发布。
 - [Yocto 实测报告](work-records/t018-chapter5-yocto-validation-20261121.md)、[配置与签名原始归档](work-records/t018-chapter5-config-raw-20261121.tar.gz) 和 [minboot 构建及启动原始归档](work-records/t018-chapter5-minboot-raw-20261121.tar.gz) 对应初始实测稿 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`。后续书稿回填和证据适用范围见任务内署名记录。
 
+## 第 6 章书稿与配套工程
+
+- [T-019](../TASKS.md) 通读候选为 `book-manuscript` 本地 `feature/t-019-chapter6-tfa@9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，blob `abcfdf794dd0fc6bd4464880531d6bea0a787a12`。独立复核提交 `84f05049c463880cb9090114184af850ef8189b0`，R6-001～004 已闭环，待用户通读确认。
+- 配套工程 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 为实测候选。证据包括[正式构建与启动](work-records/t019-chapter6-tfa-system-20261201.md)、[同构建目录的读者流程](work-records/t019-chapter6-a6-001-reader-20261201.md)和[QEMU 介质及回归原始归档](work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)。公开 `chapter6` 标签及干净检出取件核对留至发行阶段。
+
 ## 正文元信息样式（不是真实成果）
 
 ```text
