@@ -1791,6 +1791,14 @@
 - 先由 yocto-engineer 锁定上游、导出 TF-A 源码并固定配方和产物输入，再由 qemu-engineer 实现与验证只读窗口、失败诊断和 minboot 回归。yocto-engineer 据实交付平台补丁、`.bbappend` 和配套产物，在解除开发覆盖后构建并取证。架构师核对约定的介质、地址和控制权交接。设计确认记录与实际运行结果分别追踪。
 - 2026-12-01 用户授权 project-manager 在用户休息期间代为协调第 6 章成员工作直至完成。由项目经理按串行约定逐个通知、核对交付、安排修复与复核，并据实维护任务记录。
 
+### yocto-engineer 的 TF-A 取件与 FIP 工程准备（2026-12-01）
+
+- 本阶段准备完成。按 D-021、D-022 刷新身份与授权。OPC 起点 `e88114beaca2a359ae2686e4d2f1e7186df8b08c`，第 6 章固定在书稿 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`、blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`。虎机工程为 `feature/t-019-chapter6-tfa@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。Poky 为 `scarthgap@77d1feb37e280733684ae8a9449fb031d5d7ff40`，BitBake 2.8.1。
+- 在 `tiger:/home/oops/workspace/build-t019-tfa` 注册同一官方 `meta-arm` 检出 `scarthgap@0a4b911d9fd63ab29c4532a907fae3282dbdcfe4` 中的 `meta-arm-toolchain` 和 `meta-arm`。上游配方默认跳过 `tiger-aarch64`。仅在隔离配置加入机型匹配及候选 `PLAT=tiger`、`NEED_BL33=no`，实测选中 `trusted-firmware-a 2.10.4`，锁定 `lts-v2.10@569e16caad976a0684147da1ecc6333fd9b7f813`，候选构建和安装目标为 `bl1 bl2 bl31 fip`。
+- 原配方 Git 地址超时后，用指向同一锁定提交的 TrustedFirmware-A 官方镜像补取。`devtool modify trusted-firmware-a /home/oops/workspace/sources/trusted-firmware-a` 退出 0，`EXTERNALSRC` 对应持久检出。`devtool-base` 为上述上游版本，`devtool` 和 `devtool-patched` 为 `847f6afbe6c993fe16d8f104ec612a73db10a025`。实际机型生效的原有补丁已用稳定 `patch-id` 对账，源码工作树干净。
+- `bitbake fiptool-native` 退出 0。用实际工具生成、解析并解包 `build-t019-tfa/t019-fip-fixture/transport-only.fip`，两份载荷均逐字节比对通过。FIP 共 `0x2188` 字节，BL2、BL31 的文件偏移分别为 `0x88`、`0x1088`。给 QEMU 的候选窗口为 `[0x0A000000, 0x0B000000)`。下一阶段先核对实际映射、只读性、边界/无效输入、宿主复位与 `minboot` 回归，真实 TF-A 固件由后续平台集成交付。
+- 署名证据见 [TF-A 工程准备与 FIP 交接报告](artifacts/work-records/t019-chapter6-tfa-preparation-20261201.md) 和[原始输出归档](artifacts/work-records/t019-chapter6-tfa-prep-raw-20261201.tar.gz)。本轮 BitBake 服务已停止，保留隔离构建、TF-A 持久历史和模型样本。共享配置、QEMU 持久源码、书稿及工程版本核对一致。正式平台补丁、`.bbappend`、解除开发覆盖后的目标固件构建及 BL31 运行验证留待模型交接后接续。
+
 ## 记录样式（不是真实任务）
 
 ```text
