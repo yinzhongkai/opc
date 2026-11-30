@@ -1848,6 +1848,14 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - project-manager 接收工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 和 architect 的 D-022 复核 `fb8d7499cdca0e6a3ec70bd21207352ce1ce3014`。只读 FIP 的正式构建和运行判据已有证据。按 A6-001 补齐从确定的上游与正式配套工程取得源码、干净生成 QEMU helper 及 TF-A 并启动的读者步骤。
 - 由 yocto-engineer 在同一新构建目录取用锁定版本的 Poky、`meta-arm` 和本章工程。验证公开可取得的 TF-A 同版本来源，核对层的注册顺序、相同机型下的构建命令和真实产物路径。通过本次构建生成的 helper 运行本次构建的 BL1 和 FIP，登记实际命令、产物、日志、退出方式和适用范围。说明配套 GitHub 取件与本地发布候选验证各自的当前状态。
 
+### yocto-engineer 的 A6-001 读者路径实测（2026-12-01）
+
+- 执行人 `book-yocto / yocto-engineer`。**本地配套候选的复现通过，公开配套取件待发布后复核。** OPC 起点 `6c11641f2083dbc99c6d495e185d9c0de97fa43c`。以 `git archive` 导出并复核 meta-tiger 候选 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`，本轮工程仍为该提交。固定书稿 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`，第 6 章 blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`。
+- Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40` 和 meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4` 的精确对象经官方公网端点实取。Gerrit 的 TF-A 全量克隆在设定时限内未完成，首次 GitHub 克隆出现 TLS 断连。以官方 GitHub HTTPS 镜像为首选、官方 Gerrit 为备用，为 TF-A 的 fetch 命令指定 HTTP/1.1 后，BitBake 从无 TF-A 下载缓存的新目录实取成功，退出 0，核对 `lts-v2.10` 中配方锁定的 `569e16caad976a0684147da1ecc6333fd9b7f813`。
+- 从上章 `/home/oops/workspace/build` 切换到 `tiger:/home/oops/workspace/build-t019-reader`。通过默认 Poky 三层、候选 meta-tiger、meta-arm-toolchain、meta-arm，针对 `MACHINE=tiger-aarch64` 运行正式配方。默认系统 QEMU 构建主动中断一次，随后在新目录改为 AArch64 的 TCG/串口实验配置，`bitbake trusted-firmware-a qemu-helper-native` 构建通过。实际编译的 QEMU 8.2.7 helper 由该目录的配方任务生成，以 `bitbake-getvar -r qemu-helper-native --value STAGING_BINDIR_NATIVE` 定位。BL1 和 FIP 来自同目录的 `tmp/deploy/images/tiger-aarch64`。
+- 正文终端命令实际运行到 BL31 早期 handoff 并停驻，Ctrl+A 再按 x 后宿主退出 0。独立 GDB/QMP 复核了三阶段地址与异常级、同轮 FIP/DDR 字节对账、BL31 `tiger_park` 的 `0x40404420`，并重复四类 FIP 拒绝试验。所有试验 QEMU 已退出，新目录 BitBake 服务已停止。共享配置、持久开发树、旧章节及配套工程候选的终态已核对。
+- 作者可用完整命令、真实 UART 和可发布性边界见 [A6-001 读者复现实测报告](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md) 与[原始证据归档](artifacts/work-records/t019-chapter6-a6-001-reader-raw-20261201.tar.gz)（SHA-256 `2765f1ec94df1e901b2b3852d7ed7ba4562e23fc5e144174df6036d55725be3b`）。
+
 ## 记录样式（不是真实任务）
 
 ```text
