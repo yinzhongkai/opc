@@ -1799,6 +1799,21 @@
 - `bitbake fiptool-native` 退出 0。用实际工具生成、解析并解包 `build-t019-tfa/t019-fip-fixture/transport-only.fip`，两份载荷均逐字节比对通过。FIP 共 `0x2188` 字节，BL2、BL31 的文件偏移分别为 `0x88`、`0x1088`。给 QEMU 的候选窗口为 `[0x0A000000, 0x0B000000)`。下一阶段先核对实际映射、只读性、边界/无效输入、宿主复位与 `minboot` 回归，真实 TF-A 固件由后续平台集成交付。
 - 署名证据见 [TF-A 工程准备与 FIP 交接报告](artifacts/work-records/t019-chapter6-tfa-preparation-20261201.md) 和[原始输出归档](artifacts/work-records/t019-chapter6-tfa-prep-raw-20261201.tar.gz)。本轮 BitBake 服务已停止，保留隔离构建、TF-A 持久历史和模型样本。共享配置、QEMU 持久源码、书稿及工程版本核对一致。正式平台补丁、`.bbappend`、解除开发覆盖后的目标固件构建及 BL31 运行验证留待模型交接后接续。
 
+### qemu-engineer 的只读 FIP 模型交付（2026-12-01）
+
+- 执行人 `book-yocto / qemu-engineer`。按 D-021、D-022、架构交接和 Yocto 准备回执完成 QEMU 模型实现与验证。OPC 起点 `3411cfbf0cfa7e099bae3104adfd5fee43fb47c1`。固定书稿为本地 `feature/t-019-chapter6-tfa@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`，第 6 章 blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`。Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，工程起点 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。
+- **工程交付。** `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@ba75dba41567cfe25b5b44f51b56bd9bfcdadbfd` 干净。新增 `recipes-devtools/qemu/files/0002-arm-tiger-add-read-only-fip.patch`，SHA-256 `4fb113cf18c6eb2bcacdafcd8a1de8d7bdf3ec717b4dfd90d7d36245397b6ad1`；`recipes-devtools/qemu/qemu-system-native_8.2.7.bbappend` 在既有 `0001` 之后追加该补丁，SHA-256 `e534ec84988e263c7c1b6116fe6639425022540dddd5ce143676376f5b7eb59f`。QEMU 源码提交 `77e4e217d1e9444fdef89f16402486535104806d` 基于 `56cca1395ef631f2b8300f708e9aaa56555429ef`，由持久 Git 检出的同名 feature 分支保留，链接工作树位于 `tiger:/home/oops/workspace/build-t019-qemu/qemu-source`。补丁对应该提交，`hw/arm/tiger.c` blob 为 `a59abea28c65331972945958feb6868bd3538419`。工程提交留在该 feature，待 Yocto 接续。
+- **FIP 输入契约。** QEMU 启动时用 `-machine tiger,fip=<文件>` 接收独立 FIP。接受长度 `1..16777216` 字节的可读普通文件，按实际长度将文件的字节快照映射到 `[0x0A000000, 0x0A000000 + L)` 的只读 ROM。其容量上限为 `[0x0A000000, 0x0B000000)`，与启动 ROM、PL011、DDR 和 A-005 预留区无交叠。未提供 `fip` 时该窗口保持未映射。raw BL1 仍单独通过 `-bios` 加载到地址 0，从安全 EL3h 入口启动。FIP 条目、ToC、认证及平台 IO 由固件处理；TF-A 的 BL1/BL2 应对照物理基址、实际 FIP 长度及条目边界配置读取。
+- **正式配方验证。** 在隔离的 `tiger:/home/oops/workspace/build-t019-qemu` 使用 `MACHINE=tiger`，排除 workspace/externalsrc 层，并使用现有下载缓存和 sstate 镜像。运行 `bitbake -c patch qemu-system-native` 与 `bitbake minboot-image` 均退出 0。实际补丁应用顺序、两处 `tiger.c` 的逐字节对账及编译记录已归档。最终构建 741 项任务成功，其中 728 项无需重跑。最终补丁 `checkpatch` 为 0 错误、0 警告，最终编译日志无 `tiger.c` 警告。复验使用隔离构建的 `tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64`（QEMU 8.2.7），SHA-256 `94e8390b0c8cabe03d5f4ffefbe5527bc8759bd8ed75e3be8d0ecd93225b3760`。
+- **最终实测 13 项全部通过。** `transport-only.fip`（8584 字节，SHA-256 `3ede04bb687a5a450c147e0aeb1415c57d34009c5b2d49f0f915407e06eba08a`）实测只读映射为 `[0x0A000000, 0x0A002188)`。宿主读回和 guest 复制到 DDR 的数据均与输入逐字节一致，覆盖两个 4 KiB 页边界。guest 在偏移 `0`、`0xfff`、`0x1000` 写入后 ROM 内容无变化，同一 QEMU 进程经宿主复位后重复读写结果一致。1 字节与恰好 16 MiB 输入及其末字节均可读。空参数、路径缺失、零长、超大、目录、FIFO、权限拒绝以及仅给 FIP 未给 BIOS 的 8 个用例均按预期退出 1 并给出相应诊断。
+- **未传 FIP 的 minboot 回归。** 以 `chapter4@79d9696c1d37fcbf65724eb05a253b3168d2eab7` 的发布源码独立重编 raw minboot，在最终 QEMU 上直接启动。以当前配套工程的 minboot 通过隔离构建的 `runqemu` 和实际 `minboot-image-tiger.qemuboot.conf` 启动。两者都确认 FIP 窗口未映射，EL3h/PC=0 和 UART 复位值符合第 4 章契约，分别输出三次各自的 `TIGER-CH4: Hello from UART0!`、`TIGER: Hello from UART0!`（冷启动及两次同进程宿主复位），并受控退出 0。重编的第 4 章 raw 固件与共享构建中留存的历史二进制摘要不同，复验依据发布源码和观察到的执行行为。
+- **接续及证据。** Yocto 可使用上面的最终 helper 路径，以真实 `bl1.bin` 和 `fip.bin` 分别替换下方命令的变量，按本契约接入平台 IO。启动试验的完整 argv、QMP 记录、CPU 指令探针及原始读回文件位于 `tiger:/home/oops/workspace/build-t019-qemu/t019-qemu-evidence/final-run` 及其父目录。OPC [原始证据归档](artifacts/work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz) 已与服务器摘要核对，SHA-256 为 `64fc5f7d14676e30f801f4a8fef42f37ef787747d68bc4af38736f542507fc95`。隔离 BitBake 已停止，QEMU 运行已退出。共享构建和 TF-A 隔离配置、两个开发覆盖、FIP 样本及原有 QEMU refs 已复核，书稿仍在上述固定版本。本轮证据覆盖模型传输及 minboot。真实 TF-A 的 BL1 → BL2 → BL31 和章内受控终点留给下一阶段实测，T-019 整体保持 `in_progress`。
+
+```bash
+QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64
+"$QEMU" -machine "tiger,fip=$FIP" -accel tcg -cpu cortex-a53 -smp 1 -m 1024 -bios "$BL1" -nic none -display none -serial stdio -monitor none
+```
+
 ## 记录样式（不是真实任务）
 
 ```text
