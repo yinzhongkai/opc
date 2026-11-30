@@ -4,7 +4,7 @@
 
 | 成果 ID | 名称与位置 | 存储位置 | 负责人 | 关联任务 | 版本/精确提交 | 状态 | 批准决定 |
 |---|---|---|---|---|---|---|---|
-| `A-001` | [首轮样片规格与验收提案](A-001-pilot-spec.md) | OPC `artifacts/` | `product-manager` | [T-002](../TASKS.md) | `0.1` | `in_review` | [D-002](../DECISIONS.md) 待确认 |
+| `A-001` | [首轮样片规格与验收标准](A-001-pilot-spec.md) | OPC `artifacts/` | `product-manager` | [T-002](../TASKS.md) | `0.1` | `approved` | [D-002](../DECISIONS.md) |
 
 OPC 治理与协作成果使用当前项目 `artifacts/` 内的正文链接；产品代码和直接业务交付物使用“成果物仓库 + 仓库内路径”，并记录其合入后的最终提交。快进合并后可直接引用通过最终验证的普通功能提交，可移动分支名不能代替精确提交。
 
