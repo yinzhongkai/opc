@@ -1750,6 +1750,34 @@
 | §6.1～6.2、§6.7 | 现稿将三级构建产物与单条 `-bios bl1.bin` 的运行范围连在一起。按架构交付和实测分别核对 BL1 入口、BL2/FIP 的介质和加载路径、实际部署文件及可观察的终点。 |
 | 全章标题层次 | 章标题使用二级标题，节标题使用三级标题。按第 5 章已确认体例复核层级及受影响引用。 |
 
+### architect 启动契约与工程输入交接（2026-12-01）
+
+- 记录人：`book-yocto / architect`。设计准备与基线静态核对已完成。候选方案提交用户确认，代码、产物与运行验收待工程交付。依据 [A-005 v0.2](artifacts/A-005-tiger-platform-design.md) §3、§4、§6、§7.1、D-010、D-013、D-014、D-018～D-020 及已确认的第 5 章。
+- 版本核对：OPC 起点为 `feature/book-yocto/t-019-chapter6-tfa@c0fcd5e368d8b5755e1c1ee3c43329ede9fd99fa`，目标 `project/book-yocto@a92807084a1b6603c139e4a2d77e7b89731ba4df` 是其祖先。书稿远端匹配声明，`D:/book-yocto` 的 `feature/t-019-chapter6-tfa` 与本地 `main` 均为 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。第 6 章 blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`，工作树 SHA-256 `98d1b42056eaf2e142ebfb6f3c8faa5ca8eead23e6fba473c998f5c33cb062fe`。第 5 章 blob `330e1696244f064991c01a0b2b8ada08d6d7d8fd` 与 D-019 一致。书稿跟踪文件干净，保留原未跟踪 `yocto/debug.log`。
+- 通过已获准的一次只读 SSH 核对 `tiger:/home/oops/workspace/meta-tiger`，远端地址匹配声明，当前 `feature/t-019-chapter6-tfa` 干净，HEAD、服务器本地 `main` 与 `chapter5` 解引用均为 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。Poky 检出为干净的 `scarthgap@77d1feb37e280733684ae8a9449fb031d5d7ff40`。预期位置 `/home/oops/workspace/meta-arm` 不存在，未核实其他位置、有效 `BBLAYERS`、本章配方解析或编译器实际选择。
+- 已有能力：第 5 章 `tiger-aarch64` 提供单核 A53/TCG、1024 MiB 的构建配置和 QEMU 参数。固定模型已有地址 `0x0` 的 1 MiB ROM、从 `0x40000000` 开始的 1 GiB RAM、`0x09000000` 的 24 MHz 轮询 PL011。QEMU 按 raw 字节将 BIOS 装入 ROM，CPU0 从 `PC=0`、安全 EL3h 执行。现有 RAM 由 QEMU 直接提供。本基线没有 TF-A append、tiger 平台补丁、FIP 介质，也没有已接线的 GIC、SPI NAND 或独立启动 SRAM。原 `minboot-image` 只匹配 `tiger`，它的日志及宿主复位证据属于裸固件阶段。[机型配置](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/cdf0add3bac20883ec4dd30495b5ab3db8c1f45a/conf/machine/tiger-aarch64.conf) · [固定 QEMU patch](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/cdf0add3bac20883ec4dd30495b5ab3db8c1f45a/recipes-devtools/qemu/files/0001-arm-add-minimal-tiger-machine.patch) · [minboot 配方](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/cdf0add3bac20883ec4dd30495b5ab3db8c1f45a/recipes-core/images/minboot-image.bb)
+
+#### 推荐启动路线与分阶段验收
+
+建议本章采用**显式的内存映射只读测试介质装载独立 FIP**，以 BL31 早期入口处的受控停机为运行验收终点。QEMU 放置的是供固件读取的 FIP 字节，BL2 和 BL31 的运行区由 TF-A 逐级装载。该方案保留真实镜像读取和控制权交接，将 SPI NAND 接入留到实际采用该介质的章节。
+
+| 阶段 | 候选契约与待补输入 | 可复验判据 |
+|---|---|---|
+| QEMU → BL1 | `-bios` 指向本轮部署的 raw `bl1.bin`，复用 ROM 起始地址 `0x0` 和安全 EL3h。平台 patch 须核对 BL1 链接入口、映像大小及 ROM 内载荷，另给可写的栈/data/BSS、向量和 PL011 早期控制台。只读介质须有明确 FIP 输入、物理基址、长度、可见性与失败诊断。 | 保存最终 argv、QEMU 和 BL1/FIP 摘要、BL1 ELF/链接 map。确认 CPU0 复位入口对应本轮 BL1 符号，并实际执行到 BL1 的可观察点。单独提供 `-bios bl1.bin` 只能提供 BL1 输入。 |
+| BL1 → BL2 | 推荐上游常规 AArch64 BL1 启动路径，BL1 按 `BL2_IMAGE_ID` 从同一 FIP 的 `tb-fw` 条目读取 BL2，再进入安全 EL1。候选优先评估已映射 RAM 内的专用可写区。若选择 A-005 的启动 SRAM 预留，须先由 QEMU 实例化并核对区间。TF-A 平台内存表、链接、IO 映射和 CPU 的实际物理地址须一致。 | 保存 FIP 条目、源偏移、读取长度、目标地址及入口。将读取字节与构建出的 BL2 对账，用 BL2 入口或独有阶段日志证明实际执行。对缺失或坏 FIP 留下可判定的失败位置和输出。[BL1 加载路径](https://raw.githubusercontent.com/TrustedFirmware-A/trusted-firmware-a/569e16caad976a0684147da1ecc6333fd9b7f813/bl1/bl1_main.c) · [AArch64 入口上下文](https://raw.githubusercontent.com/TrustedFirmware-A/trusted-firmware-a/569e16caad976a0684147da1ecc6333fd9b7f813/bl1/aarch64/bl1_context_mgmt.c) |
+| BL2 → BL31 | BL2 从同一介质读 FIP 的 `soc-fw`，装入已核对的 BL31 常驻区并传递入口、异常级及参数。默认 BL2 非 EL3 的路线通过 SMC 由 BL1 转交 BL31。核对 BL1 可写段、BL2、BL31、FIP 窗口、参数及页表的区间和生命周期，禁用未经验证的配置与认证能力声明。FIP 至少含本路线所需的 BL2、BL31 及实际启用的配置条目，独立 raw BL1 另交付。[TF-A 打包规则](https://raw.githubusercontent.com/TrustedFirmware-A/trusted-firmware-a/569e16caad976a0684147da1ecc6333fd9b7f813/Makefile) · [BL2 交接路径](https://raw.githubusercontent.com/TrustedFirmware-A/trusted-firmware-a/569e16caad976a0684147da1ecc6333fd9b7f813/bl2/bl2_main.c) | 将 `fiptool info` 和解包摘要与同一构建的 BL2/BL31 核对，保存装载地址、长度、PC/EL 和参数依据。用实际 BL31 入口证据及本构建独有的串口终点或匹配 ELF 的调试断点确认执行。 |
+| 无 BL33 的终点 | `NEED_BL33=no` 只控制构建和打包侧对 BL33 的要求。还要让本章平台的 BL2 装载/交接描述与无 BL33 一致，并在 BL31 明确进入受控终点，早于正常世界交接及模型尚未提供的初始化依赖。若拟宣称运行时服务就绪，另核对 GIC、平台电源/PSCI 等实现与证据。上游常规 BL31 会取下一镜像入口，不能用静默、超时、异常或“准备移交”文案判定成功。[上游镜像描述示例](https://raw.githubusercontent.com/TrustedFirmware-A/trusted-firmware-a/569e16caad976a0684147da1ecc6333fd9b7f813/plat/qemu/common/qemu_bl2_mem_params_desc.c) · [BL31 下一镜像处理](https://raw.githubusercontent.com/TrustedFirmware-A/trusted-firmware-a/569e16caad976a0684147da1ecc6333fd9b7f813/bl31/bl31_main.c) | 启动日志按顺序覆盖 BL1、BL2 和 BL31，观察点与当次产物地址及 EL 匹配，并观察到明确的章内终点。记录宿主退出方式；本章覆盖止于已验证的 BL31 早期入口和终点。 |
+
+若用户选择在本章接入 **SPI NAND**，最小读取链必须先打通。QEMU 交付实际 SPI 主控、可由 guest 驱动的片选及其复位未选中状态、匹配芯片的 reset/status、页读到缓存及缓存读取行为。平台输入固定芯片几何、后端格式、镜像摘要和逻辑偏移，按实际芯片/控制器明确 OOB、ECC 与坏块处理。TF-A 交付 BL1/BL2 所用的 SPI 初始化、IO 与 FIP 解析；若改走独立 raw BL2 区，须明确 BL1 的唯一实际来源和 FIP 的对应布局。分别对账固件从介质读回的字节与输入镜像，记录一次越界、错误或缺失输入的可判定行为。A-005 内的窗口、几何和分区值仍是候选。该门槛只需支撑首次读取，写擦、UBI 与 A/B 不在本章验收内。
+
+#### 工程交付与正文范围
+
+- **qemu-engineer** 提交介质与地址映射的功能 patch 和模型验证记录，表明主机输入、guest 可读范围和复位后的行为。若采用只读窗口，核对映射不重叠、客体读取字节、写入不会改变介质及缺失/非法输入的诊断。若须新增 SRAM 或中断设备，列出实际地址、必要性和测试覆盖。保留第 4 章普通 minboot 的构建启动回归，并区分模型测试与 TF-A 系统证据。
+- **yocto-engineer** 锁定可取得的 Poky、`meta-arm` 精确提交、对应层依赖与实际启用配方。上游 Scarthgap 候选为 `trusted-firmware-a_2.10.4.bb`，该配方公开的 `SRCREV_tfa` 为 `569e16caad976a0684147da1ecc6333fd9b7f813`，`meta-arm` 依赖 `core`、`arm-toolchain`。本地 `meta-arm` 尚未锁定，上述候选供工程核对。保留上游来源，通过 `meta-tiger` 内的机型适配、`.bbappend` 和追加到 `SRC_URI` 的平台 patch 集成。记录配方选择、兼容范围、实际 `PLAT`、编译和安装目标、部署依赖及补丁应用顺序。解除临时 workspace 覆盖后，以真实 TF-A 目标构建并保存退出码、实际文件和软链接、大小、SHA-256、FIP 条目、ELF/map 和启动回执。[Scarthgap 配方索引](https://layers.openembedded.org/layerindex/recipe/405677/) · [配方源](https://raw.githubusercontent.com/jonmason/meta-arm/scarthgap/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb) · [层依赖](https://raw.githubusercontent.com/jonmason/meta-arm/scarthgap/meta-arm/conf/layer.conf) · [构建和部署规则](https://raw.githubusercontent.com/jonmason/meta-arm/scarthgap/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a.inc)
+- **reviewer / writer**：现稿 §6.1～6.2 需按模拟平台改写 BL1 的 ROM 入口及 BL2 的内存准备，现有 QEMU RAM 不支持“完成 DDR 训练”的结论。§6.3～6.6 替换内部 fork 和占位 `SRCREV`，讲最终配套工程的增量。§6.7 改用实交付的 TF-A 构建目标和实际介质输入。按 D-018 从固定配套工程取件，先验配方构建，再验 BL1/BL2/BL31 与 FIP 产物，最后按运行证据描述实际到达的阶段。整镜内核诊断、BL33/U-Boot、Linux 启动、PSCI 功能及可信启动认证各有独立验证条件。若 BL31 终点尚未取得证据，正文只承诺已验证的产物和实际到达的阶段，余项继续挂账。
+- **请用户确认的设计选择**：是否采用本章的只读 FIP 测试介质并把 SPI NAND 留给首次使用对应章节，以及是否以“实际执行到 BL31 早期入口并受控停机”作为无 BL33 的验收终点。若要求 SPI NAND 或标准 BL31 运行时服务纳入本章，应先落实相应前置。BL2/BL31 链接区间、介质容量和实际构建选项由工程成员在确认路线后提交可核对的版本。
+- 本轮只读核对书稿和工程，写入本署名记录。无新 BitBake、QEMU、FIP 解包或固件执行结果。第 6 章正文和工程源码保持固定版本。下一位按既有安排由项目经理衔接 `reviewer` 做独立预审，随后安排模型与 Yocto 工程交付。
+
 ## 记录样式（不是真实任务）
 
 ```text
