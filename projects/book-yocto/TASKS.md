@@ -1822,6 +1822,27 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - **运行结果。** 在既有 QEMU 8.2.7 helper（模型源码 `77e4e217d1e9444fdef89f16402486535104806d`）上，以正式 BL1 和 FIP 运行。物理读回的 ROM BL1、实长 FIP 与输入逐字节相符，BL2/BL31 的 FIP 解包、实际 DDR 装载和正式二进制也逐字节相符。GDB 核对 `0x0/EL3h → 0x40100000/安全 EL1h → 0x40400000/EL3h`，BL31 early setup 验证交接后输出停止标记，终态为 ELF `tiger_park` 内的 `0x40404420/EL3t`。无 GDB 冷启动同样到达该终点。缺失 FIP、坏 magic、越界 ToC 和截断 FIP 均在 BL1 给出区别明确的读异常或格式诊断并停驻，无 BL2 执行。正式六例的 QEMU 宿主进程均经 QMP 退出 0。
 - **回归与交接。** 无 meta-arm 的旧 `MACHINE=tiger` 通过配方解析、minboot dry-run 和实际 `runqemu`，UART 为 `TIGER: Hello from UART0!`，QMP 退出 0。TF-A 开发覆盖已解除，共享 build 配置、QEMU 模型和工作区、书稿及原有数据已复核。本轮只覆盖 BL31 早期入口和受控停止。详见 [TF-A 系统实测报告](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) 和[原始证据归档](artifacts/work-records/t019-chapter6-tfa-system-raw-20261201.tar.gz)（SHA-256 `9e05c15a327177b71e1a9e80bd99c1121c345e05463b4c591f74abdbdb31591f`）。项目经理衔接架构复核、正文修订和独立审校，T-019 整体继续 `in_progress`。
 
+### architect 的 D-022 工程复核（2026-12-01）
+
+- 复核人：`book-yocto / architect`。结论：**pass（D-022 固定工程的启动契约）**。两种正向启动与四种固件拒绝用例的源码、产物、读回和终态证据一致，未发现阻断该启动契约的问题。读者取件与从空目录复现留在 T-019 交付门槛，书稿尚待编写、独立审校和用户确认。
+- 固定版本：OPC 起点 `feature/book-yocto/t-019-chapter6-tfa@5375cae9c25963ee9589dad88a70bebc8bddbc06`，`project/book-yocto@a92807084a1b6603c139e4a2d77e7b89731ba4df` 为其祖先。书稿 `D:/book-yocto` 的 `feature/t-019-chapter6-tfa@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`，第 6 章 blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`，工作树 SHA-256 `98d1b42056eaf2e142ebfb6f3c8faa5ca8eead23e6fba473c998f5c33cb062fe`。书稿跟踪文件干净，原未跟踪 `yocto/debug.log` 未读、未暂存。
+- 只读 SSH 实查：`tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 干净，远端地址符合声明，`main` 与 `chapter5` 均为其基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。TF-A 持久检出为干净的 `devtool@d9bce9bf95d134bdc5c94cad93df5d6578254685`，QEMU 链接工作树为干净的同名 feature 分支 `77e4e217d1e9444fdef89f16402486535104806d`。Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40` 与 meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4` 均干净。两份平台 patch 与各自源码提交的稳定 patch-id 分别为 TF-A `9e89c35aba806805e18ddee1a41838413e430808` 和 QEMU `7e9ffc8685668a193dce5aebe444eac7a7b7edfa`，逐一一致。现存 BL1/BL2/BL31、FIP 和 QEMU helper 的 SHA-256 与正式归档的 `18-formal-boot/inputs.sha256` 一致。
+- 原始依据：重算[系统证据归档](artifacts/work-records/t019-chapter6-tfa-system-raw-20261201.tar.gz)与[模型证据归档](artifacts/work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)的 SHA-256，分别为 `9e05c15a327177b71e1a9e80bd99c1121c345e05463b4c591f74abdbdb31591f` 和 `64fc5f7d14676e30f801f4a8fef42f37ef787747d68bc4af38736f542507fc95`。读取固定 QEMU `hw/arm/tiger.c` 与 TF-A `plat/tiger` 的平台定义、构建选项、映射、IO、异常及 early setup，直接对照读回字节、ELF、链接 map 和实测日志。[系统报告](artifacts/work-records/t019-chapter6-tfa-system-20261201.md)
+
+| D-022 核对项 | 独立判断及写作依据 |
+|---|---|
+| ROM 与独立只读 FIP | 单独用 `-bios` 装 raw BL1，启动 ROM 为 `[0x0, 0x00100000)`。`-machine tiger,fip=…` 在 CPU 执行前复制普通文件到独立 ROM，接受 1 字节至 16 MiB，按文件实长映射，没传 FIP 则不映射。正式 FIP 窗口的有效部分为 `[0x0a000000, 0x0a00c1e2)`，最大窗口至 `0x0b000000`，与 ROM、PL011、DDR 及本章实际使用区域无交叠。模型归档 `final-run/result.json` 和冷/热复位读回支持跨页、受测写入不改字节、1 字节和 16 MiB 传输边界。模型样本只验证传输，正式两份固件载荷另见下一行。 |
+| FIP → BL2 / BL31 的实际字节 | 从 QMP 物理读回 `fip.pmem` 独立读目录并切片，BL2 为 `0x88 + 0x5149`、BL31 为 `0x51d1 + 0x7011`，结束记录指向 `0xc1e2`，等于文件实长。切片分别与 `bl2.fip/bl31.fip`、GDB 入口处 `bl2.ddr/bl31.ddr` 逐字节相同，与正式部署摘要一致。复位暂停时 QMP 读出的 `bl1.pmem` 与正式 raw BL1 摘要一致。FIP 仅包含 `tb-fw` 和 `soc-fw`。 |
+| 入口、参数及可写布局 | GDB 实测 `0x0/EL3h → 0x40100000/安全 EL1h → 0x40400000/EL3h`。BL2 的 `SCR_EL3=0x630`（NS=0），`x1=0x400000f0` 对应 BL1 的 `bl2_layout`。BL2 描述仅含 BL31，在 `BL2_RUNS_AT_EL3=0` 的构建中经 SMC 由 BL1 转交，BL31 的 `x0=0x40106180` 对应 BL2 的 `next_bl_params`。BL1、BL2、BL31 可写/链接保留区依次为 `[0x40000000,0x40100000)`、`[0x40100000,0x40400000)`、`[0x40400000,0x40800000)`。ELF 与 map 的实际尾地址分别为 `0x4000a000`、`0x4010f000`、`0x40408480`，栈、BSS、交接参数与实际使用的页表均在对应区间。本章用 QEMU 已提供的 DDR，BL1/BL2 映射启动 DDR、只读 FIP 和轮询 PL011，并区分自身代码与只读数据。 |
+| 受控停驻与拒绝路径 | 带断点运行与无 GDB 冷启动均出现 BL31 交接通过及运行时服务之前停止的标记，终态 `0x40404420/EL3t` 落在该 BL31 ELF 的 `tiger_park` 内。四个拒绝用例均留在 BL1 的 `tiger_park`（`0x2a5c`），没有 BL2 标记。缺失和截断为带 FAR/ESR 的读异常，坏 magic 和目录越界为格式拒绝。源码只将 FIP 窗口内符合条件的同步外部读异常改走该诊断。六例宿主退出 0 来自 QMP 的 host quit，固件成败看具名输出和阶段终态。 |
+| 正式构建与 minboot | `15-show-layers.stdout`、`15-formal-env.stdout`、`16-formal-build.*`、`17-quilt-applied-patches.txt` 证实正式隔离构建没有 workspace 层或 `EXTERNALSRC`，选中 TF-A 2.10.4 和两份顺序补丁，`tiger-aarch64 / PLAT=tiger / DEBUG=1` 部署四份固件相关二进制及三份 ELF。934 项完成、878 项无需重跑，构建使用既有缓存与同提交 premirror。系统归档 `19-*` 的旧配置没有 TF-A 动态 append，minboot dry-run 和实际 `runqemu` 均退出 0，收到当版 UART。模型归档另保留两版 minboot 的冷启和两次宿主复位。 |
+
+#### 差异、级别与后续验收
+
+- **A6-001 · P2，读者复现与发布条件。** 正式 TF-A 构建后的启动使用另一隔离构建树中已生成的 QEMU helper。服务器正式构建还使用 `build-t019-tfa/t019-tfa-upstream.git` 作为同提交本地 premirror。现有证据证明固定工程的启动链，读者从配套工程自行取得同版源码、生成 helper 和固件的路径尚待专门核验。验收时用公开可取得的精确工程修订、锁定层与同提交源或镜像，按候选正文在新构建目录从正式配方生成 TF-A 和含本章 patch 的 QEMU。记录来源、真实工具路径、产物和到达 BL31 终点的日志，读者步骤不得依赖仅在实验服务器预存的镜像或旧构建目录。
+- **A6-002 · P3，正文事实与术语。** 旧稿 §6.1～6.2、§6.5～6.7 要回填实际的 QEMU 提供 RAM、上游锁版加平台 patch、独立 FIP、三个入口地址和 BL31 早期终点。用四类实际拒绝输入的 UART 和终态解释证据，不能把宿主退出 0 或 `NEED_BL33=no` 当成进入 BL31 的证明。正文复核以与固定配套提交、原日志和上述装载地址相符为条件。
+- **作者可用结论与未覆盖范围。** 可记录标准 BL1/BL2 装载路径、BL31 early setup 校验实际交接及受控停驻、精确 FIP 两条目和证实的失败行为，标明适用版本。模型容量 16 MiB 是输送上限，固件只接受本章两条目布局并检查相应边界。进阶范围留待 SPI NAND、DDR 训练、BL33/U-Boot、Linux、多核、中断/PSCI、完整 BL31 服务、认证和安全内存隔离。未见针对无效 BL2→BL31 参数的专门运行用例，现有负向试验均停在 BL1。本次仅重算既有证据并读取固定源码，未重跑 BitBake、QEMU 或 GDB，未改受评书稿、工程或他人记录。
+
 ## 记录样式（不是真实任务）
 
 ```text
