@@ -1712,14 +1712,14 @@
 ## T-019：第 6 章《集成 TF-A》配套工程、书稿修订与评审
 
 - 主要负责人：project-manager（章节计划、推动交付及验收）。architect 负责启动阶段与接口契约，yocto-engineer 负责上游配方、平台 patch 集成及构建运行取证，qemu-engineer 负责本章确需的模型改动及模型测试，writer 负责章节蓝图与正文，reviewer 负责独立审校，用户负责最终通读确认。
-- 状态：in_progress（书稿已按显式层依赖先行修订，配套工程及复验待接续）。
+- 状态：in_review（第 6 章新结构验证、六项修订及独立复核通过，待用户通读确认和发行核验）。
 - 授权来源与日期：2026-12-01，用户明确要求先暂缓 T-018 两项核对，直接启动下一章并创建 feature 分支。见 [D-020](DECISIONS.md)。
 - 变更类型：feature。
 - OPC 开发分支与目标：`feature/book-yocto/t-019-chapter6-tfa` → `project/book-yocto`，启动基线 `a92807084a1b6603c139e4a2d77e7b89731ba4df`。
 - OPC 合入前目标提交：合入前实录，以届时核对的项目长期分支为准。
 - 成果物仓库及开发分支：
-  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`C:/Users/YinZh/Documents/workspace/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。第 6 章通读稿路径为 `yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `3c0bea7b752dc047f41fc3e0d30225f8592017d5`。
-  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。
+  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。本地通读候选提交 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974`，路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `269f0632317bdaf3cf551d0f41f7f6a2d167e8d2`。
+  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。本轮实测候选为服务器本地提交 `088da20243af61d24016c86a25262f56394cd826`。
 - 成果物仓库合入后的最终提交：尚未产生。
 - 目标与范围：承接第 5 章的 `tiger-aarch64` 配置，交付可取得、可复验的 TF-A 集成工程及第 6 章正文。用 `meta-arm` 实际上游配方与 `meta-tiger` 的追加文件、补丁和必要配置实现 tiger 差异。以已准备的配套工程讲解依赖、配方匹配、平台参数、构建和部署产物。T-017 中与本章直接相关的源码和交付表述在本任务处理。
 - 输入与依赖：[D-010、D-013、D-017、D-018](DECISIONS.md)、[A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)、[A-005 v0.2](artifacts/A-005-tiger-platform-design.md) 的已批准最小平台及后续接口约束、第 5 章已确认正文和 `chapter5` 工程。待锁定实际 Poky、`meta-arm` 与 TF-A 的兼容版本和层依赖，待确认本章使用的装载方式、介质、产物和可运行到的阶段。
@@ -1729,11 +1729,11 @@
   2. 在清理临时 workspace 覆盖后实测配方选择、`MACHINE`、平台与构建参数、部署文件及其内容，并按所选启动终点保留启动命令、介质输入和实际日志。分别记录成功构建、产物验证和实际运行覆盖。用精确提交及可取得的工程引用交付。
   3. 章节开头承接第 5 章已完成的机型配置。正文从实际工程取件和读代码开始，替换现稿的内部 fork、占位 `SRCREV`、假定产物和启动日志。按既定体例说明实际步骤、预期输出与适用范围。
   4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
-- 进展：2026-12-01 核对三仓主线与 GitHub 分支头一致，已创建并切换三个本轮 feature 分支。工程基线内已有 `tiger-aarch64.conf` 和最小固件，尚无第 6 章 TF-A recipe append 或平台补丁。书稿 §6.5 仍引用内部 `tf-a-tiger` fork 和占位 `SRCREV`，§6.7 用 `-bios bl1.bin` 推定能跑完整 TF-A 链路。两处均待工程结果替换。
-- 成果与验证证据：上一轮固定书稿 `9fbf17b235a81038ae8662fbe70b74727c2fc4f5` 与配套工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 已独立复核。正式配方构建、只读 FIP 启动、BL31 早期停驻、旧 minboot 回归和本地候选读者路径均有实测。R6-001～004 已复核闭环。后续显式依赖见通读修订记录。 [系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) · [读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)
-- 合并与清理状态：2026-12-01 按用户要求提交并推送书稿通读修订 `3ae0a14dc413b157e0bc41a085c6e0f1a1528b9b`，已核对 GitHub 的 `feature/t-019-chapter6-tfa` 分支头一致。配套工程同名远端分支为 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`，`tiger` 的 SSH 握手被拒绝，服务器工作树待核对。OPC 记录在 `feature/book-yocto/t-019-chapter6-tfa`。主线合入、`chapter6` 标签和分支清理留待发行阶段。
-- 阻塞与下一位行动人：`tiger` 已恢复访问。按下述分工，由 yocto-engineer 先交付并复验显式层依赖工程，再依次核对模型、架构和正文。用户确认修订稿后，推进 `chapter6` 发行，从干净检出核对标签、发布树和同树读者流程，再完成主线合入、精确版本回写和开发分支清理。
-- 更新日期：2026-12-01。
+- 进展：Yocto 工程、QEMU、架构、作者和独立评审已按 §6.1～§6.5 依次验证。作者修订 R6-005～010，独立复核六项均通过。五节及各级小节标题与冻结结构一致，R6-001～004 沿用上一轮闭环记录。
+- 成果与验证证据：工程实测覆盖显式层依赖、TF-A 2.10.4 追加文件匹配、同一隔离构建目录的暖缓存构建、QEMU 启动至 BL31 早期停驻、FIP 拒绝用例及 minboot 回归。新版命令与输出已据实测证据写回正文。 [新版实测报告](artifacts/work-records/t019-chapter6-explicit-layer-20261201.md) · [原始证据归档](artifacts/work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz)
+- 合并与清理状态：本轮通读稿、工程候选及 OPC 验证记录在各自的 feature 分支。上次核对的 GitHub 书稿和工程分支头分别为 `3ae0a14dc413b157e0bc41a085c6e0f1a1528b9b` 和 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。主线合入、版本回写、`chapter6` 标签和分支清理留待发行阶段。
+- 阻塞与下一位行动人：用户最终通读确认书稿。发行时由项目经理协调从干净检出核对公开 `chapter6` 的取件、标签解引用、发布树和同树启动。新版空 TF-A 缓存的公网探针超时，全空缓存首建和正常启用 uninative 的构建仍待补证。
+- 更新日期：2026-12-02。
 
 ### 第 6 章代码准备与事先审校（2026-12-01）
 
@@ -2035,6 +2035,26 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - **R6-009（§6.4.3）**。按 QEMU 工程师与独立审校者本轮实测，显式 `fip=` 指向不存在文件时由宿主报打开失败，stderr 包含 `No such file or directory`，进程退出 1，UART 无 BL1 标记。省略 `fip=` 和另外三个用例保留本轮四条固件拒绝日志、BL1 `0x2a5c` 停驻及 QMP `quit` 结束宿主进程的退出 0。
 - **R6-010（§6.5）**。章末接到下一章准备将作为 BL33 的 U-Boot。第 6 章仍以 BL31 早期停驻为验收点，第 7 章旧回指留该章核验。
 - **检查和待办**。五节标题、顺序及下级标题与冻结稿相同，章内回指、路径、18 个 Bash 块的 `bash -n`、提交差异与新版原始 argv、UART、FIP 输出、退出码和读回字节核对通过。新版归档 SHA-256 为 `63c4198dd93303cb31731fa7de95022450afd62fc80a5933c00c3842d836ba69`。作者轮使用已有实测证据，书稿只改上述正文，工程只读，两项成果均保留在本地。公开 `chapter6` 标签及解引用待发行后核验，新版空 TF-A 缓存的公网成功取件、全空缓存首建、正常启用 uninative 的组合构建均待验证。后续运行时、SPI NAND、BL33/Linux 延续既有边界。[新版原始归档](artifacts/work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz)
+
+### reviewer 对 R6-005～010 的针对性复核（2026-12-02）
+
+- 署名 `book-yocto / reviewer`。**结论 pass，六项全部闭环，可交用户最终通读确认。** 本轮覆盖作者对 R6-005～010 的修订和相关步骤，未发现需再次改稿的问题。§6.1～§6.5 及各级小节标题、顺序与冻结结构一致，两条工程 Git 命令逐行未变，18 个 Bash 块通过 `bash -n`。R6-001～004 沿用上一轮记录。
+- OPC 起点 `feature/book-yocto/t-019-chapter6-tfa@968c3c900d24d0ae344756c73a8d035b8159a1cb`。实核书稿 `D:/book-yocto` 的 `feature/t-019-chapter6-tfa@b0cd26c6b50ebea6b12b923cf13d5a16bccde974`，正文 `yocto/task07-6-集成TF-A：让芯片_上电_.md` 的 blob 为 `269f0632317bdaf3cf551d0f41f7f6a2d167e8d2`，文件 SHA-256 为 `aa635180e7898a80bc5604f442784f5241d4cac375e8c957c066daf600650d4b`。SSH 只读实查工程 `tiger:/home/oops/workspace/meta-tiger` 在干净的 `feature/t-019-chapter6-tfa@088da20243af61d24016c86a25262f56394cd826`，较远端跟踪分支领先一条提交，`main` 与 `chapter5` 解引用均为基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。重算新版原始归档 SHA-256 为 `63c4198dd93303cb31731fa7de95022450afd62fc80a5933c00c3842d836ba69`。 [新版报告](artifacts/work-records/t019-chapter6-explicit-layer-20261201.md) · [新版原始归档](artifacts/work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz) · [旧 A6-001 原始归档](artifacts/work-records/t019-chapter6-a6-001-reader-raw-20261201.tar.gz)
+
+| 编号 | 闭环依据 |
+|---|---|
+| **R6-005** | §6.1.1 L15～31 已把可选旧缓存查询移到原两条 Git 命令前，允许使用仍登记旧层的独立配置或跳过。旧配置指向新版工程时 `03-cache-lookup-{DL_DIR,SSTATE_DIR}.exit` 均为 1，旧配置加旧章层导出的 `03-cache-before-switch.exit` 为 0，两个路径都有输出。§6.4.1 L237～265 只查询当前下载目录，按先前记下的路径选取旧下载和 sstate 来源，向新树的独立下载目录复制。 |
+| **R6-006** | §6.3.3 L215～229 使用 `--value --ignore-undefined`。`04-EXTERNALSRC-optional.stdout` 只有换行，退出 0，原写法报未定义并退出 1。`04-S.stdout` 中正式 2.10.4 配方的 `WORKDIR/git` 与正文绝对路径一致。 |
+| **R6-007** | §6.2.3 L133、§6.3～§6.4.2 使用 `build-t019-explicit` 的配置、源码、工具和部署产物。现场 `LAYERDEPENDS_meta-tiger = "core meta-arm"`、普通配方目录的 append 和 patch 与书稿相符，`03-no-*`、`04-show-layers.stdout` 和 `04-show-appends.stdout` 支持缺层诊断、登记顺序和匹配结果。新版公网探针退出 124、重试中止退出 1，旧版 A6-001 公网成功仍指向旧候选。GitHub 是首选，官方 Gerrit HTTPS 为配置中的备用镜像。只读核实缓存来源 URL、无 alternates、固定提交为 `refs/heads/lts-v2.10` 的祖先，对象连通性、复制和恢复后 fetch 退出 0 见 `06-*`。正文区分三处实测 sstate 和单镜像示例，按 `07-*`、`08-combined.*`、`09-plain-*` 交代补丁、强制编译、组合构建退出 0、1071 项中 1057 项无需重跑、QEMU 本体命中 setscene 及同树 helper 实际准备。复跑分别为 2/2、1071/1071，uninative 自动禁用和哈希等价服务告警均有原日志。两项 FIP 目录、同树 QEMU 8.2.7、部署目录、fiptool 和终端输出及按键退出与 `10-inputs-and-deploy.txt`、`11-tfa-debug/fip-info.*` 和 `11-tfa-terminal.*` 相符。 |
+| **R6-008** | §6.4.3 L378～380 明确复位暂停时读取 ROM/FIP，BL2 在 `0x40100000/安全 EL1h`、BL31 在 `0x40400000/EL3h` 分别读取 DDR。按 `11-tfa-debug/entry.argv`、`entry.stdout` 核对断点与读回顺序，重新逐字节比对两份 DDR、解包件和物理 FIP 切片，并核对部署摘要。最终停驻 `0x40404420/EL3t` 由 `valid.registers`、`cold.registers` 独立支持。 |
+| **R6-009** | §6.4.3 L382～400 与上一轮本人及 QEMU 工程师的宿主缺文件实测相符。显式 `fip=` 指向不存在文件时，宿主报告 `tiger: cannot open FIP image:` 和 `No such file or directory`，退出 1 且无 BL1 标记。四个固件拒绝样本另有 UART、BL1 `0x2a5c` 和 QMP `quit` 后宿主退出 0 的原始记录。 |
+| **R6-010** | §6.5 L404～410 将衔接限定为下一章准备将作为 BL33 的 U-Boot。第 6 章按 D-022 止于 BL31 早期停驻。第 7 章关于等待 BL33、准备移交及 FIP 条目的旧回指留在该章核验。 |
+
+- **待核验范围。** 发行时从干净的读者检出验证公开 `chapter6` 的取件、标签解引用、实际工程内容及同树启动。当前结论基于新版候选的暖缓存实测。新版空 TF-A 缓存的公网成功取件、全空缓存首建和正常启用 uninative 的构建仍待补证。SPI NAND、DDR 训练、固件认证、完整 BL31 运行时、PSCI、BL33 和 Linux 未纳入本轮。此次 SSH 仅核对工程和缓存元数据，未重跑 BitBake、QEMU 或 GDB。书稿和工程未改动。
+
+### project-manager 的第 6 章新结构验证汇总（2026-12-02）
+
+- **本轮验证通过，可交用户通读。** 已核对五位成员的署名交付及作者修订，独立评审对 R6-005～010 的复核结论为 pass。书稿 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974` 的五节与 A-002 v0.10 §5.4 一致。工程以 `088da20243af61d24016c86a25262f56394cd826` 的构建和运行证据为准。公开取件、标签及发行树上的启动留待发行核验。 [成果索引](artifacts/README.md#第-6-章书稿与配套工程)
 
 ## 记录样式（不是真实任务）
 

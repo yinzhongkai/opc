@@ -92,8 +92,9 @@
 
 ## 第 6 章书稿与配套工程
 
-- [T-019](../TASKS.md) 通读候选为 `book-manuscript` 的 `feature/t-019-chapter6-tfa@9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，已推送并核对远端。路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，blob `abcfdf794dd0fc6bd4464880531d6bea0a787a12`。独立复核提交 `84f05049c463880cb9090114184af850ef8189b0`，R6-001～004 已闭环，待用户通读确认。 [远端书稿版本](https://github.com/yinzhongkai/book-yocto/tree/9fbf17b235a81038ae8662fbe70b74727c2fc4f5)
-- 配套工程 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 为实测候选，已推送并核对远端。公开 `chapter6` 标签及干净检出取件核对留至发行阶段。 [远端工程版本](https://github.com/yinzhongkai/meta-tiger/tree/46f6fc0e2b0335cd8e591ea58fe26cf324da2e70) · [正式构建与启动](work-records/t019-chapter6-tfa-system-20261201.md) · [同构建目录的读者流程](work-records/t019-chapter6-a6-001-reader-20261201.md) · [QEMU 介质及回归原始归档](work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)
+- [T-019](../TASKS.md) 本地通读候选为 `book-manuscript` 的 `feature/t-019-chapter6-tfa@b0cd26c6b50ebea6b12b923cf13d5a16bccde974`。路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，blob `269f0632317bdaf3cf551d0f41f7f6a2d167e8d2`。R6-005～010 已通过独立复核，待用户通读确认。 [上次核对的远端书稿](https://github.com/yinzhongkai/book-yocto/tree/3ae0a14dc413b157e0bc41a085c6e0f1a1528b9b)
+- 显式依赖实测候选为 `tiger:/home/oops/workspace/meta-tiger` 的服务器本地提交 `feature/t-019-chapter6-tfa@088da20243af61d24016c86a25262f56394cd826`。同一隔离构建目录的暖缓存构建、BL31 早期停驻和 minboot 回归通过。公开 `chapter6` 标签及干净检出取件留待发行核验。 [新版实测报告](work-records/t019-chapter6-explicit-layer-20261201.md) · [新版原始归档](work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz) · [上次核对的远端工程](https://github.com/yinzhongkai/meta-tiger/tree/46f6fc0e2b0335cd8e591ea58fe26cf324da2e70)
+- 上一轮构建、读者路径和模型用例各有固定版本及独立归档。R6-001～004 的复核见 T-019 署名记录。 [系统实测](work-records/t019-chapter6-tfa-system-20261201.md) · [同构建目录的读者流程](work-records/t019-chapter6-a6-001-reader-20261201.md) · [QEMU 介质及回归原始归档](work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)
 
 ## 正文元信息样式（不是真实成果）
 
