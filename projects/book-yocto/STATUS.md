@@ -5,7 +5,7 @@
 - 当前阶段：P1/P2 完成，P3 已完成第 1～4 章，T-001～T-016 为 completed。第 5 章书稿和配套工程已进入各自的 `main`，T-018 保持 `in_review`。第 6 章《集成 TF-A》书稿已按显式层依赖先行修订，T-019 为 `in_progress`。
 - 任务进展：
   - T-001 书稿现状评估（writer）：completed，产出 [A-001](artifacts/A-001-书稿现状评估.md) v0.1（draft）。
-  - T-002 起草全书打磨计划（project-manager）：completed，[A-002](artifacts/A-002-book-polishing-plan.md) 当前 v0.9（draft），增补逐章叙事建议，采用范围见 D-018。
+  - T-002 起草全书打磨计划（project-manager）：completed，[A-002](artifacts/A-002-book-polishing-plan.md) 当前 v0.10（draft），第 6 章编写结构已按当前通读稿更新。逐章写法见 D-018。
   - T-003 按章节抽取待校验知识点清单（writer）：completed，产出 [A-003](artifacts/A-003-知识点校验清单.md) v0.1（draft）：86 条注记 + 跨章 X 系列 4 条。
   - T-004 修复 index.md（writer）：completed（2026-09-19）。
   - T-005 体例约定草案（writer）：completed，[A-004](artifacts/A-004-体例约定草案.md) 当前 v0.5 **approved**；v0.3 于 2026-09-25 经用户批准，v0.4 同日依据 D-009 增补全书 `-` 紧凑列表风格，v0.5 的后续批准见 T-013。
@@ -26,14 +26,14 @@
 - 团队状态：第 6 章上一轮架构、QEMU 模型、Yocto 集成及读者实测均已交付，独立评审者确认 R6-001～004 闭环。书稿修订先供通读，Yocto 工程师待接续层依赖修改和复验。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 当前工作区基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 GitHub 分支头一致。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
-- 关键成果：第 4 章正文已获用户确认定稿（D-016）；A-004 v0.5 approved、A-002 v0.9 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。当前工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。
+- 关键成果：第 4 章正文已获用户确认定稿（D-016）；A-004 v0.5 approved、A-002 v0.10 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。当前工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。
 - 阻塞、待确认事项及下一位行动人：
   - **chapter 3 无未完成阻塞**：用户确认、专业复核、真实环境验证、源码合并和远端推送均已完成。
   - **平台设计确认及回写已完成**：用户批准 A-005 v0.2（D-014），architect 元信息/索引回写已核验，技术正文保持不变；SPI NAND/CS/watchdog 等后续依赖仍在首次使用前补齐，不纳入本章最小实现。
   - **第 4 章及 T-016 已完成**：正文及工程版本不变，chapter4 标签已发布，50 项静态核对通过，PM-C4-01 closed；最终核对及用户完成确认已写回 [T-016](TASKS.md)，见[配套发布记录](artifacts/work-records/t016-chapter4-release-20261120.md)。本轮只作台账结案，未新增构建、运行或专业审校结论。
   - **H-002/H-003 已关闭**：用户于 2026-11-20 明确确认新增成员已完成、可以关闭，project-manager 据此写回 [HANDOFFS](HANDOFFS.md)，两条状态均为 closed；当前无未结交接。
   - **T-018 两项核对暂缓**。第 5 章新版读者步骤和实测证据覆盖，以及第 4 章书稿与 `chapter4` 固件串口输出差异，均留在 T-018。VY5-09 留对应后续平台阶段。 [用户决定](DECISIONS.md) · [任务记录](TASKS.md)
-  - **T-019 待工程更新和复验**。修订稿标明现有日志来自上一轮固定候选。A6-001 已验证原层配置下从公开上游取件并在同一构建目录生成 TF-A 和 QEMU，逐级启动到 BL31 早期停驻。待显式层依赖复验后核对修订稿，发行时再核对公开 `chapter6` 标签和取件流程。 [任务记录](TASKS.md) · [系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) · [读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)
+  - **T-019 开始按新结构复验**。已重新核对 `tiger` 可访问及工程基线。Yocto 工程师先落实并实测显式层依赖，新工程交付后由 QEMU、架构、作者和独立评审依次核对。原 A6-001 和系统实测对应旧层配置。 [验证安排](TASKS.md) · [系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) · [读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)
   - **用户持续事项**：继续全书通读校验；A-003 中原四仓库依赖和 chapter 8 的 X-1 将在对应修订轮统一处理。
 - 通读期协作约定（2026-09-13 用户确认，2026-09-19 D-007 补充）：通读中发现的问题按类型分流，拿不准的一律先汇集到 project-manager 会话分类、登记并跟踪到关闭；**受评章节的用户通读意见在 writer 统一修订前提交，与成员评审意见一并处理**。
 
