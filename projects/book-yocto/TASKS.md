@@ -1712,13 +1712,13 @@
 ## T-019：第 6 章《集成 TF-A》配套工程、书稿修订与评审
 
 - 主要负责人：project-manager（章节计划、推动交付及验收）。architect 负责启动阶段与接口契约，yocto-engineer 负责上游配方、平台 patch 集成及构建运行取证，qemu-engineer 负责本章确需的模型改动及模型测试，writer 负责章节蓝图与正文，reviewer 负责独立审校，用户负责最终通读确认。
-- 状态：in_review（正式配套工程及本地候选读者路径已实测，书稿独立复核通过，待用户通读确认与发行核验）。
+- 状态：in_progress（书稿已按显式层依赖先行修订，配套工程及复验待接续）。
 - 授权来源与日期：2026-12-01，用户明确要求先暂缓 T-018 两项核对，直接启动下一章并创建 feature 分支。见 [D-020](DECISIONS.md)。
 - 变更类型：feature。
 - OPC 开发分支与目标：`feature/book-yocto/t-019-chapter6-tfa` → `project/book-yocto`，启动基线 `a92807084a1b6603c139e4a2d77e7b89731ba4df`。
 - OPC 合入前目标提交：合入前实录，以届时核对的项目长期分支为准。
 - 成果物仓库及开发分支：
-  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。第 6 章现稿 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `b3c1bb4396218065e7bf49eb5f4e844fe16c1402`。
+  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`C:/Users/YinZh/Documents/workspace/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。第 6 章通读稿路径为 `yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `3c0bea7b752dc047f41fc3e0d30225f8592017d5`。
   - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。
 - 成果物仓库合入后的最终提交：尚未产生。
 - 目标与范围：承接第 5 章的 `tiger-aarch64` 配置，交付可取得、可复验的 TF-A 集成工程及第 6 章正文。用 `meta-arm` 实际上游配方与 `meta-tiger` 的追加文件、补丁和必要配置实现 tiger 差异。以已准备的配套工程讲解依赖、配方匹配、平台参数、构建和部署产物。T-017 中与本章直接相关的源码和交付表述在本任务处理。
@@ -1730,9 +1730,9 @@
   3. 章节开头承接第 5 章已完成的机型配置。正文从实际工程取件和读代码开始，替换现稿的内部 fork、占位 `SRCREV`、假定产物和启动日志。按既定体例说明实际步骤、预期输出与适用范围。
   4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
 - 进展：2026-12-01 核对三仓主线与 GitHub 分支头一致，已创建并切换三个本轮 feature 分支。工程基线内已有 `tiger-aarch64.conf` 和最小固件，尚无第 6 章 TF-A recipe append 或平台补丁。书稿 §6.5 仍引用内部 `tf-a-tiger` fork 和占位 `SRCREV`，§6.7 用 `-bios bl1.bin` 推定能跑完整 TF-A 链路。两处均待工程结果替换。
-- 成果与验证证据：固定书稿 `9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，配套工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。正式配方构建、只读 FIP 启动、BL31 早期停驻、旧 minboot 回归和本地候选读者路径均有实测。R6-001～004 已复核闭环。见[系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md)和[读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)。
-- 合并与清理状态：2026-12-01 按用户要求同步第 6 章开发分支。书稿和配套工程已推送到各自 GitHub 仓库的 `feature/t-019-chapter6-tfa`，远端分支头与上文的固定提交一致。OPC 记录在 `feature/book-yocto/t-019-chapter6-tfa`。主线合入、`chapter6` 标签和分支清理留待发行阶段。
-- 阻塞与下一位行动人：用户通读确认当前固定稿。随后依确认结果推进 `chapter6` 发行，从干净检出核对标签解引用、发布树与同树读者流程，再完成主线合入、精确版本回写和开发分支清理。
+- 成果与验证证据：上一轮固定书稿 `9fbf17b235a81038ae8662fbe70b74727c2fc4f5` 与配套工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 已独立复核。正式配方构建、只读 FIP 启动、BL31 早期停驻、旧 minboot 回归和本地候选读者路径均有实测。R6-001～004 已复核闭环。后续显式依赖见通读修订记录。 [系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) · [读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)
+- 合并与清理状态：2026-12-01 按用户要求提交并推送书稿通读修订 `3ae0a14dc413b157e0bc41a085c6e0f1a1528b9b`，已核对 GitHub 的 `feature/t-019-chapter6-tfa` 分支头一致。配套工程同名远端分支为 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`，`tiger` 的 SSH 握手被拒绝，服务器工作树待核对。OPC 记录在 `feature/book-yocto/t-019-chapter6-tfa`。主线合入、`chapter6` 标签和分支清理留待发行阶段。
+- 阻塞与下一位行动人：书稿先供用户通读。配套工作区恢复访问后，由 yocto-engineer 调整显式层依赖并复验，再核对书稿的命令和输出。用户确认修订稿后，推进 `chapter6` 发行，从干净检出核对标签、发布树与同树读者流程，再完成主线合入、精确版本回写和开发分支清理。
 - 更新日期：2026-12-01。
 
 ### 第 6 章代码准备与事先审校（2026-12-01）
@@ -1911,6 +1911,35 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 交用户通读的唯一固定稿为 `D:/book-yocto` 的 `feature/t-019-chapter6-tfa@9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，文件 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `abcfdf794dd0fc6bd4464880531d6bea0a787a12`，文件 SHA-256 `1787104cbd2c7f303b7b0f2731caa2f0862c582dbc3f9e887520606efd213607`。书稿、工程和独立复核均匹配固定版本。
 - D-022 的验收为只读 FIP 逐级装载 BL2、运行到 BL31 早期并受控停驻。同目录生成 QEMU helper 与固件的证据对应 A6-001 本地候选和报告中的缓存条件。发布后仍须从干净检出对账公开标签和配套工程。全空缓存首建、uninative 正常启用、SPI NAND、完整 BL31 服务及 BL33/Linux 留原证据边界。
 - 已达到通读条件。用户的最终章节确认和公开发行尚待记录，任务状态为 `in_review`。第 7 章存量的旧源码与 FIP 叙述留至该章修订。
+
+### 用户通读期间补充本章小结（2026-12-01）
+
+- 用户在 project-manager 会话要求“先补充一个本章小节”。按前两章体例，在本机书稿 `feature/t-019-chapter6-tfa` 工作区基于 `9fbf17b235a81038ae8662fbe70b74727c2fc4f5` 追加 §6.5「本章小结」，归纳 TF-A 配方集成、只读 FIP 装载和 BL31 早期停驻，并衔接第 7 章的 U-Boot。增补稿保存在本地供用户继续通读，上一轮独立复核对应原固定提交。
+
+### 用户通读期间重排第 6 章结构（2026-12-01）
+
+- 按用户在 project-manager 会话提出的顺序重排章首。先由阿凯和达哥引出本章，再给出 `chapter6` 的检出步骤，接着列出固定候选 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 的相关工程文件，然后解读 TF-A 和 QEMU 的改动。构建准备和配方查询放在改动说明之后。稿件在本地书稿工作区供继续通读，`chapter6` 公开取件仍待发行核验。
+- 用户要求参照前几章简化 §6.1.1。正文改用 `git fetch origin tag chapter6` 和 `git switch --detach chapter6`，后续层配置沿用 `/home/oops/workspace/meta-tiger`。固定候选取件记录见 [A6-001 读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)，公开标签的版本核对留在发行阶段。
+
+### 用户通读期间选定第 6 章的层依赖方案（2026-12-01）
+
+- 用户提出采用第 1 种方案。从配套工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70` 修订 `meta-tiger/conf/layer.conf`，声明 `LAYERDEPENDS_meta-tiger = "core meta-arm"`，移除 TF-A 的 `BBFILES_DYNAMIC` 登记。将 `trusted-firmware-a_2.10.4.bbappend` 与同配方的 `trusted-firmware-a/` 补丁目录一并移入 `meta-tiger/recipes-bsp/trusted-firmware-a/`。`meta-arm` 继续提供原始配方，保留现有 TF-A 平台参数、补丁内容和 D-022 的启动终点。
+- 由 yocto-engineer 在现有工程开发分支交付。读者先准备锁定的 Scarthgap `meta-arm` 仓库，再依次注册 `meta-arm-toolchain`、`meta-arm` 和 `meta-tiger`。复验缺少 `meta-arm` 时的依赖提示，以及三层齐备时 TF-A 2.10.4 匹配追加文件、应用平台补丁、构建部署并启动到 BL31 早期停驻的结果。
+- 当时安排在工程复验后按实际目录、层配置与查询输出同步书稿。保留阿凯和达哥引入、检出 `chapter6`、看目录、解读改动的章首次序，以及 §6.1.1 的两条 Git 命令。上一轮的实测和独立复核证据对应原候选版本。 [系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md) · [读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)
+
+### yocto-engineer 的显式层依赖复验受阻（2026-12-01）
+
+- 执行人 `book-yocto / yocto-engineer`。已按本节用户确认及项目经理安排刷新任务和工作区边界。OPC 起点为 `feature/book-yocto/t-019-chapter6-tfa@89fc1195a8d147293bfdc9cf26a712bfd0b5eb71`。工程待核对的起点为 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。
+- Windows OpenSSH 对 `tiger` 的 IPv6 和 IPv4 连接在握手阶段返回 `Connection refused`，退出 255。Git for Windows 的 SSH 客户端同样返回拒绝。对历史实测记录中的 `oops@192.168.3.120` 执行只读 SSH 探针，Windows 和本机 WSL 均返回 `Connection timed out`，退出 255。本机同名 WSL 中没有声明的 `meta-tiger` checkout。 [历史主机记录](artifacts/work-records/t009-chapter1-build-check.md)
+- 本轮未读到服务器的实际分支、HEAD 或工作树，未修改工程，未产生新工程提交。缺少 `meta-arm` 的报错、三层顺序、追加匹配、平台补丁应用、TF-A 同目录部署与 BL31 停驻、旧 `MACHINE=tiger` 的 minboot 回归均待实测。
+- 已重算 A6-001 原始归档的 SHA-256，与原记录相同。归档中的候选树清单记录现有追加文件的 SHA-256 为 `72207d5212b0ca47033c9ea36ae4226b0f1fd32a60feac4b94cf930dd8e266e9`，平台补丁为 `2175cbecfaca3c54f6ab593854769347addee7c68c3bf846b5c888dd30d3d089`。恢复连接后先核对实际工程分支、基线与工作树，再用这两项摘要核对文件搬移。既有构建和启动证据适用于原候选。 [A6-001 原始归档](artifacts/work-records/t019-chapter6-a6-001-reader-raw-20261201.tar.gz)
+
+### 用户安排先修订第 6 章书稿（2026-12-01）
+
+- 用户要求“先不用工程实测，先修改文档，按你的理解写”。在声明的本机书稿工作区 `C:/Users/YinZh/Documents/workspace/book-yocto` 中，基于 `feature/t-019-chapter6-tfa@9fbf17b235a81038ae8662fbe70b74727c2fc4f5` 更新 `yocto/task07-6-集成TF-A：让芯片_上电_.md`，修订稿在工作树中供通读，文件 SHA-256 为 `4cff24aa9029f851b046bdd9dda10b610ba3f8a7da0c5ae695b4acf3a7d32986`。
+- 目录树、配方归属、层取得与注册顺序、追加文件查询及本章小结统一为显式依赖方案。§6.4 标注现有构建和启动输出取自旧层配置的实测。本次检查书稿差异，配套工程修改、构建及启动复验待后续接续。
+- 用户要求在 §6.1 备齐仓库。将 Poky 与 `meta-arm` 的版本准备和 `meta-arm` 固定提交的拉取命令移至 §6.1.2，随后在 §6.1.3 查看目录。§6.3 从创建构建目录开始，节号和正文引用已同步。通读稿在同一工作树，文件 SHA-256 为 `91baafb7e84dfa3a7178057d4e0baf4c4e90a4be970e336c0e4d270c008faae7`。
+- 按用户通读意见删除 §6.1 的 Poky 获取与核对步骤，并在 §6.1.3 从工作目录并列展示 `meta-arm` 的上游配方和 `meta-tiger` 的追加文件与平台补丁。§6.3 直接沿用前几章的 Poky，原实测所用的版本和提交列在 §6.4 的日志说明中。当前通读稿的文件 SHA-256 为 `af43fbfd6973a7607e12177019c1da794446e8b621116d646c00e26d1969bfba`。
 
 ## 记录样式（不是真实任务）
 
