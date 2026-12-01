@@ -1956,6 +1956,14 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 
 - 项目经理核对每位成员回执与版本后，再启动下一位。同一时间一位成员访问项目工作区。受评正文在本轮意见齐备前保持固定。
 
+### yocto-engineer 的显式层依赖交付与复验（2026-12-01）
+
+- 执行人 `book-yocto / yocto-engineer`。**工程变更、暖缓存构建与运行回归通过。** OPC 起点 `adaa6351fb23e67823fd3119d451c0153a0c5e66`，冻结书稿 `3ae0a14dc413b157e0bc41a085c6e0f1a1528b9b`、第 6 章 blob `3c0bea7b752dc047f41fc3e0d30225f8592017d5`。正式工程本地提交为 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@088da20243af61d24016c86a25262f56394cd826`。声明 `LAYERDEPENDS_meta-tiger = "core meta-arm"`，移除 TF-A 动态登记，append 和 patch 原样移动到普通配方目录。移动前后 SHA-256 分别一致为 `72207d5212b0ca47033c9ea36ae4226b0f1fd32a60feac4b94cf930dd8e266e9`、`2175cbecfaca3c54f6ab593854769347addee7c68c3bf846b5c888dd30d3d089`。
+- 在 `tiger:/home/oops/workspace/build-t019-explicit` 测得缺 `meta-arm` 和缺 `arm-toolchain` 均退出 1，诊断分别指向对应依赖。按工具链、`meta-arm`、`meta-tiger` 顺序登记成功，实际 `MACHINE=tiger-aarch64`，显示普通路径的 TF-A 2.10.4 append、`SRCREV_tfa=569e16caad976a0684147da1ecc6333fd9b7f813`、`PLAT=tiger DEBUG=1` 及本轮 Git 工作目录，无开发源码覆盖。公网全量克隆在本轮超时，经核验的官方 Git 普通下载缓存恢复后，BitBake fetch 和正式构建退出 0。QEMU 本体复用 sstate，helper 配方在本轮 sysroot 实际完成准备。TF-A 重新执行正式补丁和编译。
+- 同轮部署的 BL1 与 FIP 经 QEMU 8.2.7 实际运行到 BL31 的 `0x40404420` 早期停驻，正文终端命令经 Ctrl+A 再按 x 后退出 0。GDB/QMP 核对三级入口、异常级和 FIP/DDR 字节，四类负向 FIP 均在 BL1 停驻。minboot 在隔离目录用 `local.conf` 提前选 `MACHINE=tiger` 生成正确启动配置，实际 `runqemu` 输出 `TIGER: Hello from UART0!`，宿主退出 0。已恢复 `tiger-aarch64` 与相符的 helper 摘要。
+- §6.3.3 直接查询未定义的 `EXTERNALSRC` 返回 1，可解释或换成验证过的忽略未定义查询。§6.4.1 应把旧构建缓存路径的查询放在切章前，或使用仍引用旧章层的配置。§6.4 需要更新本轮路径、任务摘要、缓存边界和新证据引用。公开 `chapter6` 发布和公开工程取件留待发行复核。工程、持久源码和冻结书稿终态已核对，试验服务已退出。
+- QEMU 接续可用 `tiger:/home/oops/workspace/build-t019-explicit` 的正式部署产物与已恢复的 helper。实际路径、启动命令、stdout/stderr、退出、摘要及运行证据见 [显式层依赖实测报告](artifacts/work-records/t019-chapter6-explicit-layer-20261201.md) 与[原始证据归档](artifacts/work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz)（SHA-256 `63c4198dd93303cb31731fa7de95022450afd62fc80a5933c00c3842d836ba69`）。
+
 ## 记录样式（不是真实任务）
 
 ```text
