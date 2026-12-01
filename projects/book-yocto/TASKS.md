@@ -1712,14 +1712,14 @@
 ## T-019：第 6 章《集成 TF-A》配套工程、书稿修订与评审
 
 - 主要负责人：project-manager（章节计划、推动交付及验收）。architect 负责启动阶段与接口契约，yocto-engineer 负责上游配方、平台 patch 集成及构建运行取证，qemu-engineer 负责本章确需的模型改动及模型测试，writer 负责章节蓝图与正文，reviewer 负责独立审校，用户负责最终通读确认。
-- 状态：in_review（第 6 章新结构验证、六项修订及独立复核通过，待用户通读确认和发行核验）。
+- 状态：in_review（上一轮独立复核通过，通读稿按用户意见改为沿用第 5 章的构建目录，待用户继续通读和发行核验）。
 - 授权来源与日期：2026-12-01，用户明确要求先暂缓 T-018 两项核对，直接启动下一章并创建 feature 分支。见 [D-020](DECISIONS.md)。
 - 变更类型：feature。
 - OPC 开发分支与目标：`feature/book-yocto/t-019-chapter6-tfa` → `project/book-yocto`，启动基线 `a92807084a1b6603c139e4a2d77e7b89731ba4df`。
 - OPC 合入前目标提交：合入前实录，以届时核对的项目长期分支为准。
 - 成果物仓库及开发分支：
-  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。本地通读候选提交 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974`，路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，Git blob `269f0632317bdaf3cf551d0f41f7f6a2d167e8d2`。
-  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。本轮实测候选为服务器本地提交 `088da20243af61d24016c86a25262f56394cd826`。
+  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。通读稿路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，基于已独立复核的 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974`，本轮提交为 `274b7294a3758e0834e068181344e178418595cd`，Git blob 为 `a7e42a453214208328d8d92e6ffdc2053d9e805a`，文件 SHA-256 为 `125cd91e9c8959fa472970069179fff8121f17bce8b23ebbc28438f94d2ad7df`。
+  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。本轮实测候选为 `088da20243af61d24016c86a25262f56394cd826`。
 - 成果物仓库合入后的最终提交：尚未产生。
 - 目标与范围：承接第 5 章的 `tiger-aarch64` 配置，交付可取得、可复验的 TF-A 集成工程及第 6 章正文。用 `meta-arm` 实际上游配方与 `meta-tiger` 的追加文件、补丁和必要配置实现 tiger 差异。以已准备的配套工程讲解依赖、配方匹配、平台参数、构建和部署产物。T-017 中与本章直接相关的源码和交付表述在本任务处理。
 - 输入与依赖：[D-010、D-013、D-017、D-018](DECISIONS.md)、[A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)、[A-005 v0.2](artifacts/A-005-tiger-platform-design.md) 的已批准最小平台及后续接口约束、第 5 章已确认正文和 `chapter5` 工程。待锁定实际 Poky、`meta-arm` 与 TF-A 的兼容版本和层依赖，待确认本章使用的装载方式、介质、产物和可运行到的阶段。
@@ -1731,8 +1731,8 @@
   4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
 - 进展：Yocto 工程、QEMU、架构、作者和独立评审已按 §6.1～§6.5 依次验证。作者修订 R6-005～010，独立复核六项均通过。五节及各级小节标题与冻结结构一致，R6-001～004 沿用上一轮闭环记录。
 - 成果与验证证据：工程实测覆盖显式层依赖、TF-A 2.10.4 追加文件匹配、同一隔离构建目录的暖缓存构建、QEMU 启动至 BL31 早期停驻、FIP 拒绝用例及 minboot 回归。新版命令与输出已据实测证据写回正文。 [新版实测报告](artifacts/work-records/t019-chapter6-explicit-layer-20261201.md) · [原始证据归档](artifacts/work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz)
-- 合并与清理状态：本轮通读稿、工程候选及 OPC 验证记录在各自的 feature 分支。上次核对的 GitHub 书稿和工程分支头分别为 `3ae0a14dc413b157e0bc41a085c6e0f1a1528b9b` 和 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。主线合入、版本回写、`chapter6` 标签和分支清理留待发行阶段。
-- 阻塞与下一位行动人：用户最终通读确认书稿。发行时由项目经理协调从干净检出核对公开 `chapter6` 的取件、标签解引用、发布树和同树启动。新版空 TF-A 缓存的公网探针超时，全空缓存首建和正常启用 uninative 的构建仍待补证。
+- 合并与清理状态：本轮通读稿、工程候选及 OPC 验证记录在各自的 feature 分支。2026-12-02 按用户要求推送书稿与工程，已核对 GitHub 上的分支头与上列固定提交一致。主线合入、版本回写、`chapter6` 标签和分支清理留待发行阶段。
+- 阻塞与下一位行动人：用户最终通读确认书稿。发行时由项目经理协调核对公开 `chapter6` 的取件、标签解引用、发布树，以及复用第 5 章 `build` 的完整构建与启动。新版空 TF-A 缓存的公网探针超时，全空缓存首建和正常启用 uninative 的构建仍待补证。
 - 更新日期：2026-12-02。
 
 ### 第 6 章代码准备与事先审校（2026-12-01）
@@ -2055,6 +2055,11 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 ### project-manager 的第 6 章新结构验证汇总（2026-12-02）
 
 - **本轮验证通过，可交用户通读。** 已核对五位成员的署名交付及作者修订，独立评审对 R6-005～010 的复核结论为 pass。书稿 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974` 的五节与 A-002 v0.10 §5.4 一致。工程以 `088da20243af61d24016c86a25262f56394cd826` 的构建和运行证据为准。公开取件、标签及发行树上的启动留待发行核验。 [成果索引](artifacts/README.md#第-6-章书稿与配套工程)
+
+### 用户通读期间统一第 6 章构建目录（2026-12-02）
+
+- 按用户意见，读者命令、配置和生成路径统一使用 `/home/oops/workspace/build`。§6.3 在原 `BBLAYERS` 中先补齐显式依赖，再运行 BitBake，按实际需要解除配方的 `devtool` 覆盖。§6.4 直接复用已有下载和 sstate 缓存。
+- 已检查构建路径、层次序、文档差异及 12 个 Bash 代码块的语法。正文输出继续引用旧隔离目录的真实记录。在上一章 `build` 复跑留待后续核验。
 
 ## 记录样式（不是真实任务）
 
