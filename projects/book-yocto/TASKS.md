@@ -1731,7 +1731,7 @@
   4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
 - 进展：2026-12-01 核对三仓主线与 GitHub 分支头一致，已创建并切换三个本轮 feature 分支。工程基线内已有 `tiger-aarch64.conf` 和最小固件，尚无第 6 章 TF-A recipe append 或平台补丁。书稿 §6.5 仍引用内部 `tf-a-tiger` fork 和占位 `SRCREV`，§6.7 用 `-bios bl1.bin` 推定能跑完整 TF-A 链路。两处均待工程结果替换。
 - 成果与验证证据：固定书稿 `9fbf17b235a81038ae8662fbe70b74727c2fc4f5`，配套工程 `46f6fc0e2b0335cd8e591ea58fe26cf324da2e70`。正式配方构建、只读 FIP 启动、BL31 早期停驻、旧 minboot 回归和本地候选读者路径均有实测。R6-001～004 已复核闭环。见[系统实测](artifacts/work-records/t019-chapter6-tfa-system-20261201.md)和[读者复现](artifacts/work-records/t019-chapter6-a6-001-reader-20261201.md)。
-- 合并与清理状态：三仓处于各自本地或 `tiger` checkout 的开发分支，尚未推送本轮分支、合入主线或创建 `chapter6` 标签。
+- 合并与清理状态：2026-12-01 按用户要求同步第 6 章开发分支。书稿和配套工程已推送到各自 GitHub 仓库的 `feature/t-019-chapter6-tfa`，远端分支头与上文的固定提交一致。OPC 记录在 `feature/book-yocto/t-019-chapter6-tfa`。主线合入、`chapter6` 标签和分支清理留待发行阶段。
 - 阻塞与下一位行动人：用户通读确认当前固定稿。随后依确认结果推进 `chapter6` 发行，从干净检出核对标签解引用、发布树与同树读者流程，再完成主线合入、精确版本回写和开发分支清理。
 - 更新日期：2026-12-01。
 

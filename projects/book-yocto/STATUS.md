@@ -22,7 +22,7 @@
   - T-016 chapter 4《让 QEMU 长出 tiger 这块板》修订与第 1 轮评审：completed（2026-11-20 用户明确确认可标记完成；正文、工程证据、合入推送、配套标签、版本回写、分支清理和交接均已核对，详见任务最终结案记录）。
   - T-017 全书四仓库叙事迁移为 `meta-tiger` patch-only 模型：todo（已登记 19 个受影响文件；T-016 前置依赖已解除，尚未创建配对分支或启动修订/评审）。
   - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。用户认可正文，配套 `chapter5` 标签已发布。剩余两项核对按 D-020 暂缓。 [任务与实测范围](TASKS.md)
-  - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_review`。书稿候选 `9fbf17b`，配套工程 `46f6fc0`，均在各自第 6 章 feature 分支。 [任务与分支基线](TASKS.md)
+  - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_review`。书稿候选 `9fbf17b` 与配套工程 `46f6fc0` 均已推送，并核对各自 GitHub feature 分支的提交。 [任务与分支基线](TASKS.md)
 - 团队状态：第 6 章架构、QEMU 模型、Yocto 集成及读者实测均已交付。作者完成审校修订，独立评审者确认 R6-001～004 闭环。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 当前工作区基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 GitHub 分支头一致。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
