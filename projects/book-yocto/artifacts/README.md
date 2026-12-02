@@ -9,7 +9,7 @@
 | 成果 ID | 名称与正文链接 | 负责人 | 关联任务 | 版本 | 状态 | 批准决定 |
 |---|---|---|---|---|---|---|
 | A-001 | [书稿现状评估](A-001-书稿现状评估.md) | writer | T-001 | 0.1 | draft | 尚无 |
-| A-002 | [书稿打磨计划](A-002-book-polishing-plan.md) | project-manager | T-002、T-016、T-017、T-019 | 0.11 | draft | §5.4 列出第 6 章编写结构及沿用第 5 章 `build` 的步骤。逐章写法见 D-018 |
+| A-002 | [书稿打磨计划](A-002-book-polishing-plan.md) | project-manager | T-002、T-016、T-017、T-019 | 0.14 | draft | §5.4 同步第 6 章两份补丁的专节和顺延后的构建、启动、小结。逐章写法见 D-018 |
 | A-003 | [知识点校验清单](A-003-知识点校验清单.md) | writer | T-003 | 0.1 | draft | 尚无 |
 | A-004 | [体例约定](A-004-体例约定草案.md) | writer | T-005、T-013 | 0.5 | approved | v0.5 于 2026-09-27 经用户明确批准（“批准 A-004 v0.5”）；新增硬件型号、粗体/反引号边界及等宽文本规则正式生效 |
 | A-005 | [tiger 平台设计说明](A-005-tiger-platform-design.md) | architect | T-016；跨章影响供 T-017 使用 | 0.2 | approved | [D-014](../DECISIONS.md)（confirmed）；2026-10-11 用户明确“批准 v0.2”，固定获批提交 `08bdf9c08d6d8cbd8836df3771ffd28231470059`、原 blob `26c5fdca1103f37ac3e752208c429231b8191eee`；QEMU `5287e43`、Yocto `b3fbff3` 均 pass。本次仅元信息回写，技术正文不变；后续候选与未验证边界保留，实现/运行未执行 |
@@ -92,8 +92,9 @@
 
 ## 第 6 章书稿与配套工程
 
-- [T-019](../TASKS.md) 通读稿位于 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，固定在 `book-manuscript` 的 `feature/t-019-chapter6-tfa@274b7294a3758e0834e068181344e178418595cd`。该提交在已独立复核的 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974` 基础上统一构建目录，文件 SHA-256 为 `125cd91e9c8959fa472970069179fff8121f17bce8b23ebbc28438f94d2ad7df`。 [远端书稿](https://github.com/yinzhongkai/book-yocto/tree/274b7294a3758e0834e068181344e178418595cd)
+- [T-019](../TASKS.md) 通读稿位于 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，固定在 `book-manuscript` 的 `feature/t-019-chapter6-tfa@b7fdc6feb13fa6d8681695dbb21a815ad012354c`。该版本分别讲解 TF-A 和 QEMU 补丁，文件 SHA-256 为 `a7bf12e8b40bb501d337c51f5218dd743b4b1c7134b6d4071392290f0f547ce5`。 [远端书稿](https://github.com/yinzhongkai/book-yocto/tree/b7fdc6feb13fa6d8681695dbb21a815ad012354c)
 - 显式依赖实测候选为 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@088da20243af61d24016c86a25262f56394cd826`。同一隔离构建目录的暖缓存构建、BL31 早期停驻和 minboot 回归通过。公开 `chapter6` 标签及干净检出取件留待发行核验。 [新版实测报告](work-records/t019-chapter6-explicit-layer-20261201.md) · [新版原始归档](work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz) · [远端工程](https://github.com/yinzhongkai/meta-tiger/tree/088da20243af61d24016c86a25262f56394cd826)
+- 工程 `feature/t-019-chapter6-tfa@d5c573d67cb007d026e7feed293fb84fa5939b75` 将 TF-A 平台补丁文件名中的板名统一为小写，配方展开与 `do_patch` 复验通过。通读稿已同步文件名。 [T-019 复验和通读记录](../TASKS.md) · [远端工程更名提交](https://github.com/yinzhongkai/meta-tiger/tree/d5c573d67cb007d026e7feed293fb84fa5939b75)
 - 上一轮构建、读者路径和模型用例各有固定版本及独立归档。R6-001～004 的复核见 T-019 署名记录。 [系统实测](work-records/t019-chapter6-tfa-system-20261201.md) · [同构建目录的读者流程](work-records/t019-chapter6-a6-001-reader-20261201.md) · [QEMU 介质及回归原始归档](work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)
 
 ## 正文元信息样式（不是真实成果）

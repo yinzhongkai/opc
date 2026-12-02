@@ -1718,8 +1718,8 @@
 - OPC 开发分支与目标：`feature/book-yocto/t-019-chapter6-tfa` → `project/book-yocto`，启动基线 `a92807084a1b6603c139e4a2d77e7b89731ba4df`。
 - OPC 合入前目标提交：合入前实录，以届时核对的项目长期分支为准。
 - 成果物仓库及开发分支：
-  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。通读稿路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，基于已独立复核的 `b0cd26c6b50ebea6b12b923cf13d5a16bccde974`，本轮提交为 `274b7294a3758e0834e068181344e178418595cd`，Git blob 为 `a7e42a453214208328d8d92e6ffdc2053d9e805a`，文件 SHA-256 为 `125cd91e9c8959fa472970069179fff8121f17bce8b23ebbc28438f94d2ad7df`。
-  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。本轮实测候选为 `088da20243af61d24016c86a25262f56394cd826`。
+  - 书稿 `git@github.com:yinzhongkai/book-yocto.git`，`D:/book-yocto`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a`。通读稿路径 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，当前提交为 `b7fdc6feb13fa6d8681695dbb21a815ad012354c`，Git blob 为 `828bec0249e8375c9ed522ceb1efe29f706accaf`，文件 SHA-256 为 `a7bf12e8b40bb501d337c51f5218dd743b4b1c7134b6d4071392290f0f547ce5`。
+  - 配套工程 `git@github.com:yinzhongkai/meta-tiger.git`，`tiger:/home/oops/workspace/meta-tiger`，`feature/t-019-chapter6-tfa` → `main`，启动基线 `cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`（与 `chapter5` 标签同一提交）。完整构建与启动证据对应 `088da20243af61d24016c86a25262f56394cd826`。补丁文件更名及 `do_patch` 复验对应提交 `d5c573d67cb007d026e7feed293fb84fa5939b75`。
 - 成果物仓库合入后的最终提交：尚未产生。
 - 目标与范围：承接第 5 章的 `tiger-aarch64` 配置，交付可取得、可复验的 TF-A 集成工程及第 6 章正文。用 `meta-arm` 实际上游配方与 `meta-tiger` 的追加文件、补丁和必要配置实现 tiger 差异。以已准备的配套工程讲解依赖、配方匹配、平台参数、构建和部署产物。T-017 中与本章直接相关的源码和交付表述在本任务处理。
 - 输入与依赖：[D-010、D-013、D-017、D-018](DECISIONS.md)、[A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)、[A-005 v0.2](artifacts/A-005-tiger-platform-design.md) 的已批准最小平台及后续接口约束、第 5 章已确认正文和 `chapter5` 工程。待锁定实际 Poky、`meta-arm` 与 TF-A 的兼容版本和层依赖，待确认本章使用的装载方式、介质、产物和可运行到的阶段。
@@ -1731,9 +1731,9 @@
   4. 固定稿件及配套版本，完成独立审校、问题复核和用户通读确认，合入各主线、回写精确版本并按策略清理分支。
 - 进展：Yocto 工程、QEMU、架构、作者和独立评审已按 §6.1～§6.5 依次验证。作者修订 R6-005～010，独立复核六项均通过。五节及各级小节标题与冻结结构一致，R6-001～004 沿用上一轮闭环记录。
 - 成果与验证证据：工程实测覆盖显式层依赖、TF-A 2.10.4 追加文件匹配、同一隔离构建目录的暖缓存构建、QEMU 启动至 BL31 早期停驻、FIP 拒绝用例及 minboot 回归。新版命令与输出已据实测证据写回正文。 [新版实测报告](artifacts/work-records/t019-chapter6-explicit-layer-20261201.md) · [原始证据归档](artifacts/work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz)
-- 合并与清理状态：本轮通读稿、工程候选及 OPC 验证记录在各自的 feature 分支。2026-12-02 按用户要求推送书稿与工程，已核对 GitHub 上的分支头与上列固定提交一致。主线合入、版本回写、`chapter6` 标签和分支清理留待发行阶段。
+- 合并与清理状态：2026-12-02 已推送书稿 `274b7294a3758e0834e068181344e178418595cd` 与工程 `088da20243af61d24016c86a25262f56394cd826`。2026-12-03 按用户要求将当前通读稿及工程更名推送至各自的 feature 分支。主线合入、版本回写、`chapter6` 标签和分支清理留待发行阶段。
 - 阻塞与下一位行动人：用户最终通读确认书稿。发行时由项目经理协调核对公开 `chapter6` 的取件、标签解引用、发布树，以及复用第 5 章 `build` 的完整构建与启动。新版空 TF-A 缓存的公网探针超时，全空缓存首建和正常启用 uninative 的构建仍待补证。
-- 更新日期：2026-12-02。
+- 更新日期：2026-12-03。
 
 ### 第 6 章代码准备与事先审校（2026-12-01）
 
@@ -2070,6 +2070,24 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 执行人 `book-yocto / yocto-engineer`。按用户通读意见，工程 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa` 从 `088da20243af61d24016c86a25262f56394cd826` 前进到本地提交 `d5c573d67cb007d026e7feed293fb84fa5939b75`。变更由 `recipes-bsp/trusted-firmware-a/trusted-firmware-a/` 下的一次 100% 文件更名和 `trusted-firmware-a_2.10.4.bbappend` 中一处 `file://` 引用组成。新全名为 `0001-plat-add-tiger-early-TF-A-boot-path.patch`。新旧补丁逐字节相同，SHA-256 为 `2175cbecfaca3c54f6ab593854769347addee7c68c3bf846b5c888dd30d3d089`。核对本工程的受版本控制文件及路径，旧全名无引用。
 - 在 `tiger:/home/oops/workspace/build-t019-explicit` 的 `MACHINE=tiger-aarch64` 正式环境核对 `bitbake -e trusted-firmware-a`。有效 `SRC_URI` 引用新全名，`SRCREV_tfa` 仍为 `569e16caad976a0684147da1ecc6333fd9b7f813`，`S` 指向本次正式构建的 `WORKDIR/git`。实际运行 `bitbake -c patch trusted-firmware-a` 退出 0，共 104 项任务，其中 100 项无需重跑。新 `log.do_patch` 记录 `Applying patch '0001-plat-add-tiger-early-TF-A-boot-path.patch'`。应用后的 `plat/tiger` 与持久 TF-A 源码逐文件一致。
 - 原始配方展开、Git 差异、摘要、退出码和日志在 `tiger:/home/oops/workspace/build-t019-explicit/t019-patch-filename-20261202/` 的 `recipe.stdout`、`engineering.diff`、`patch-after.sha256`、`do-patch.exit` 与 `log.do_patch`。工程 feature 工作树干净，隔离 BitBake 已执行停止，原读者 build 配置的摘要复核一致。书稿通读工作树保留原状，正文文件名由项目经理同步。
+
+### 用户通读期间同步平台补丁小写文件名（2026-12-02）
+
+- 书稿从当前分支提交 `0545f4c69b3ad3ef02bf01ade20c42d302e7a651` 继续通读修订。§6.1.3 文件树和 §6.2.2 正文、代码及变量列表均采用工程复验通过的 `0001-plat-add-tiger-early-TF-A-boot-path.patch`。已核对文件名全文一致，书稿本地工作树 SHA-256 为 `8b9ef40ef36b2369dc0f853e98267967b26d06c78806ae8a36a8f1dd6bcdacac`。
+
+### 用户通读期间拆分第 6 章补丁解读（2026-12-02）
+
+- 依据配套工程 `d5c573d67cb007d026e7feed293fb84fa5939b75` 的两份补丁调整 §6.2。§6.2.3 先用启动链说明两份补丁分工，§6.2.4 逐一解释 TF-A 新增的 9 个文件和 QEMU 补丁修改的 1 个文件，原 `devtool` 交付流程移至 §6.2.5。五个主节的顺序沿用 [A-002 v0.12 §5.4](artifacts/A-002-book-polishing-plan.md#54-第-6-章编写结构)。
+- 核对书稿文件清单与补丁的 `diff --git` 一致。当前书稿工作树文件 SHA-256 为 `791084819c569b509070b1622c6c9b8836abd3b00cd336d26c9a21d59452199c`，工程和运行证据沿用已记录版本。
+
+### 用户将 devtool 操作留到后续专章（2026-12-03）
+
+- 按用户通读意见删去 §6.2.5 的开发交付流程及 §6.3.1 的 `devtool` 操作。§6.3.3 通过 `EXTERNALSRC` 核对 TF-A 和 QEMU 配方的源码来源。第 6 章从逐文件解读直接进入构建配置，见 [A-002 v0.13 §5.4](artifacts/A-002-book-polishing-plan.md#54-第-6-章编写结构)。本地通读稿 SHA-256 为 `7544631f4e18da8d3e9668d00c32867edb0abf7f72d7c661b39a23319518062e`。
+
+### 用户通读期间分别展开 TF-A 和 QEMU 补丁（2026-12-03）
+
+- §6.2.3 分别概述 TF-A 平台补丁和 QEMU 只读 FIP 补丁，再用一张启动链图串起两者。新增 §6.3、§6.4 逐文件说明改动并节选关键代码。构建配置、启动验证、小结顺延为 §6.5～§6.7。 [A-002 v0.14 §5.4](artifacts/A-002-book-polishing-plan.md#54-第-6-章编写结构)
+- 文件清单及代码节选按工程 `d5c573d67cb007d026e7feed293fb84fa5939b75` 核对。通读稿工作树 SHA-256 为 `a7bf12e8b40bb501d337c51f5218dd743b4b1c7134b6d4071392290f0f547ce5`。
 
 ## 记录样式（不是真实任务）
 
