@@ -3,5 +3,5 @@ workspace:
   driver: git
   repository: git@github.com:yinzhongkai/ai-comic.git
   branch: main
-  revision: d1e70c28228461bfc88987d87f896d0c5b6399e9
+  revision: 60879a8dbb03988980804dd8286e14229f36b8a2
   checkout: ../ai-comic
