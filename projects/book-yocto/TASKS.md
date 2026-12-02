@@ -2061,6 +2061,10 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 按用户意见，读者命令、配置和生成路径统一使用 `/home/oops/workspace/build`。§6.3 在原 `BBLAYERS` 中先补齐显式依赖，再运行 BitBake，按实际需要解除配方的 `devtool` 覆盖。§6.4 直接复用已有下载和 sstate 缓存。
 - 已检查构建路径、层次序、文档差异及 12 个 Bash 代码块的语法。正文输出继续引用旧隔离目录的真实记录。在上一章 `build` 复跑留待后续核验。
 
+### 用户通读期间调整第 6 章开场（2026-12-02）
+
+- 按用户意见将章首介绍 FIP 和启动终点的说明改为阿凯与达哥的问答。FIP 全称及目录字段放在 §6.4.1 的 `fiptool info` 输出前。修订稿在书稿工作树，基于 `274b7294a3758e0834e068181344e178418595cd`，文件 SHA-256 为 `b341f48840f8f6316987947a5ed09f5f22f236cb7b2f59eeb3dfd2cd7edd00a0`。
+
 ## 记录样式（不是真实任务）
 
 ```text
