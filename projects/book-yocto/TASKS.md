@@ -2065,6 +2065,12 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 
 - 按用户意见将章首介绍 FIP 和启动终点的说明改为阿凯与达哥的问答。FIP 全称及目录字段放在 §6.4.1 的 `fiptool info` 输出前。修订稿在书稿工作树，基于 `274b7294a3758e0834e068181344e178418595cd`，文件 SHA-256 为 `b341f48840f8f6316987947a5ed09f5f22f236cb7b2f59eeb3dfd2cd7edd00a0`。
 
+### yocto-engineer 的 §6.2.2 平台补丁文件名复验（2026-12-02）
+
+- 执行人 `book-yocto / yocto-engineer`。按用户通读意见，工程 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa` 从 `088da20243af61d24016c86a25262f56394cd826` 前进到本地提交 `d5c573d67cb007d026e7feed293fb84fa5939b75`。变更由 `recipes-bsp/trusted-firmware-a/trusted-firmware-a/` 下的一次 100% 文件更名和 `trusted-firmware-a_2.10.4.bbappend` 中一处 `file://` 引用组成。新全名为 `0001-plat-add-tiger-early-TF-A-boot-path.patch`。新旧补丁逐字节相同，SHA-256 为 `2175cbecfaca3c54f6ab593854769347addee7c68c3bf846b5c888dd30d3d089`。核对本工程的受版本控制文件及路径，旧全名无引用。
+- 在 `tiger:/home/oops/workspace/build-t019-explicit` 的 `MACHINE=tiger-aarch64` 正式环境核对 `bitbake -e trusted-firmware-a`。有效 `SRC_URI` 引用新全名，`SRCREV_tfa` 仍为 `569e16caad976a0684147da1ecc6333fd9b7f813`，`S` 指向本次正式构建的 `WORKDIR/git`。实际运行 `bitbake -c patch trusted-firmware-a` 退出 0，共 104 项任务，其中 100 项无需重跑。新 `log.do_patch` 记录 `Applying patch '0001-plat-add-tiger-early-TF-A-boot-path.patch'`。应用后的 `plat/tiger` 与持久 TF-A 源码逐文件一致。
+- 原始配方展开、Git 差异、摘要、退出码和日志在 `tiger:/home/oops/workspace/build-t019-explicit/t019-patch-filename-20261202/` 的 `recipe.stdout`、`engineering.diff`、`patch-after.sha256`、`do-patch.exit` 与 `log.do_patch`。工程 feature 工作树干净，隔离 BitBake 已执行停止，原读者 build 配置的摘要复核一致。书稿通读工作树保留原状，正文文件名由项目经理同步。
+
 ## 记录样式（不是真实任务）
 
 ```text
