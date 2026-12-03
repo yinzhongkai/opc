@@ -2114,6 +2114,12 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 按用户要求，§6.4 两处 C 节选的共同缩进去掉，保留内部层级。§6.4.1 中的 `object_class_property_set_description()` 写在一行。
 - qemu-engineer 同步持久 QEMU 源码中对应调用及 `meta-tiger` 的只读 FIP 补丁。核对补丁可应用，应用后的 `hw/arm/tiger.c` 与持久源码一致。
 
+### qemu-engineer 的第 6 章 QEMU 排版同步（2026-12-03）
+
+- 按用户确认合并 `hw/arm/tiger.c` 的 `object_class_property_set_description()` 调用和整个 `tiger_load_fip()` 函数中的五处参数或表达式续行，每条语句各占一行，保留正常块缩进。开工时发现函数内另有三处未提交空行，逐行核对后保留，并同步到补丁。相比旧提交去除空白后的源码逐字节相同，控制流、字符串和参数一致。本轮仅只读核对书稿已保存的 §6.4.1 顶格节选，§6.4.2 由项目经理接续。
+- 持久 QEMU 检出 `tiger:/home/oops/workspace/sources/qemu-system-native` 的 `feature/t-019-chapter6-tfa` 最终提交为 `9dc70a6e842049361fb0bd0c0e37a59fad497b5d`，父提交为 `77e4e217d1e9444fdef89f16402486535104806d`。声明的工程 `tiger:/home/oops/workspace/meta-tiger` 的同后缀分支最终提交为 `e3625901c1ebeba233aa946a589b3fd8508eb259`，父提交为 `d5c573d67cb007d026e7feed293fb84fa5939b75`。工程仅更新 `recipes-devtools/qemu/files/0002-arm-tiger-add-read-only-fip.patch`，保留原补丁的邮件头、提交说明、`Upstream-Status` 和完整 FIP 功能差异，重算补丁统计、hunk 及 blob 索引。最终补丁 SHA-256 为 `debdb4b3df932ea9e48a6fb20cdc8cf83d19460f722a6e72fb085987861ce958`。
+- 用隔离 Git 索引从板型基线 `56cca1395ef631f2b8300f708e9aaa56555429ef` 反向撤下并重应用发布 `chapter4@79d9696c1d37fcbf65724eb05a253b3168d2eab7` 的板型补丁，索引与基线完全相同。旧、新 FIP 补丁分别通过 `git apply --cached --check`，实际重应用新补丁所得 `hw/arm/tiger.c` 与持久源码逐字节一致（blob `0bac2b4537f977ea96b8d9b254333c518dd0d3e8`，SHA-256 `38a48c9dbffb1e2ac21ba86408cf31f2140fa1987edd79d667bd73b917c0efb7`）。源码和补丁的 Git 差异检查通过。两仓工作树干净，原验证工作树保留分离 HEAD `77e4e217d1e9444fdef89f16402486535104806d`，无需重编 QEMU。本轮未运行读者构建、推送、合并或打标签。
+
 ## 记录样式（不是真实任务）
 
 ```text
