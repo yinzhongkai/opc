@@ -2105,6 +2105,15 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 
 - 将 §6.1、§6.2、§6.4～§6.6 中含代码块的十五个小节统一为先展示目录、代码、命令或输出，再展开说明。配置和构建命令保留执行次序，示例输出紧跟对应命令。已逐行核对命令、配置值和实测输出。当前通读稿文件 SHA-256 为 `5fc28975c25b2c9be6ad7963069c80868b518d91da86c98379c98b73f9ff78b2`。
 
+### 持久 QEMU 源码检出第 6 章分支（2026-12-03）
+
+- 按用户要求，将 D-015 指定的 `tiger:/home/oops/workspace/sources/qemu-system-native` 切换到 `feature/t-019-chapter6-tfa@77e4e217d1e9444fdef89f16402486535104806d`，已核对 `hw/arm/tiger.c` 中的 `tiger_load_fip()`。原验证工作树 `tiger:/home/oops/workspace/build-t019-qemu/qemu-source` 以分离 HEAD 检出同一提交。原 `devtool` 分支仍指向 `56cca1395ef631f2b8300f708e9aaa56555429ef`，两份工作树均干净。
+
+### 用户通读期间调整 QEMU 属性代码格式（2026-12-03）
+
+- 按用户要求，§6.4 两处 C 节选的共同缩进去掉，保留内部层级。§6.4.1 中的 `object_class_property_set_description()` 写在一行。
+- qemu-engineer 同步持久 QEMU 源码中对应调用及 `meta-tiger` 的只读 FIP 补丁。核对补丁可应用，应用后的 `hw/arm/tiger.c` 与持久源码一致。
+
 ## 记录样式（不是真实任务）
 
 ```text
