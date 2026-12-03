@@ -1,11 +1,11 @@
 # 项目状态摘要
 
-- 汇总日期与信息截至点：2026-12-03，覆盖第 6 章通读期间的补丁讲解调整及工程补丁更名。第 5 章用户通读认可见 D-019，暂缓的 T-018 两项核对见 D-020。
+- 汇总日期与信息截至点：2026-12-04，覆盖第 6 章通读期间的构建配置简化及 QEMU 补丁格式同步。第 5 章用户通读认可见 D-019，暂缓的 T-018 两项核对见 D-020。
 - 维护人：project-manager（按 [PROJECT.md](PROJECT.md) 指定的协调记录维护人）。
 - 当前阶段：P1/P2 完成，P3 已完成第 1～4 章，T-001～T-016 为 completed。第 5 章书稿和配套工程已进入各自的 `main`，T-018 保持 `in_review`。第 6 章《集成 TF-A》新结构验证已通过，T-019 进入 `in_review` 等待用户通读确认。
 - 任务进展：
   - T-001 书稿现状评估（writer）：completed，产出 [A-001](artifacts/A-001-书稿现状评估.md) v0.1（draft）。
-  - T-002 起草全书打磨计划（project-manager）：completed，[A-002](artifacts/A-002-book-polishing-plan.md) 当前 v0.14（draft），第 6 章分别用 §6.3 和 §6.4 讲解 TF-A 与 QEMU 补丁。逐章写法见 D-018。
+  - T-002 起草全书打磨计划（project-manager）：completed，[A-002](artifacts/A-002-book-polishing-plan.md) 当前 v0.15（draft），第 6 章的 §6.5 按机型和层配置、配方核对展开。逐章写法见 D-018。
   - T-003 按章节抽取待校验知识点清单（writer）：completed，产出 [A-003](artifacts/A-003-知识点校验清单.md) v0.1（draft）：86 条注记 + 跨章 X 系列 4 条。
   - T-004 修复 index.md（writer）：completed（2026-09-19）。
   - T-005 体例约定草案（writer）：completed，[A-004](artifacts/A-004-体例约定草案.md) 当前 v0.5 **approved**；v0.3 于 2026-09-25 经用户批准，v0.4 同日依据 D-009 增补全书 `-` 紧凑列表风格，v0.5 的后续批准见 T-013。
@@ -22,11 +22,11 @@
   - T-016 chapter 4《让 QEMU 长出 tiger 这块板》修订与第 1 轮评审：completed（2026-11-20 用户明确确认可标记完成；正文、工程证据、合入推送、配套标签、版本回写、分支清理和交接均已核对，详见任务最终结案记录）。
   - T-017 全书四仓库叙事迁移为 `meta-tiger` patch-only 模型：todo（已登记 19 个受影响文件；T-016 前置依赖已解除，尚未创建配对分支或启动修订/评审）。
   - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。用户认可正文，配套 `chapter5` 标签已发布。剩余两项核对按 D-020 暂缓。 [任务与实测范围](TASKS.md)
-  - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_review`。通读稿 `b7fdc6f` 分别讲解 TF-A 和 QEMU 补丁，平台补丁名与工程 `d5c573d` 一致。更名后的 `do_patch` 已通过，完整构建和启动证据对应 `088da20`。 [任务与分支基线](TASKS.md) · [成果索引](artifacts/README.md#第-6-章书稿与配套工程)
+  - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_review`。通读稿 `92b03de` 简化了构建配置，QEMU 代码节选与工程 `e362590` 对齐。补丁应用验证已通过，完整构建和启动证据对应 `088da20`。 [任务与分支基线](TASKS.md) · [成果索引](artifacts/README.md#第-6-章书稿与配套工程)
 - 团队状态：Yocto 工程、QEMU、架构、作者和独立评审均已交付。独立评审确认本轮 R6-005～010 全部闭环。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 当前工作区基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 GitHub 分支头一致。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
-- 关键成果：第 4 章正文已获用户确认定稿（D-016）；A-004 v0.5 approved、A-002 v0.14 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。当前工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。
+- 关键成果：第 4 章正文已获用户确认定稿（D-016）；A-004 v0.5 approved、A-002 v0.15 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。当前工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。
 - 阻塞、待确认事项及下一位行动人：
   - **chapter 3 无未完成阻塞**：用户确认、专业复核、真实环境验证、源码合并和远端推送均已完成。
   - **平台设计确认及回写已完成**：用户批准 A-005 v0.2（D-014），architect 元信息/索引回写已核验，技术正文保持不变；SPI NAND/CS/watchdog 等后续依赖仍在首次使用前补齐，不纳入本章最小实现。
