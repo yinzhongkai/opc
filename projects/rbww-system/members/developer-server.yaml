@@ -1,0 +1,5 @@
+id: developer-server
+role: developer
+scope:
+  - 负责 Linux 服务端的 Drogon API，覆盖账号授权、PDF 上传和异步分析任务
+  - 负责服务端 PostgreSQL 数据库设计和迁移，以及与 Drogon 服务的集成
