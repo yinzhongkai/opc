@@ -1,0 +1,5 @@
+id: developer-web
+role: developer
+scope:
+  - 负责报价系统已确认范围内的网页前端工作，首项范围为 T-003 本机网页原型验证
+  - 负责 PDF 上传页面、分析进度与错误提示、结果展示及报价试算交互，通过 Drogon API 与服务端联调

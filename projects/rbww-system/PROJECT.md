@@ -51,6 +51,7 @@
 
 - 2026-10-05：依据用户在本超级管理员会话中的明确请求，创建 `project-manager` 和 `product-manager` 两名成员，分别写入 `members/project-manager.yaml`、`members/product-manager.yaml` 并登记到 `TEAM.yaml`；首名项目经理同时被指定为协调记录维护人。记录人：框架超级管理员。
 - 2026-10-06：依据用户在“报价系统｜项目经理”会话中的明确授权，创建 `architect` 成员，写入 `members/architect.yaml` 并登记到 `TEAM.yaml`；本次只调整成员配置，不登记业务任务。记录人：框架超级管理员。
+- 2026-12-04，框架超级管理员依据用户在本会话明确的增员要求和分工，创建并登记 [developer-windows](members/developer-windows.yaml)、[developer-server](members/developer-server.yaml)、[developer-web](members/developer-web.yaml)、[build-engineer](members/build-engineer.yaml) 和 [tester](members/tester.yaml)。网页前端成员的首项分工为 [T-003](TASKS.md#t-003确认-drogon-可直接提供网页报价验证流程) 本机验证。
 
 ## 当前资料
 

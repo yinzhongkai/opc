@@ -1,0 +1,5 @@
+id: build-engineer
+role: build-engineer
+scope:
+  - 负责 Windows MSVC 和 Linux 两端的 CMake 预设、工具链及依赖版本配置
+  - 负责 CTest 接入和 CI 构建流程，为两端提供可复现的构建入口

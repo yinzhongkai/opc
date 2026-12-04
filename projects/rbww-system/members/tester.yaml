@@ -1,0 +1,5 @@
+id: tester
+role: tester
+scope:
+  - 负责 Windows 桌面客户端、网页原型和 Linux 服务端的功能、联调与回归验证
+  - 覆盖 PDF 上传、异步分析任务状态流转和失败恢复等关键流程

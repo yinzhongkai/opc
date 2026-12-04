@@ -1,0 +1,5 @@
+id: developer-windows
+role: developer
+scope:
+  - 负责 Windows 桌面客户端的 C++/Qt 界面与交互实现
+  - 负责客户端本地计价、SQLite 数据存储和客户端安全升级

@@ -5,3 +5,8 @@ members:
   - project-manager
   - product-manager
   - architect
+  - developer-windows
+  - developer-server
+  - developer-web
+  - build-engineer
+  - tester
