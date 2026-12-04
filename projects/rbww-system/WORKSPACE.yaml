@@ -1,3 +1,7 @@
 schemaVersion: 1
 workspace:
-  driver: none
+  driver: git
+  repository: git@github.com:yinzhongkai/rbww-system.git
+  branch: main
+  revision: f6414d1529d99e2d1ed020530819a6531712f89c
+  checkout: ../rbww-system
