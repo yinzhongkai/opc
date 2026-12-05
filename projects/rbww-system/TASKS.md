@@ -45,24 +45,55 @@
 ## T-003：确认 Drogon 可直接提供网页报价验证流程
 
 - 负责人：`architect`
-- 状态：blocked
-- 授权来源与日期：用户于 2026-12-04 在架构师会话要求先用 Drogon 做网页验证，选择正式产品仓库和 OPC 同级相对路径，见 D-010。
+- 状态：in_progress
+- 授权来源与日期：用户于 2026-12-04 在架构师会话要求先用 Drogon 做网页验证，选择正式产品仓库和 OPC 同级相对路径，见 D-010。同日在架构师会话明确要求登记 1.1 至 1.3，并按顺序启动开发。
 - 变更类型：feature。
 - OPC 开发分支：`feature/rbww-system/t-003-drogon-web-prototype`。
-- OPC 合入前目标提交：`a9daee741732522278011cf7b9328989ed99f3dd`。
+- OPC 合入前目标提交：恢复开发时核对为 `87c22723a2b1d6e1d9291d53185e52acb0343d80`。原记录 `a9daee741732522278011cf7b9328989ed99f3dd` 为暂缓前目标提交，合入前再次核对。
 - 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-003-drogon-web-prototype`。
-- 成果物仓库合入后的最终提交：未产生。本地 `main` 和开发分支的提交均为初始基线 `f6414d1529d99e2d1ed020530819a6531712f89c`。
+- 成果物仓库合入后的最终提交：未产生。本轮产品基线为 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`，与 WORKSPACE、远程 `main` 及 Windows 和 WSL 本地 `main` 一致。
 - 目标与范围：在本机由 Drogon 提供网页与 HTTP API，演示合成 PDF 上传、状态轮询、候选明细编辑以及报价试算。测试数据和业务计算均为演示用途。
 - 输入与依赖：[A-002 0.3](artifacts/A-002-mvp-architecture-candidate.md) 的模拟流程、D-004 和 D-010、声明的本机产品工作区和可构建的 Drogon。
 - 本机验证口径：直接通过 Drogon 的回环地址提供网页和接口。以一份合成 PDF 为输入，上传返回 HTTP `202` 与任务 ID，轮询完成后得到三条可编辑的模拟明细。默认目标毛利率 20%，演示总价 3,820.00 元。第一项数量由 20 改为 21 后，演示总价为 3,920.00 元。
 - 真实业务验证待补资料：多版式脱敏采购清单及人工逐项正确答案、管件目录与规格字段映射、计价公式与人工例算。正式实现职责和测试环境见 [H-002](HANDOFFS.md)。这些资料用于相应的真实业务验收。
 - 优先级：未设定。
 - 完成条件与确认方式：本机构建运行成功，验证页面和 API 可直连，合成 PDF 能返回任务 ID 并查询模拟明细，浏览器可修改并试算，错误文件得到明确拒绝。记录实际运行环境、步骤和结果。
-- 进展：已建立同级产品 checkout，并登记相对路径和本地 `main` 基线。用户于 2026-12-04 要求先补齐信息，暂缓继续编写代码。先前形成的本机验证草稿保留在产品开发分支的工作树。
+- 进展：用户先要求补齐资料并暂缓编码，后授权重启首轮开发。旧 Windows 原型所在目录及备份已按用户指令删除，原型运行记录留作验收参考。本轮在 WSL 产品库实现，通过 Windows 浏览器验收。
 - 成果与验证证据：暂缓指令前，已在 Windows x64、MSVC 19.44 下用 Drogon 1.9.14、JsonCpp 1.9.6 和 zlib 1.4 构建本机草稿。实测网页与静态资源加载、合成 PDF 上传及轮询、无效文件返回 `415` 和超限文件返回 `413`。浏览器实测三条明细、数量变化后的试算和无效毛利率的输入反馈。以上证据来自未提交草稿，验证范围为本机演示流程。
-- 合并与清理状态：草稿未提交、未合并。已关闭本机演示进程。
-- 阻塞与下一位行动人：信息已补录。用户明确暂缓源码实施，等待用户后续启动。
-- 更新日期：2026-12-04。
+- 合并与清理状态：旧草稿未提交，旧演示进程已关闭。本次已从核对后的基线新建两个本地开发分支，尚未合并。
+- 阻塞与下一位行动人：1.1 和 1.2 已完成，下一项 1.3 由 `architect` 启动。1.2 当前产品提交 `1e5896bf06584a266ab4796f974141a283ab0b4e` 保存在 WSL 本地开发分支，按用户要求暂不推送。
+- 更新日期：2026-12-05。
+
+### 首轮开发子项
+
+按 1.1 → 1.2 → 1.3 执行。每项负责人提交验收证据后，下一项才启动。
+
+| 子项 | 负责人及协作 | 依赖 | 验收条件 | 状态 |
+|---|---|---|---|---|
+| 1.1 启动核对 | `architect`；`project-manager` 协调安排 | 用户恢复开发的授权；WORKSPACE；已发布的产品初始提交 | 核对 OPC 项目线、Windows checkout、WSL 仓库与远端基线；核对旧任务分支与草稿处置；从确认的基线建立两仓库同后缀本地开发分支并记录可用同步通道 | completed |
+| 1.2 建立构建入口 | `build-engineer`；`developer-server` 配合验证 Drogon 启动入口 | 1.1 完成；WSL Ubuntu 22.04 产品任务分支 | 落地 CMake 构建入口和预设，记录编译器、Drogon 及相关依赖的实际版本和获取方式；用干净 checkout 按 README 构建并启动最小 Drogon 服务，记录命令、环境、回环地址和实测 HTTP 响应 | completed |
+| 1.3 定义接口和样例 | `architect`；`developer-server`、`developer-web`、`tester` 核对各自的实现或验证输入 | 1.2 验收完成；A-002 0.3、D-010；T-003 演示口径 | 在 `contracts/openapi.yaml` 定义 PDF 上传、任务状态、候选结果三项接口，覆盖 `202`、未知任务、`413`、`415` 及未就绪响应；固定三条模拟明细、十进制字符串和演示标记；样例明确 20% 默认毛利率下总价为 3,820.00 元，首项数量从 20 调到 21 后为 3,920.00 元，并可按契约复核 | todo |
+
+- 1.1 核对证据：2026-12-04，OPC 本地与远程项目线均为 `87c22723a2b1d6e1d9291d53185e52acb0343d80`；Windows 与 WSL 产品库工作树干净，本地与远程 `main` 均为 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`。两侧远端都未返回旧 T-003 开发分支，两个本地开发分支已从上述基线建立。Windows 产品克隆保留在 `main` 作为 OPC 声明的版本基线，本轮开发分支在 WSL。
+
+- 1.2 初次验收证据（2026-12-05，`build-engineer`，源码依赖模式，历史记录）：
+  - 产品提交 `9adea32b46b1d42a329b43b871d1482051c2e7dc`，位于 WSL `/home/oops/workspace/rbww-system` 的 `feature/t-003-drogon-web-prototype`，父提交为登记基线 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`。包含 `CMakeLists.txt`、`CMakePresets.json`、`services/api/main.cpp` 和 README 构建说明。
+  - 实测环境为 WSL 2 Ubuntu 22.04.5 LTS x86_64、GCC/G++ 11.4.0、C++17、CMake 3.22.1、Ninja 1.10.1、curl 7.81.0。Ubuntu Jammy apt 包提供 JsonCpp `1.9.5-3`、UUID `2.37.2-4ubuntu3.6`、OpenSSL `3.0.2-0ubuntu1.31` 和 zlib `1:1.2.11.dfsg-2ubuntu9.2`。CMake FetchContent 通过上游 HTTPS Git 获取 Drogon 1.9.14（`3aae769cc405cf5abb9d477675c6430924f02c7c`）及其锁定的 Trantor 子模块（`78e480f5e138acdc05f76c55a2716718cd846364`）。
+  - 从 WSL 产品仓库以 `git clone --no-local --single-branch --branch feature/t-003-drogon-web-prototype` 新建独立临时 checkout，核对提交一致、工作树干净且无初始构建目录。按 README 执行 `cmake --preset wsl-debug`、`cmake --build --preset wsl-debug` 及 `./build/wsl-debug/rbww_api`，配置及 Ninja 110 步构建成功。
+  - 在 WSL 执行 `curl --noproxy '*' --fail --silent --show-error --include http://127.0.0.1:8080/healthz`，实得 `HTTP/1.1 200 OK`，`content-type: application/json; charset=utf-8`，`server: drogon/1.9.14`，响应体 `{"status":"ok"}`。用 `ss` 确认进程监听 `127.0.0.1:8080`，验证后停止进程，临时 checkout 的 Git 工作树仍干净。
+  - 1.2 验收通过，覆盖干净 checkout 构建、Drogon 启动和回环健康检查。1.3 状态为 `todo`。
+
+- 1.2 SDK 切换及复验（2026-12-05，`build-engineer`）：依用户要求改用预编译 SDK。产品提交 `cd7ba440df4192f989e2a4859bef7c562eb5afaf` 移除 `FetchContent`，使用 `find_package(Drogon 1.9.14 EXACT CONFIG REQUIRED)` 和 `Drogon::Drogon`。在 WSL 校验官方 Linux/amd64 镜像摘要 `sha256:072ab8c05156d5b6701dc928c4b7e8cfabea16af5fc7f91541f9766c4c1b8614` 及 SDK 层 SHA-256，从该层提取头文件、CMake 包配置及预编译静态库至 `/home/oops/.local/opt/drogon-1.9.14`。系统链接依赖和版本见产品 README。在干净克隆运行 `cmake --preset wsl-debug -DCMAKE_PREFIX_PATH="$HOME/.local/opt/drogon-1.9.14"` 和 `cmake --build --preset wsl-debug --verbose`，仅两步，编译项目的 `main.cpp` 并链接已安装的 `libdrogon.a` 和 `libtrantor.a`。启动 `rbww_api` 后，请求 `http://127.0.0.1:8080/healthz` 实得 `HTTP/1.1 200 OK`、`server: drogon/1.9.14` 和 `{"status":"ok"}`。验证后停止服务，1.2 复验通过，1.3 仍为 `todo`。
+
+- 1.2 SDK 系统安装复验（2026-12-05，`build-engineer`）：按用户要求将已验证的预编译 SDK 安装到 WSL Ubuntu 22.04 的 `/usr/local`。干净 checkout 无需传入 `CMAKE_PREFIX_PATH`，`cmake --preset wsl-debug` 自动找到 `/usr/local/lib/cmake/Drogon` 和 `/usr/local/lib/cmake/Trantor`，构建链接系统目录的预编译静态库。回环 `/healthz` 实测为 `HTTP/1.1 200 OK`，响应体 `{"status":"ok"}`。产品提交 `1f309584e494f130de8b4e66849e5ce10353c1cb` 更新 README，构建实现在上一条所记提交中。
+
+- 1.2 CMake 分层复验（2026-12-05，`build-engineer`）：按用户要求，产品提交 `65a21be1c38d05ca0daf6dbb5306a6f05a05d8cb` 将 API 目标及其 Drogon SDK 依赖移入 `services/api/CMakeLists.txt`。顶层保留全局 C++ 设置及 `add_subdirectory(services/api)`。在干净 checkout 用 `wsl-debug` 预设成功构建，仍自动链接 `/usr/local` 的预编译库。原启动路径 `./build/wsl-debug/rbww_api` 可用，回环健康检查返回 `HTTP/1.1 200 OK` 和 `{"status":"ok"}`。
+
+- 1.2 服务目录构建复验（2026-12-05，`build-engineer`）：产品提交 `8798b061ef8b45fa4432ad6400158014b5e05840` 增加 `services/CMakeLists.txt`，顶层通过 `add_subdirectory(services)` 进入服务目录，由服务层通过 `add_subdirectory(api)` 接入 API 模块。干净 checkout 用 `wsl-debug` 预设构建并从原路径启动，回环健康检查实得 HTTP 200 和 `{"status":"ok"}`。
+
+- 1.2 本轮验收结果（2026-12-05，`build-engineer`）：构建与 API 目录调整整理为产品提交 `1e5896bf06584a266ab4796f974141a283ab0b4e`，位于 WSL 本地 `feature/t-003-drogon-web-prototype`，父提交为登记基线 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`。顶层 CMake 调度 `services/`，服务入口为 `services/main.cpp`，`services/api/healthz.cpp` 与 `healthz.h` 按 URL 同目录组织，由 Drogon Controller 自动注册 `GET /healthz`。
+  - 干净克隆该提交，在 WSL 2 Ubuntu 22.04.5 LTS x86_64 使用 GCC 11.4.0、CMake 3.22.1、Ninja 1.10.1，按 README 执行 `cmake --preset debug`、`cmake --build --preset debug`、`./build/debug/rbww_system`。CMake 自动找到 `/usr/local` 的 Drogon 1.9.14 和 Trantor SDK，未设置 `CMAKE_PREFIX_PATH`，干净构建成功。
+  - WSL `curl` 和 Windows 原生 `curl.exe` 分别请求 `http://127.0.0.1:8080/healthz`，均实得 `HTTP/1.1 200 OK`、`content-type: application/json; charset=utf-8`、`server: drogon/1.9.14` 和 `{"status":"ok"}`。Windows 端第一次紧接服务启动请求时连接失败，重新启动并等待转发就绪后复验通过。验收进程已停止。1.2 为 `completed`，1.3 仍为 `todo`。
 
 ## 记录样式（不是真实任务）
 
