@@ -1,0 +1,30 @@
+schemaVersion: 3
+project: 'chuang-ke-tie'
+roleKnowledge:
+  writer:
+    - ai-comic-script-adaptation
+    - ai-comic-visual-storytelling
+  director:
+    - ai-comic-visual-storytelling
+    - ai-comic-production-integration
+    - kling-model-selection
+    - kling-storyboard-prompts
+  visual-designer:
+    - ai-character-image-consistency
+    - ai-comic-asset-design
+    - ai-comic-image-production
+    - kling-reference-assets
+  video-producer:
+    - ai-comic-video-production
+    - ai-comic-audio-production
+    - ai-comic-production-integration
+    - kling-model-selection
+    - kling-storyboard-prompts
+    - kling-reference-assets
+    - kling-production-iteration
+members:
+  - project-manager
+  - writer
+  - director
+  - visual-designer
+  - video-producer
