@@ -200,6 +200,23 @@
 - 合并与清理状态：WSL 和 Windows 产品 `main` 均已同步到 `6799cdb`，Windows 通过本地 bundle 接收。OPC 工作区基线同步为相同提交。本轮为本地收口。
 - 阻塞与下一位行动人：本轮调整及复验完成。
 
+## T-009：初始化、迁移与备份 PostgreSQL
+
+- 负责人：`developer-server`。
+- 状态：completed。
+- 授权来源与日期：2026-12-10，用户委托系统架构师转达数据库生命周期实施安排，并确认以 `6799cdb` 收口 T-008。
+- 变更类型：feature。
+- OPC 开发分支：`feature/rbww-system/t-009-postgres-lifecycle`，目标基线 `cc2366f0392b7d448c20e846f61929a31ae53516`。
+- 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-009-postgres-lifecycle`。最终合入提交为 `4ce08c2b64e5eb3dc584f09de78b5ecc7dc44ee0`。
+- 目标与范围：先验证角色、数据库、迁移和任务表，再实现与验证备份、恢复和开发环境定时触发。
+- 输入与依赖：PostgreSQL 14、psql、pg_dump、pg_restore、systemd。
+- 优先级：未设定。
+- 完成条件与确认方式：隔离环境验证初始化和迁移可重复、角色权限受限、备份恢复一致，以及实际定时触发。
+- 进展：初始化和迁移完成验证后，实现归档发布、留存、恢复及示例 systemd 单元。
+- 成果与证据：WSL 产品提交 `444ea889f10117dccf6949f8c7419e16efe564c9`（初始化与迁移）和 `4ce08c2b64e5eb3dc584f09de78b5ecc7dc44ee0`（备份与恢复）。在 PostgreSQL 14 隔离实例上以私有 Unix socket 运行 `db/bootstrap/init_database.sh` 两次、`PGUSER=rbww_migrate db/migrate.sh` 两次；运行角色能插入和查询合成任务，在 public 和 rbww 建表均被拒绝。额外验证失败迁移回滚和已应用文件校验值变化拒绝。以 `RBWW_BACKUP_DIR=<隔离目录> PGUSER=rbww_migrate db/backup/backup.sh` 备份，再在初始化后的 `rbww_restore` 以 `RBWW_DB_NAME=rbww_restore PGUSER=rbww_migrate db/backup/restore.sh <归档目录>` 恢复，核对版本 001、两个索引和运行角色查询。验证非空库拒绝、损坏归档拒绝、失败不留存清理，以及成功归档后清理过期备份。以 `systemd-run --on-active=2s --timer-property=AccuracySec=1s` 启动临时定时器调用相同脚本，journal 记录成功发布归档，测试实例及定时器已清理。
+- 合并与清理状态：用户确认以 `4ce08c2` 收口，已核对远端及双端产品主线，本地产品开发分支已不存在。正式调度、认证与保留值待部署确认。
+- 阻塞与下一位行动人：开发环境验收完成。
+
 ## 记录样式（不是真实任务）
 
 ```text
