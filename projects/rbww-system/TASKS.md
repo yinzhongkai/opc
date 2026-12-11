@@ -45,13 +45,13 @@
 ## T-003：确认 Drogon 可直接提供网页报价验证流程
 
 - 负责人：`architect`
-- 状态：in_progress
+- 状态：completed
 - 授权来源与日期：用户于 2026-12-04 在架构师会话要求先用 Drogon 做网页验证，选择正式产品仓库和 OPC 同级相对路径，见 D-010。同日在架构师会话明确要求登记 1.1 至 1.3，并按顺序启动开发。
 - 变更类型：feature。
 - OPC 开发分支：`feature/rbww-system/t-003-drogon-web-prototype`。
 - OPC 合入前目标提交：恢复开发时核对为 `87c22723a2b1d6e1d9291d53185e52acb0343d80`。原记录 `a9daee741732522278011cf7b9328989ed99f3dd` 为暂缓前目标提交，合入前再次核对。
 - 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-003-drogon-web-prototype`。
-- 成果物仓库合入后的最终提交：未产生。本轮产品基线为 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`，与 WORKSPACE、远程 `main` 及 Windows 和 WSL 本地 `main` 一致。
+- 成果物仓库合入后的最终提交：`b8816b120321af191ba9cfb19b06e4c54f7cff67`，已核对为 WSL 本地 `main` 和 `origin/main` 跟踪引用的提交，用户确认作为产品基线。
 - 目标与范围：在本机由 Drogon 提供网页与 HTTP API，演示合成 PDF 上传、状态轮询、候选明细编辑以及报价试算。测试数据和业务计算均为演示用途。
 - 输入与依赖：[A-002 0.3](artifacts/A-002-mvp-architecture-candidate.md) 的模拟流程、D-004 和 D-010、声明的本机产品工作区和可构建的 Drogon。
 - 本机验证口径：直接通过 Drogon 的回环地址提供网页和接口。以一份合成 PDF 为输入，上传返回 HTTP `202` 与任务 ID，轮询完成后得到三条可编辑的模拟明细。默认目标毛利率 20%，演示总价 3,820.00 元。第一项数量由 20 改为 21 后，演示总价为 3,920.00 元。
@@ -61,18 +61,19 @@
 - 进展：用户先要求补齐资料并暂缓编码，后授权重启首轮开发。旧 Windows 原型所在目录及备份已按用户指令删除，原型运行记录留作验收参考。本轮在 WSL 产品库实现，通过 Windows 浏览器验收。
 - 成果与验证证据：暂缓指令前，已在 Windows x64、MSVC 19.44 下用 Drogon 1.9.14、JsonCpp 1.9.6 和 zlib 1.4 构建本机草稿。实测网页与静态资源加载、合成 PDF 上传及轮询、无效文件返回 `415` 和超限文件返回 `413`。浏览器实测三条明细、数量变化后的试算和无效毛利率的输入反馈。以上证据来自未提交草稿，验证范围为本机演示流程。
 - 合并与清理状态：旧草稿未提交，旧演示进程已关闭。本次已从核对后的基线新建两个本地开发分支，尚未合并。
-- 阻塞与下一位行动人：1.1 和 1.2 已完成，下一项 1.3 由 `architect` 启动。1.2 当前产品提交 `1e5896bf06584a266ab4796f974141a283ab0b4e` 保存在 WSL 本地开发分支，按用户要求暂不推送。
+- 阻塞与下一位行动人：1.1 和 1.2 已完成。下一项由 `developer-web` 负责 1.4 本机网页原型。1.3 按用户要求后排，由 `project-manager` 在后续排期中协调启动时点，届时由 `architect` 负责。1.2 产品提交 `1e5896bf06584a266ab4796f974141a283ab0b4e` 的验收证据见下方。
 - 更新日期：2026-12-05。
 
 ### 首轮开发子项
 
-按 1.1 → 1.2 → 1.3 执行。每项负责人提交验收证据后，下一项才启动。
+1.1 和 1.2 已按原顺序完成。2026-12-05，用户在项目经理会话要求将 1.3 后排并先开发网页，登记 1.4 为下一项。1.3 保持 `todo`，具体启动时点待后续排期。1.4 先用页面模拟数据验证交互，正式 API 联调在契约明确后安排。
 
 | 子项 | 负责人及协作 | 依赖 | 验收条件 | 状态 |
 |---|---|---|---|---|
 | 1.1 启动核对 | `architect`；`project-manager` 协调安排 | 用户恢复开发的授权；WORKSPACE；已发布的产品初始提交 | 核对 OPC 项目线、Windows checkout、WSL 仓库与远端基线；核对旧任务分支与草稿处置；从确认的基线建立两仓库同后缀本地开发分支并记录可用同步通道 | completed |
 | 1.2 建立构建入口 | `build-engineer`；`developer-server` 配合验证 Drogon 启动入口 | 1.1 完成；WSL Ubuntu 22.04 产品任务分支 | 落地 CMake 构建入口和预设，记录编译器、Drogon 及相关依赖的实际版本和获取方式；用干净 checkout 按 README 构建并启动最小 Drogon 服务，记录命令、环境、回环地址和实测 HTTP 响应 | completed |
 | 1.3 定义接口和样例 | `architect`；`developer-server`、`developer-web`、`tester` 核对各自的实现或验证输入 | 1.2 验收完成；A-002 0.3、D-010；T-003 演示口径 | 在 `contracts/openapi.yaml` 定义 PDF 上传、任务状态、候选结果三项接口，覆盖 `202`、未知任务、`413`、`415` 及未就绪响应；固定三条模拟明细、十进制字符串和演示标记；样例明确 20% 默认毛利率下总价为 3,820.00 元，首项数量从 20 调到 21 后为 3,920.00 元，并可按契约复核 | todo |
+| 1.4 开发本机网页原型 | `developer-web` | 1.2 验收完成；D-010；T-003 演示口径 | 在 Windows 浏览器打开本机页面，使用合成 PDF 演示文件选择、模拟分析进度和失败提示、候选明细编辑及报价试算；页面显著标注模拟结果，记录演示步骤与浏览器实测结果 | completed |
 
 - 1.1 核对证据：2026-12-04，OPC 本地与远程项目线均为 `87c22723a2b1d6e1d9291d53185e52acb0343d80`；Windows 与 WSL 产品库工作树干净，本地与远程 `main` 均为 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`。两侧远端都未返回旧 T-003 开发分支，两个本地开发分支已从上述基线建立。Windows 产品克隆保留在 `main` 作为 OPC 声明的版本基线，本轮开发分支在 WSL。
 
@@ -94,6 +95,20 @@
 - 1.2 本轮验收结果（2026-12-05，`build-engineer`）：构建与 API 目录调整整理为产品提交 `1e5896bf06584a266ab4796f974141a283ab0b4e`，位于 WSL 本地 `feature/t-003-drogon-web-prototype`，父提交为登记基线 `27490fb4b38fe5aef1ebdd02168c8cefe6740b69`。顶层 CMake 调度 `services/`，服务入口为 `services/main.cpp`，`services/api/healthz.cpp` 与 `healthz.h` 按 URL 同目录组织，由 Drogon Controller 自动注册 `GET /healthz`。
   - 干净克隆该提交，在 WSL 2 Ubuntu 22.04.5 LTS x86_64 使用 GCC 11.4.0、CMake 3.22.1、Ninja 1.10.1，按 README 执行 `cmake --preset debug`、`cmake --build --preset debug`、`./build/debug/rbww_system`。CMake 自动找到 `/usr/local` 的 Drogon 1.9.14 和 Trantor SDK，未设置 `CMAKE_PREFIX_PATH`，干净构建成功。
   - WSL `curl` 和 Windows 原生 `curl.exe` 分别请求 `http://127.0.0.1:8080/healthz`，均实得 `HTTP/1.1 200 OK`、`content-type: application/json; charset=utf-8`、`server: drogon/1.9.14` 和 `{"status":"ok"}`。Windows 端第一次紧接服务启动请求时连接失败，重新启动并等待转发就绪后复验通过。验收进程已停止。1.2 为 `completed`，1.3 仍为 `todo`。
+
+- 1.4 验收结果（2026-12-08，`developer-web`）：用户确认以产品提交 `1e5896bf06584a266ab4796f974141a283ab0b4e` 为基线并授权开发。网页提交 `16fca83127392c2c9ad0a0b48ff89833844a1340` 在 WSL 产品分支 `feature/t-003-drogon-web-prototype`，包含 `web/quote-demo/index.html`、合成 PDF、README 启动步骤及模拟标记。
+  - 在 WSL Ubuntu 22.04 产品根目录运行 `cmake --preset debug`、`cmake --build --preset debug`、`./build/debug/rbww_system`，默认网页地址为 `http://127.0.0.1:8080/quote-demo/index.html`。验收时 8080 已被占用，使用临时 8081 实例测试并停止，默认构建已恢复至 8080。
+  - Windows Edge 158.0.4370.61 实测合成 PDF、无效文件提示、模拟进度、模拟失败与重试、三条可编辑明细。默认毛利率 20% 总价 3,820.00 元，首项数量从 20 调到 21 后为 3,920.00 元。输入 100% 毛利率显示错误，改回 20% 恢复试算。1.3 待排，正式接口联调待契约明确。
+
+- 1.4 后续处置（2026-12-08，`developer-web`）：按用户指示移除本机网页演示。产品提交 `7ad2e02902196e8d66a53c3c6c2012e062aabf16` 删除 `web/quote-demo` 及专用合成 PDF，移除静态页面配置和启动说明。WSL 重新构建通过。上方验收结果作为移除前的历史证据保留。
+
+- 1.4 目录调整（2026-12-09，`developer-web`）：用户明确保留网页并去掉 `quote-demo` 层。产品提交 `849ca87f38aa1fcc91ea3156d5c827a50c5011ca` 恢复网页到 `web/index.html`，样式和脚本位于 `web/assets/`，并恢复合成 PDF、Drogon 静态页面配置及启动说明。WSL 构建通过。Windows 请求 `/index.html`、两项静态资源及 `/healthz` 均返回 HTTP 200，旧入口返回 HTTP 404。
+
+- 1.4 迁移后浏览器复验（2026-12-09，`developer-web`）：用 Windows Edge 158.0.4370.61 的无头模式在 `http://127.0.0.1:8080/index.html` 选择仓库合成 PDF，并验证无效 PDF 提示、模拟进度、失败后重试和三条候选明细。默认毛利率 20% 时总价为 3,820.00 元。首项数量从 20 改为 21 后为 3,920.00 元，再将该项单位成本从 80 改为 84 元后为 4,025.00 元。输入 100% 毛利率后出现错误并撤下总价，改回 20% 后恢复 4,025.00 元。
+
+- 1.4 最终交付提交（2026-12-09，`developer-web`）：产品提交 `b8816b120321af191ba9cfb19b06e4c54f7cff67` 基于 `1e5896bf06584a266ab4796f974141a283ab0b4e` 整理网页、Drogon 接入及启动说明。合成 PDF 仅保留为本机未跟踪的验收样例，README 提示自备合成 PDF。此前编号保留用于说明各次实现和验证过程。
+
+- 收口确认（2026-12-09）：用户明确确认以网页交付提交 `b8816b1` 为产品基线并收口 T-003。已交付范围为 1.1、1.2、1.4。1.3 接口和样例以及真实异步 API 联调延期，保留原验收条件和实际进展供后续安排。收口沿用上方网页与构建验收证据。
 
 ## 记录样式（不是真实任务）
 
