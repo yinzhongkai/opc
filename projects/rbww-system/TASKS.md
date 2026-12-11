@@ -110,6 +110,24 @@
 
 - 收口确认（2026-12-09）：用户明确确认以网页交付提交 `b8816b1` 为产品基线并收口 T-003。已交付范围为 1.1、1.2、1.4。1.3 接口和样例以及真实异步 API 联调延期，保留原验收条件和实际进展供后续安排。收口沿用上方网页与构建验收证据。
 
+## T-004：实现 DeepSeek 服务端适配器
+
+- 负责人：`developer-server`。
+- 状态：completed。
+- 授权来源与日期：2026-12-09 用户确认收口 T-003 后单独实现适配器，并以合成文本和模拟响应验证。
+- 变更类型：feature。
+- OPC 开发分支：`feature/rbww-system/t-004-deepseek-adapter`，合入前目标提交当前为 `949f1c2`。
+- 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-004-deepseek-adapter`。
+- 成果物仓库合入后的最终提交：`651651fe8ffc5d3a8d1eee0e13d4d83cf5675435`。已核对产品远端 `main`、WSL `main` 和同步后的 Windows `main`。
+- 目标与范围：服务端供应商适配器，以采购清单提取文本为输入，返回结构化候选明细或明确错误。PDF 上传、异步任务编排、前端和真实业务数据验证留待后续任务。
+- 输入与依赖：A-002 0.3 第 16.2 至 16.4 节，DeepSeek API 契约，WSL Ubuntu 22.04 和已安装的 Drogon SDK。
+- 优先级：未设定。
+- 完成条件与确认方式：WSL 构建通过；以合成文本和模拟响应验证请求与配置、结构化输出、异常响应拒绝和超时。交付代码及验证证据。
+- 进展：适配器使用现有 Drogon 异步 HTTP 客户端。模型可配置，API Key 从服务端环境变量读取。输出校验覆盖候选描述、十进制字符串数量及单位；保留缺失值，不采信模型返回的确认状态。区分传输、超时、鉴权、限流、上游和响应格式错误。
+- 成果与证据：WSL Ubuntu 22.04 产品提交 `ff43e7033536c2c0e5ac40ebd9b9ac213f17a01e`。实现位于 `services/common/infrastructure/llm/deepseek.cpp`。实际运行 `cmake --preset debug`、`cmake --build --preset debug` 和 `ctest --test-dir build/debug --output-on-failure`，一项 CTest 通过，覆盖合成文本请求、合法结果及空值、非法 JSON、截断结果、数字类型数量、空明细、鉴权失败、限流、上游故障和超时。
+- 合并与清理状态：用户确认按 `651651f` 收口。产品本地开发分支已不存在，已同步 WORKSPACE 基线并在产品目标分支复验。
+- 阻塞与下一位行动人：本轮实现及模拟验收完成。已通过一次合成文本的真实 DeepSeek API 调用。PDF 分析模块另开任务。
+
 ## 记录样式（不是真实任务）
 
 ```text
