@@ -234,6 +234,23 @@
 - 合并与清理状态：2026-12-11 用户确认以 `bb15d4b` 收口，已核对远端和双端 `main`，本地产品开发分支已不存在。原决定台账的未提交改动保留。
 - 阻塞与下一位行动人：首轮实现与隔离验收完成。设备、订阅、停用及密码重置留待后续任务。
 
+## T-011：实现操作事件模块
+
+- 负责人：`developer-server`。
+- 状态：completed。
+- 授权来源与日期：2026-12-11 用户经系统架构师转达实施，确认以 `bb15d4b` 收口 T-010。同日用户在项目经理会话确认以 `bd30b52` 收口 T-011。
+- 变更类型：feature。
+- OPC 开发分支：`feature/rbww-system/t-011-operation-events`，基线 `dff9c6e4f4f5ebd1658f3a54c122e4fc87193c9c`。
+- 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-011-operation-events`，基线 `bb15d4b1327dd8b4fc34d4fd5b7145ece069a376`，最终合入提交 `bd30b5230c5931ff4e93f55c36f4d532cbdbc41f`。
+- 目标与范围：新增事件表、存储与认证事件接入；支持请求 ID 关联、业务原子性、脱敏及按日期和结果查询。PDF 事件、查询页面和正式留存周期另行安排。
+- 输入与依赖：现有认证路由、PostgresClient、迁移和备份。
+- 优先级：未设定。
+- 完成条件与确认方式：隔离 HTTP 与 PostgreSQL 验收覆盖四种事件、失败追踪、敏感字段缺失及原子回滚。
+- 进展：新增 `services/common/events/` 和迁移 003，接入四种认证事件。开户和激活成功事件与业务事务一起提交；失败及拒绝独立追加，写入异常按请求 ID 输出诊断。原开通审计保留，去重查询示例录入数据库说明。
+- 成果与证据：产品提交 `5482e6c0f9090df9f608769b811a60b62ec016f2`。WSL 执行 `cmake --preset debug`、`cmake --build --preset debug`。在 PostgreSQL 14 私有 Unix socket 上运行 `db/bootstrap/init_database.sh`、`PGUSER=rbww_migrate db/migrate.sh` 两次，初始化合成管理员，通过环回 HTTP 和三个集成测试环境变量运行 `ctest --test-dir build/debug --output-on-failure`，5/5 通过。SQL 按日期、类型和结果统计：登录成功 2、失败 3，开户成功 2、失败 2，激活成功 1、失败 4，越权拒绝 4。通过请求 ID 联结一条失败登录的 HTTP 响应、事件和服务日志。强制事件约束拒绝时确认开户和激活回滚，独立写失败可观察。确认密码、测试会话令牌、激活凭据及请求内容样例未写入事件，并验证 003 归档恢复事件、会话数据不恢复。
+- 合并与清理状态：2026-12-11 已核对 WSL 产品库工作树干净，产品本地和远端 `main` 均为 `bd30b5230c5931ff4e93f55c36f4d532cbdbc41f`，远端已无 T-011 开发分支。`WORKSPACE.yaml` 已锁定该版本。上文 5/5 验收证据对应开发提交 `5482e6c`。临时数据库和 HTTP 进程已清理。
+- 阻塞与下一位行动人：本轮验收完成；PDF 事件、查询网页及正式留存另行安排。
+
 ## 记录样式（不是真实任务）
 
 ```text
