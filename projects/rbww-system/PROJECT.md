@@ -63,6 +63,14 @@
 - **命名**　项目自有的 CMake 项目名、构建目标和 CTest 测试名使用小写字母与短横线，例如 `rbww-system`、`rbww-llm`、`rbww-deepseek-test` 和 `deepseek-adapter`。更名时同步更新 CMake 引用和 README 命令。
 - **构建预设**　构建环境和输出格式由 `CMakePresets.json` 管理。`debug` 构建预设设置 `TERM=dumb`，让 Ninja 在终端逐行输出构建进度。
 
+### HTML、CSS 和 JavaScript 风格
+
+- 网页源码使用 UTF-8、LF 换行和两空格缩进。保留文件末尾换行，默认行宽为 80 列。
+- HTML 按元素嵌套缩进，属性值使用双引号，过长的标签按属性换行。保留具有语义的行内空白。
+- CSS 每条声明单独成行，冒号后留一个空格，声明以分号结束。规则块和媒体查询按层级缩进。
+- JavaScript 字符串优先使用单引号，语句按 Prettier 规则保留分号。较长的表达式和参数列表按结构换行。
+- 本次格式基准为 Prettier 3.6.2。使用默认格式选项，并指定 `--tab-width 2 --end-of-line lf --single-quote`。仅格式化改动涉及的网页文件。
+
 ## 框架升级记录
 
 - 2026-10-08：采用 `v0.0.3`（提交 `6f79b98e219e0bbf8f7de45dd35ec54c2a6f1f07`），将项目提交 rebase 到重新发布的正式标签之上，采用角色/技能术语、项目历史工作流、会话消息边界和项目升级 rebase 规则；底层配置字段继续使用 `knowledge`。
