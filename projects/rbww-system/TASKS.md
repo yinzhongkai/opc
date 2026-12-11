@@ -128,6 +128,24 @@
 - 合并与清理状态：用户确认按 `651651f` 收口。产品本地开发分支已不存在，已同步 WORKSPACE 基线并在产品目标分支复验。
 - 阻塞与下一位行动人：本轮实现及模拟验收完成。已通过一次合成文本的真实 DeepSeek API 调用。PDF 分析模块另开任务。
 
+## T-005：实现通用 PDF 分析模块
+
+- 负责人：`developer-server`。
+- 状态：completed。
+- 授权来源与日期：2026-12-09 用户确认以产品提交 `651651f` 收口 T-004，另开任务实现通用 PDF 分析。
+- 变更类型：feature。
+- OPC 开发分支：`feature/rbww-system/t-005-pdf-analysis`，目标分支基线 `a803d9a0be07cec191afef4069eb13d121f38a57`。
+- 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-005-pdf-analysis`。
+- 成果物仓库合入后的最终提交：`9d3ebe802e09c3d9f8ad86c6877ced68c84c7cc0`，已核对远端及双端 `main`。
+- 目标与范围：实现通用 PDF 文档引用和来源、传统文本与表格候选提取、现有模型接口的 PDF 文本输入准备及输入方式记录。报价清单结果持久化与交叉比对由上层模块处理。
+- 输入与依赖：现有 `ModelClient`、WSL Ubuntu 22.04、Poppler C++ API、合成 PDF。
+- 优先级：未设定。
+- 完成条件与确认方式：WSL 构建通过，实测合成 PDF 的文本、位置、表格候选和无文本页，模拟模型验证输入来源记录及失败路径。
+- 进展：实现文档与来源类型、基于 Poppler 的文本和位置提取、按间距推断的表格候选行，以及基于现有 `ModelClient` 的带页码文本输入和来源记录。无文本页显式报告。当前模型路径共享 PDF 文本提取，OCR、原始 PDF 或页图像模型输入留待后续。
+- 成果与证据：WSL 产品提交 `22ed5b3caf09fec6efcb14345ec0bd3d2befbb4e`，源码位于 `services/common/pdf_analysis/`。实际使用 Poppler C++ 22.02.0，`cmake --preset debug`、`cmake --build --preset debug` 和 CTest 通过（2/2）。合成 PDF 覆盖文本页、位置、表格候选、无文本页；模拟模型覆盖延迟回调、提交及省略页记录、错误传递，以及文件不存在、无文本和超长输入拒绝。
+- 合并与清理状态：用户确认以 `9d3ebe8` 收口。产品主线已复验（CTest 2/2），产品开发分支已不存在。
+- 阻塞与下一位行动人：本轮实现及合成测试完成。后续任务可接入报价清单分析和交叉验证。
+
 ## 记录样式（不是真实任务）
 
 ```text
