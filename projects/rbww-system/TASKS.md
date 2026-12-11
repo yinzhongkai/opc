@@ -165,6 +165,24 @@
 - 阻塞与下一位行动人：本轮实现及模拟验收完成；数据库存储实现和任务或网页接入留待后续任务。
 - 收口核对（2026-12-09）：WSL 产品库工作树干净，`main` 和本地 `origin/main` 跟踪引用均指向报价清单分析提交 `2e1decd4717167efa7dfa078c203105412eff5ca`，本地 T-006 产品分支已不存在。Windows 产品 checkout 和 OPC 工作区声明仍为 `9d3ebe802e09c3d9f8ad86c6877ced68c84c7cc0`，OPC 仍在 T-006 开发分支。待确认新产品基线并同步、收口后，再启动 PostgreSQL 基础层。
 
+## T-007：实现 PostgreSQL 基础层
+
+- 负责人：`developer-server`。
+- 状态：completed。
+- 授权来源与日期：2026-12-09 用户确认以 `2e1decd` 收口 T-006，并要求实现 PostgreSQL 基础层及运行测试。
+- 变更类型：feature。
+- OPC 开发分支：`feature/rbww-system/t-007-postgres-client`，目标基线 `862ca4a6dc4d6e45856a15f35755feaff1ec983a`。
+- 成果物仓库与开发分支：`git@github.com:yinzhongkai/rbww-system.git`，`feature/t-007-postgres-client`。
+- 成果物仓库合入后的最终提交：`9a317b784f08cb1fcb9e83adde0826cf50bc55d4`，已核对产品远端和双端 `main`。
+- 目标与范围：复用 Drogon PostgreSQL 池实现参数化 query、execute、同连接 transaction 和脱敏错误。业务 SQL、表迁移、任务存储及对外 API 留待后续。
+- 输入与依赖：Drogon 1.9.14、WSL PostgreSQL 14。
+- 优先级：未设定。
+- 完成条件与确认方式：构建和 CTest 通过，隔离 PostgreSQL 实测参数绑定、查询结果、影响行数、事务提交与失败回滚。
+- 进展：新增 `services/common/postgres/`，通过既有 Drogon 池提供参数化查询、影响行数、同连接事务和脱敏错误；服务启动时启用 Drogon 数据库日志详情脱敏。
+- 成果与证据：本地产品提交 `f0caabd6cbe20d0c2b514bdf86991b99231c6ee5`。WSL Ubuntu 22.04、Drogon 1.9.14 和 PostgreSQL 14.25。运行 `cmake --preset debug`、`cmake --build --preset debug`；用 `initdb -D <临时目录>/data -A peer` 和 `pg_ctl -D <临时目录>/data -o "-c listen_addresses= -k <临时目录> -p 55432" -w start` 创建临时实例，再以 `RBWW_TEST_POSTGRES_DSN="host=<临时目录> port=55432 dbname=postgres" ctest --test-dir build/debug --output-on-failure` 得到 4/4 通过。验证文本及 SQL NULL 参数、结果行、0/1 影响行数、事务同连接及提交可见性、约束和应用错误回滚、提交失败、日志无原始约束详情。临时实例已停止并清理。
+- 合并与清理状态：2026-12-10 用户确认按 `9a317b7` 收口，最终交付含单元测试和集成测试目标拆分。产品开发分支已不存在。
+- 阻塞与下一位行动人：本轮实现及隔离数据库验收完成。后续业务任务按各自范围接入。
+
 ## 记录样式（不是真实任务）
 
 ```text
