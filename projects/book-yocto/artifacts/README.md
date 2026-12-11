@@ -4,12 +4,12 @@
 
 后续章节写作、修订和复核可结合[体例约定 A-004](A-004-体例约定草案.md)及[第 4 章人工校审与后续写作参考](work-records/t016-chapter4-manual-review-style.md)，对照本轮已经明确的读者偏好和具体改法。
 
-当前交付主线为书稿 `book-yocto/main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `meta-tiger/main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`，与 [WORKSPACE](../WORKSPACE.yaml) 一致。以下阶段报告、蓝图和交接保留当时状态及旧提交作为历史依据，当前交付版本以此处和工作区声明为准。
+当前交付主线为书稿 `book-yocto/main@1e9d98d4617f049470cc5fb6b22659588639f822` 和工程 `meta-tiger/main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`，与 [WORKSPACE](../WORKSPACE.yaml) 一致。以下阶段报告、蓝图和交接保留当时状态及旧提交作为历史依据，当前交付版本以此处和工作区声明为准。
 
 | 成果 ID | 名称与正文链接 | 负责人 | 关联任务 | 版本 | 状态 | 批准决定 |
 |---|---|---|---|---|---|---|
 | A-001 | [书稿现状评估](A-001-书稿现状评估.md) | writer | T-001 | 0.1 | draft | 尚无 |
-| A-002 | [书稿打磨计划](A-002-book-polishing-plan.md) | project-manager | T-002、T-016、T-017 | 0.9 | draft | v0.9 第 5 节增补 22 篇正文的版次材料、叙事和动手练习建议，统一体例见已确认的 D-018。第 1～4 节沿用 v0.8 的项目计划及原范围 |
+| A-002 | [书稿打磨计划](A-002-book-polishing-plan.md) | project-manager | T-002、T-016、T-017、T-019 | 0.17 | draft | §5.4 同步第 6 章 QEMU 与 TF-A 的补丁解读顺序。逐章写法见 D-018 |
 | A-003 | [知识点校验清单](A-003-知识点校验清单.md) | writer | T-003 | 0.1 | draft | 尚无 |
 | A-004 | [体例约定](A-004-体例约定草案.md) | writer | T-005、T-013 | 0.5 | approved | v0.5 于 2026-09-27 经用户明确批准（“批准 A-004 v0.5”）；新增硬件型号、粗体/反引号边界及等宽文本规则正式生效 |
 | A-005 | [tiger 平台设计说明](A-005-tiger-platform-design.md) | architect | T-016；跨章影响供 T-017 使用 | 0.2 | approved | [D-014](../DECISIONS.md)（confirmed）；2026-10-11 用户明确“批准 v0.2”，固定获批提交 `08bdf9c08d6d8cbd8836df3771ffd28231470059`、原 blob `26c5fdca1103f37ac3e752208c429231b8191eee`；QEMU `5287e43`、Yocto `b3fbff3` 均 pass。本次仅元信息回写，技术正文不变；后续候选与未验证边界保留，实现/运行未执行 |
@@ -89,6 +89,15 @@
 
 - 本章候选配套工程位于 `tiger:/home/oops/workspace/meta-tiger` 的本地 `feature/t-018-chapter5-revision@5b7959372407848867b33a5d9e76733c0e197cbb`，包含 `conf/machine/tiger-aarch64.conf`，blob `253af93d338c56301e858d7405612c628a2583fd`。服务器本地标签 `chapter5` 待发布。
 - [Yocto 实测报告](work-records/t018-chapter5-yocto-validation-20261121.md)、[配置与签名原始归档](work-records/t018-chapter5-config-raw-20261121.tar.gz) 和 [minboot 构建及启动原始归档](work-records/t018-chapter5-minboot-raw-20261121.tar.gz) 对应初始实测稿 `96d127f0bc51478c9e2c3067a36afd3c4a749b5e`。后续书稿回填和证据适用范围见任务内署名记录。
+
+## 第 6 章书稿与配套工程
+
+- 当前通读稿位于 `D:/book-yocto/yocto/task07-6-集成TF-A：让芯片_上电_.md`，已纳入 `book-manuscript` 的 `main@1e9d98d4617f049470cc5fb6b22659588639f822`，本地和 GitHub 主线版本一致。审校时工作树文件 SHA-256 为 `845ddc5eb4d4ad04629f317ecbdc5db047f57b7205aacc6bfdf9ed5e11075b84`。用户于 2026-12-11 完成该版本的书稿审校。该修订同步四份补丁、分阶段源码、构建输出和由 tfa-image 生成的 runqemu 启动配置。 [T-019 通读记录](../TASKS.md) · [当前远端书稿](https://github.com/yinzhongkai/book-yocto/tree/1e9d98d4617f049470cc5fb6b22659588639f822)
+- 当前工程为 `tiger:/home/oops/workspace/meta-tiger` 的 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`，含已通过构建和启动核验的 `tfa-image.bb`。主线及附注标签 `chapter6` 已推送 GitHub。整理后的文件树与开发版本一致，BitBake 补丁应用和构建通过，`runqemu` 启动到 BL31 并正常退出。 [chapter6 配套工程](https://github.com/yinzhongkai/meta-tiger/tree/chapter6) · [T-019 正式复验及原始记录位置](../TASKS.md)
+- 显式依赖实测候选为 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-019-chapter6-tfa@088da20243af61d24016c86a25262f56394cd826`。同一隔离构建目录的暖缓存构建、BL31 早期停驻和 minboot 回归通过。公开 `chapter6` 标签及干净检出取件留待发行核验。 [新版实测报告](work-records/t019-chapter6-explicit-layer-20261201.md) · [新版原始归档](work-records/t019-chapter6-explicit-layer-raw-20261201.tar.gz) · [远端工程](https://github.com/yinzhongkai/meta-tiger/tree/088da20243af61d24016c86a25262f56394cd826)
+- 工程 `feature/t-019-chapter6-tfa@d5c573d67cb007d026e7feed293fb84fa5939b75` 将 TF-A 平台补丁文件名中的板名统一为小写，配方展开与 `do_patch` 复验通过。通读稿已同步文件名。 [T-019 复验和通读记录](../TASKS.md) · [远端工程更名提交](https://github.com/yinzhongkai/meta-tiger/tree/d5c573d67cb007d026e7feed293fb84fa5939b75)
+- 上一工程版本 `feature/t-019-chapter6-tfa@e3625901c1ebeba233aa946a589b3fd8508eb259` 同步了 QEMU 只读 FIP 补丁的代码格式。重应用所得 `hw/arm/tiger.c` 与持久源码逐字节一致。 [T-019 源码与补丁核对](../TASKS.md) · [上一版远端工程](https://github.com/yinzhongkai/meta-tiger/tree/e3625901c1ebeba233aa946a589b3fd8508eb259)
+- 上一轮构建、读者路径和模型用例各有固定版本及独立归档。R6-001～004 的复核见 T-019 署名记录。 [系统实测](work-records/t019-chapter6-tfa-system-20261201.md) · [同构建目录的读者流程](work-records/t019-chapter6-a6-001-reader-20261201.md) · [QEMU 介质及回归原始归档](work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)
 
 ## 正文元信息样式（不是真实成果）
 
