@@ -11,4 +11,5 @@ workspace:
       repository: git@github.com:yinzhongkai/meta-tiger.git
       branch: main
       revision: 75875ec9c4c9cbfc49f56f5e831e543aa27a479f
-      checkout: ../meta-tiger
+      host: tiger
+      checkout: /home/oops/workspace/meta-tiger
