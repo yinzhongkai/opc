@@ -1,6 +1,6 @@
 # 项目状态摘要
 
-- 汇总日期与信息截至点：2026-12-11，覆盖第 6 章用户审校完成及 `tfa-image` 配套启动复验。第 5 章用户通读认可见 D-019，暂缓的 T-018 两项核对见 D-020。
+- 汇总日期与信息截至点：2026-12-16，覆盖第 7 章用户审校确认及配套工程提交、第 6 章用户审校及配套启动复验。第 5 章用户通读认可见 D-019，暂缓的 T-018 两项核对见 D-020。
 - 维护人：project-manager（按 [PROJECT.md](PROJECT.md) 指定的协调记录维护人）。
 - 当前阶段：P1/P2 完成，P3 已完成第 1～4 章，T-001～T-016 为 completed。第 5 章书稿和配套工程已进入各自的 `main`，T-018 保持 `in_review`。T-019 的第 6 章用户审校已完成，待发行核验。
 - 任务进展：
@@ -23,7 +23,8 @@
   - T-017 全书四仓库叙事迁移为 `meta-tiger` patch-only 模型：todo（已登记 19 个受影响文件；T-016 前置依赖已解除，尚未创建配对分支或启动修订/评审）。
   - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。用户认可正文，配套 `chapter5` 标签已发布。剩余两项核对按 D-020 暂缓。 [任务与实测范围](TASKS.md)
   - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_review`。用户于 2026-12-11 完成书稿审校，审校稿已整理为一条提交并合入书稿本地 `main@1e9d98d`。配套工程 `main@75875ec` 和 `chapter6` 标签已推送 GitHub，整理分支已清理，构建与启动复验通过。 [任务与分支基线](TASKS.md) · [成果索引](artifacts/README.md#第-6-章书稿与配套工程)
-- 团队状态：Yocto 工程、QEMU、架构、作者和独立评审均已交付。独立评审确认本轮 R6-005～010 全部闭环。
+  - T-020 第 7 章《集成 U-Boot》配套工程、实测与审校：`in_review`。按 [D-023](DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot) 接续第 6 章。工程 `98b2bb6` 和书稿 `827a8de` 已分仓提交。以 `tfa-image` 和标准 `runqemu` 一次启动进入 U-Boot，原 `chapter6` 回归通过。用户已确认本版书稿，见 [D-025](DECISIONS.md#d-025第-7-章用户审校确认)。专业复核、公开取件和空缓存首建待核验。[当前书稿及原始证据](artifacts/README.md#第-7-章书稿与配套工程)
+- 团队状态：第 6 章 Yocto 工程、QEMU、架构、作者和独立评审均已交付，独立评审确认 R6-005～010 全部闭环。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 第 6 章开工基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
 - 关键成果：第 4 章正文已获用户确认定稿（D-016）。A-004 v0.5 approved、A-002 v0.17 draft、A-005 v0.2 approved / D-014、A-006 v0.1 draft。蓝图和各阶段报告保留其原版本及当时状态。第 4 章工程构建与手工复位证据见[工程回执](artifacts/work-records/remove-tests-minboot-result.json)和[监控器日志](artifacts/work-records/manual-monitor-minboot-20261120.log)。

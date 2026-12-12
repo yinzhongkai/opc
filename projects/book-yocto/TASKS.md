@@ -2357,6 +2357,350 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 根据用户确认，保留 `7eee722..92b03de` 的第 6 章索引更新，将该范围内的正文和已审校稿整理到一条提交。提交只包含 `yocto/index.md` 和第 6 章正文，消息为单行 `docs(T-019): finalize chapter 6 TF-A integration`。
 - 本地 `book-yocto/main` 从 `7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 快进到 `1e9d98d4617f049470cc5fb6b22659588639f822`。正文 Git blob `b39b931fab601eb57e584444562a70ecd57fe6d2` 与审校记录一致。已核对文件范围、单行消息和九个 Bash 代码块的语法。
 
+## T-020：第 7 章《集成 U-Boot》配套工程、实测与审校
+
+- 负责人：project-manager，负责组织开发、实测与审校并汇总结果。专业分工见下文，writer 根据配套工程实测统一修订，用户负责最终通读确认。
+- 状态：in_review。`ARCH_TIGER` 已同步到 U-Boot 源码、配套补丁和书稿，启动复验通过。用户审校已确认，见 [D-025](DECISIONS.md#d-025第-7-章用户审校确认)。待专业复核及发行核验。
+- 授权来源与日期：2026-12-12，用户先要求“先安排各个成员开始审校第7章的内容吧”，随后明确“把第7章的代码啥的，也需要要开发测试下”。
+- 变更类型：feature（从首轮静态审校扩展到配套工程、实测与正文修订）。
+- OPC 开发分支：`feature/book-yocto/t-020-chapter7-review` → `project/book-yocto`。
+- OPC 合入前目标提交：排期基线为 `0cb0e18227140226b6dde653837e3a3dc756785b`，合入前再核对目标分支。
+- 成果物仓库与开发分支：配套工程为 `tiger:/home/oops/workspace/meta-tiger`，从 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f` 建立 `feature/t-020-chapter7-review`，目标 `main`。书稿 `D:/book-yocto` 已于 2026-12-13 核对本地与远端 `main@1e9d98d4617f049470cc5fb6b22659588639f822` 并从该提交建立同名分支，目标 `main`。
+- 成果物仓库合入后的最终提交：待交付、验证及合入后记录。
+- 目标与范围：按 [D-023](DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot) 承接 `chapter6` 和 `tiger-aarch64`，开发并验证 U-Boot 板级适配、Yocto 集成、BL2 加载 BL33 和 BL31 实际移交 U-Boot。此前独立启动只保留历史记录。
+- 输入与依赖：[第 6 章书稿及配套工程](artifacts/README.md#第-6-章书稿与配套工程)，配套基线为 `meta-tiger/main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`（`chapter6`）。依据 [D-007、D-010、D-011、D-013、D-017、D-018、D-022](DECISIONS.md)、[A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)、[A-004 v0.5](artifacts/A-004-体例约定草案.md) 和 [A-005 v0.2](artifacts/A-005-tiger-platform-design.md)。A-005 的后续启动设计候选按其原状态引用。
+- 优先级：未设定。
+- 完成条件与确认方式：收齐首轮评审意见，锁定实际采用的源码与启动路径。以固定 `meta-tiger` 提交交付追加文件、板级补丁及所需配置，解除 `devtool` 源码覆盖后重新构建，记录产物、真正执行的 QEMU 命令和串口结果，复核第 6 章启动回归。writer 依据实际配套版本和证据统一修订，再行专业复核和用户通读确认。
+- 进展：writer、architect、qemu-engineer、yocto-engineer、reviewer 均已提交旧稿意见，结论均为 `revise`。工程已按 D-023 切换到三镜像 FIP，writer 依据实测修订，当前版本见[成果索引](artifacts/README.md#第-7-章书稿与配套工程)。
+- 成果与验证证据：工程 `98b2bb65fc02027d4d7b72e1300460a817d5a8ff`，书稿 `827a8de6287e1c34999200dc94d4853b69a2844f`，正文 blob `603a9e244f486acb12bd24eb2fb57cf6bde7948b`。[平台改名与启动复验](artifacts/work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz) 补充原 [BL33 归档](artifacts/work-records/t020-chapter7-bl33-raw-20261213.tar.gz)。独立启动版本 `437d95c` 的 [runqemu 归档](artifacts/work-records/t020-chapter7-runqemu-raw-20261213.tar.gz) 以及此前的 [QEMU](artifacts/work-records/t020-chapter7-qemu-raw-20261212.tar.gz) 与 [Yocto](artifacts/work-records/t020-chapter7-yocto-raw-20261213.tar.gz) 归档仅作历史记录。
+- 合并与清理状态：保留各开发分支，尚未合入。公开取件和空缓存首建留待发行核验。
+- 阻塞与下一位行动人：项目经理跟踪当前版本的专业复核与发行核验。后续章节涉及的旧回指按相应章节修订安排处理。
+- 更新日期：2026-12-16。
+
+### 第 7 章 §7.5 和 §7.6 通读修订（2026-12-16）
+
+- writer 按用户意见将 `6327c29` 修订为 `603a9e2`。§7.5.3 直接引出示例输出，§7.5.4 删除缓存说明及控制设备树拼接检查，§7.5.6 同步修改 `fdt_size` 的说明，保留退出操作和终止消息，删除退出码核对及缓存排障。§7.6 以三个自然段串起打包、装载、交接与重定位，由默认启动命令引出第 8 章。
+- PM 核对了全章差异及第 8 章开头。原构建及启动记录仍适用，本轮仅修订正文。
+
+### 第 7 章 §7.5 通读修订（2026-12-15）
+
+- 按用户意见，writer 将 `ca472e2` 更新为 `6327c29`。§7.5.1 沿用第 6 章已启动 TF-A 的环境，去掉重复的 QEMU 核对和本机临时配置。§7.5.2 分别列出 U-Boot 和 TF-A 的查询命令、示例与解读。§7.5.3～7.5.4 从构建日志追到 FIP 里的 BL33，补入 `wc -c` 核对镜像长度。§7.5.5 保留第 8 章引用的标准启动命令，串口出现 `=>` 后的四条命令与退出步骤集中在 §7.5.6。
+- 本轮仅调书稿。writer 核对 Bash 语法和示例输出，PM 对照 [BL33 原始记录](artifacts/work-records/t020-chapter7-bl33-raw-20261213.tar.gz) 的 `artifacts.log` 核实部署镜像 180584 字节及 BL33 长度 `0x2C168`。普通构建示例沿用 `reader` 的 1515/1489 记录。本轮未重新构建或启动，§7.5 之外的书稿未变。
+
+### 第 7 章 §7.2.2 通读意见（2026-12-15）
+
+- 用户要求给 `oe_runmake -C ${S} O=${B} ${UBOOT_MACHINE}` 补上所在函数并省略冗余代码。PM 已核对 Poky `77d1feb` 的 `u-boot-configure.inc`。由 writer 基于工作树稿 `335be33` 局部补入 `uboot_configure ()` 和 `UBOOT_MACHINE` 判断，保留原配方和工程。
+
+- writer 已保存书稿 `e43e56d`。PM 逐行核对函数名、条件、两条 `oe_runmake` 和省略位置，§7.2.2 以外未改。
+
+### 第 7 章 U-Boot 持久源码同步（2026-12-15）
+
+- 用户要求把 U-Boot 代码也放到 source 里。沿用与 QEMU、TF-A 同级的 `tiger:/home/oops/workspace/sources/u-boot`。PM 已确认当前 `devtool@9b3865d1ef1efe1b993537d6178126bae32a58f7` 工作树干净，已有首份补丁，缺少 `0002-arm-tiger-reserve-tfa-memory.patch`。由 yocto-engineer 在该持久源码目录补齐第二份补丁，与第 7 章构建树逐文件核对。不改配方、构建配置、工程分支或其他持久源码。
+
+- yocto-engineer 已应用第二份补丁（SHA-256 `8d82bf8280a66b390c1b725940f0231daea313b60caba0694fbe0c420b5e271f`）。PM 复查 `git diff --check`、补丁反向适用性及 9 个板级文件与 `/home/oops/workspace/build/tmp/work/tiger_aarch64-poky-linux/u-boot/2024.01/git` 的字节比对，均通过。`devtool` 保持原 HEAD，4 个文件未暂存，未重编。用户询问 `ARCH_TIGER` 命名，当前仅讨论，未改 `TARGET_TIGER`。
+
+### 第 7 章 U-Boot 平台配置命名（2026-12-15）
+
+- 用户在讨论 `TARGET_TIGER` 与 `ARCH_TIGER` 后明确“我建议还是改成ARCH开头的吧，后面可能会增加板子”。采用 `ARCH_TIGER` 作为平台入口，当前继续使用一块板的目录、默认配置和设备树。
+- PM 已核对同轮修改。yocto-engineer 在虎机 `/home/oops/workspace/sources/u-boot` 和 `/home/oops/workspace/meta-tiger` 工作树同步配置定义、板级条件、DTB 选择和 defconfig，检查补丁可重放、BitBake 实际配置及第 7、8 章启动。保留已有 TF-A 内存预留改动及 T-021 独立内核配方，沿用当前分支，不提交或推送。
+- writer 将 `e43e56d` 更新为 `ca472e2`。§7.1.1 只保留三条命令，避免切回未含本次修改的 `0263eb2`。§7.3.1～7.3.2 同步平台符号及菜单。按用户意见删去 §7.3.3 的两段问答，直接从设备树转入 MMU 区域表。
+- PM 核对九个 U-Boot 文件、生成配置、串口日志及书稿差异。保留板名 `tiger`，由 `UBOOT_MACHINE:tiger-aarch64 = "tiger_defconfig"` 关联 Yocto 机型和板级配置。目前只支持一块板。第 8 章正文和内核输入未变。
+
+#### yocto-engineer 的 ARCH_TIGER 实测（2026-12-15）
+
+- **工程与补丁**　第 7、8 章输入稿 `e43e56d`、`0b7744a`。虎机 `/home/oops/workspace/sources/u-boot` 保持 `devtool@9b3865d`，`meta-tiger` 保持 `feature/t-020-chapter7-review@0263eb2`，以下改动均未暂存。第一份补丁改四处平台引用和菜单。第二份只更新 defconfig 的 `index ef8ecfb..047613c`，原 TF-A 内存调整保留。文件名、追加文件及应用顺序不变。从 `0ba36693` 对涉及的路径逐份检查和重放，最终九个文件与持久源码和正式构建源码逐字节一致。
+- **供 writer 同步**　`arch/arm/Kconfig:1052` 为 `config ARCH_TIGER`，菜单 `bool "tiger QEMU platform"`。`board/emulation/tiger/Kconfig:1` 为 `if ARCH_TIGER`，`arch/arm/dts/Makefile:1503` 为 `dtb-$(CONFIG_ARCH_TIGER) += tiger.dtb`，`configs/tiger_defconfig:2` 为 `CONFIG_ARCH_TIGER=y`。正式 `.config` 只变这一项，原符号从源码、配套补丁和生成配置中消失。仍为 `CONFIG_ARM64=y`、`CONFIG_SYS_BOARD="tiger"`、`CONFIG_DEFAULT_DEVICE_TREE="tiger"`，入口和初始栈均为 `0x48000000`，未新增板级选项。
+- **正式构建**　原 `/home/oops/workspace/build` 中执行 `bitbake -R /home/oops/workspace/build/t020-arch-tiger-1215/chapter7-qemu.conf tfa-image`，仅屏蔽旧 QEMU 追加。首轮 1515 项全部成功、1502 项无需重跑，U-Boot 实际打补丁和编译，TF-A 部署命中缓存。连接刷新时首轮退出码未落盘，同命令复验全部无需重跑，退出 0。`u-boot-nodtb.bin`（180072 字节）后接 `tiger.dtb`（与 `u-boot.dtb` 相同，512 字节），与部署件和 FIP 中 BL33 相同。U-Boot、BL1、FIP、启动配置和 helper 摘要不变。
+- **同次串口**　标准 `runqemu` 使用第 7 章 `tfa-image` 配置，另按第 8 章预装已有 Image 和 Linux DTB。BL1 → BL2 → BL31 → U-Boot 2024.01，`bdinfo` 显示起点 `0x41000000`、大小 `0x3f000000`、重定位 `0x7ffbd000`。`run bootcmd` 输出 `No boot media configured` 后回到提示符。`booti 42000000 - 46000000` 进入 Linux 6.6.0，`bootconsole [pl11] enabled` 后仍在 `Unable to initialise architected timer.` 处 panic。Ctrl+A、x 宿主退出 0。未重建内核，T-021 四个文件、内核产物及原配置未变。
+- **证据**　[本次独立归档](artifacts/work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz) SHA-256 `8e13310105011fc472b85904c9d7d80c6ac477c2a92d3ad1ce60d3023fd53444`，对应 `tiger:/home/oops/workspace/build/t020-arch-tiger-1215/log/`。补丁与镜像摘要见 `source-final.sha256`、`bin-after.sha256`，命令与串口见 `build.cmd`、`boot.cmd`、`boot.uboot.cmd` 和 `boot.serial.log`。
+
+### 第 7 章承接第 6 章的 BL33 交接（2026-12-13）
+
+- 用户确认范围见 D-023。项目经理已核对书稿分支在途 blob `87131c7d0515efb1c388a94049a1b64d9777a5ab`、配套工程干净的 `437d95c` 及 `chapter6` 基线。以下安排更新原独立验证范围，保留首轮记录。
+- yocto-engineer 依照 architect 在本任务“后续 BL33 交接与确认范围”中的技术输入，在现有工程开发分支集成。延续 BL1、只读 FIP、标准 `runqemu` 与第 6 章 `tfa-image`。移除本章临时 ROM 跳转和独立预装入口，处理 TF-A 配方、目录校验、镜像装载与参数传递、BL31 运行时及非安全入口。核对常驻区与初始栈、设备树、重定位地址。保留现有辅助源码及用户改动。
+- 实测条件为正常构建后的三镜像 FIP、BL33 字节与部署的 U-Boot 一致、同一次启动从 BL1 进入 BL2、BL31 并在非安全状态进入 U-Boot，串口命令和退出可核对。记录实际启动参数、地址和异常级、日志和反例，核对第 6 章原有路径。无需在阶段间复位。工程只在本地开发分支固化，保留发行基线。
+- writer 依据新工程和日志修订本章，保留六节和标准 `runqemu`，说明 BL2 装载和 BL31 交接，校正原独立入口的叙述及示例。PM 核对测试与新稿一致性，跟踪后续复核和用户通读。
+- 2026-12-13 用户补充通读意见。由 writer 基于 `e8e6c9c` 通改第 7 章，删除涉及 CPU 复位的对白、配置节选和操作提示，承接第 6 章 BL31 停驻处直接讲如何进入 U-Boot。保留真实的装载、交接过程和串口输出，配套工程不变。
+
+- 2026-12-13 project-manager 已核对工程提交、上游基线、部署配置及归档摘要。部署 FIP 从 `0xC322` 开始的 180584 字节与 `u-boot.bin` 逐字节相同。对照同一次串口和另一次调试记录，确认 §7.4 的装入顺序、BL2 经 SMC 回到 BL1 和 BL31 从 EL3 进入非安全 EL2h 的过程。§7.5 的普通构建、FIP 目录和串口示例分别对应 `reader-build.log`、`artifacts.log` 与 `normal.serial.log`。复核书稿摘要、六节结构和 10 个 Bash 块语法通过。上述核对不替代各专业复核或用户确认。
+
+### 第 7 章原统一修订安排（2026-12-13，启动路线已由 D-023 更新）
+
+用户在项目经理会话确认“可以的，按你说的章节结构再修改下”。首轮受评版本的冻结结束。由 writer 在书稿开发分支原文件统一修订，首轮各方意见及证据保留原样。衔接第 6 章 BL31 早期停驻，聚焦在 tiger 上独立启动将来用作 BL33 的 U-Boot。
+
+| 章节 | 本轮内容 |
+|---|---|
+| 7.1 准备本章工程 | 沿用第 6 章的层和构建目录，说明配套版本及五个新增文件。区分本地版本与公开取件。 |
+| 7.2 配套工程改了什么 | 结合 Poky 上游配方与版本化追加文件，分别概述板级补丁、独立启动所需的 ROM 和脚本。 |
+| 7.3 U-Boot 板级补丁 | 对照补丁各文件讲清目标选择、内存、串口、控制设备树和默认环境。 |
+| 7.4 tiger 怎样启动 U-Boot | 用图和代码区分 QEMU 预装、CPU 复位、ROM 跳转与 U-Boot 重定位。 |
+| 7.5 构建并启动 U-Boot | 核对实际配方和配置，构建、部署、启动，按串口输出检查版本、内存和默认命令。 |
+| 7.6 本章小结 | 回收独立启动的观察结果，衔接第 8 章 Linux 内核。TF-A 移交 BL33 留到后续启动链。 |
+
+按本任务中 R7-001～008 等意见记录修订范围与未覆盖项。其余章节的旧回指在相应修订轮处理。此次只调整第 7 章书稿及其协作记录，保留工程和发行基线。
+
+- 2026-12-13 用户通读意见（project-manager 记录）。用户要求精简 §7.1.1。由 writer 在工作树稿 `52fcec26ac6663a0c860faf23270b343e1fa8920` 上仅保留用户所列的两条 `rev-parse HEAD` 和一条 `status --short`，用一句话交代第 7 章配套提交的切换前提。完整版本和差异核对留在本任务记录中。
+- 2026-12-13 用户通读意见（project-manager 记录）。用户确认修改章首达哥的问句，并要求说清“最后一个问题”所指。由 writer 在书稿 `6e3ea3f` 上只改这两处对白，写清能看到 BL31 日志却看不到 U-Boot 启动信息的情形，以及先独立验证 U-Boot 串口收发的目的。
+- 2026-12-13 用户通读意见（project-manager 记录）。用户要求重写章首对白后的三个问句。由 writer 在书稿 `215cfa9` 上按 §7.5.5 的串口输出顺序介绍板名、重定位地址和默认启动命令。
+- 2026-12-13 用户进一步建议删去刚增加的段落。由 writer 删除书稿 `b01bf33` 章首的串口操作预告，保留 BL33 的说明和 §7.5.5 的完整示例。
+
+### 第 7 章改用标准 runqemu（2026-12-13）
+
+- 用户在项目经理会话明确要求使用 Yocto 标准 `runqemu` 启动 U-Boot，去掉对 `run-tiger-uboot` 的依赖。书稿已精简 §7.1.1，当前工作树 blob 为 `618d7b6e0572ef2f0178a03a1f77b948c69760aa`。原工程 `9e42d7b` 的脚本测试保留为历史证据。
+- yocto-engineer 在已核对的 `tiger:/home/oops/workspace/meta-tiger` 本地 `feature/t-020-chapter7-review` 上接续。参考第 6 章配方，交付 `u-boot-image` 目标和对应的 `.qemuboot.conf`，替换本章专用启动脚本。保留 ROM 入口及通用装载器预装 DDR 的路径，检查镜像容量和依赖，保持第 6 章配置独立。
+- 沿用 `/home/oops/workspace/build`，验证 BitBake 目标、部署文件、标准 `runqemu` 参数和串口交互、退出及第 6 章回归。记录本地工程版本、命令及原始证据。不合入、不发布。
+- writer 根据新版实测结果同步章节目录树、配方讲解、构建与启动命令及示例。§7.1.1 保留三条查询和一句话，仅同步本地配套版本。PM 负责核对工程、书稿和证据的对应关系。
+
+### 首轮审校安排（2026-12-12）
+
+- 受评正文：`D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`，`book-yocto/main@1e9d98d4617f049470cc5fb6b22659588639f822`，Git blob `935b123cb07ba9e7846ff97f006d685fdde489f1`。
+- 安排来源：用户指示先开展第 7 章审校，由 project-manager 依据成员 scope 安排。按表中顺序在既有成员会话中串行执行。首轮意见收齐前冻结受评文件。
+
+| 顺序 | 成员 | 审校范围与应交结果 |
+|---|---|---|
+| 1 | `writer` | 作者自查。确认能读取冻结稿，检查章首与第 6 章的衔接、章节层级、术语、命令与示例输出体例，按 D-018 列出配套工程取件、文件讲解、构建和启动几部分的重组建议。 |
+| 2 | `architect` | 核对 §7.1、§7.5、§7.8～§7.9。以第 6 章的 BL31 早期停驻和含 BL2、BL31 的 FIP 为起点，分别列出独立启动 U-Boot 与 TF-A 移交 BL33 所需的装载地址、入口、异常级和设备树条件。给出建议的本章终点、证据和待确认项。 |
+| 3 | `qemu-engineer` | 核对 §7.5、§7.8。追查 `tiger` 的 `-bios` 装载、ROM 容量、复位入口、串口、RAM、单核与 PSCI 假设，说明现有模型可覆盖的范围，列出所需模型变更及后续验证项目。 |
+| 4 | `yocto-engineer` | 核对 §7.2～§7.7 及 §7.8 的部署清单。盘点 Poky 上游配方与 `meta-tiger` 增量、源码版本/`SRCREV`、`UBOOT_MACHINE`、提供者选择、defconfig/DTS、环境与 `boot.scr` 接线。核实哪些版本和输出已有依据，列出待补的 BitBake、产物及启动证据。 |
+| 5 | `reviewer` | 对同一稿件独立通读。核对读者入口、命令和预期输出、旧 fork 叙事、第 6 章回指，以及独立启动、BL33 接力和后续 Linux/NAND 的覆盖边界，标注阻塞级问题和待实测示例。 |
+
+- 审校意见记在本小节，注明成员 ID、日期、版本、节号或行号、依据、影响、建议及未覆盖项，给出 `pass`、`revise` 或 `blocked`。作者单列自查。项目经理汇总后安排工程准备，writer 以真实配套工程及验证结果统一修订。
+
+#### writer 的第 7 章作者自查（2026-12-12）
+
+- 署名 `book-yocto / writer`，结论 **revise**。已按首轮安排通读冻结稿，核对第 6 章实际终点、配套基线及 A-002 §5、A-004 v0.5 和 D-010、D-011、D-013、D-017、D-018、D-022。OPC 起点 `feature/book-yocto/t-020-chapter7-review@4e5ec31392f67a2b4eb6c0d0a6ed2cab69747531`。实际书稿 `book-yocto/main@1e9d98d4617f049470cc5fb6b22659588639f822`，`D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md` 的 Git blob `935b123cb07ba9e7846ff97f006d685fdde489f1`，文件 SHA-256 `b098940aeabba96d74e8f864e447c53e752ea0c1067b9a44d8344eb874156cb2`。工作树与固定稿一致。当前声明的本机配套检出 `D:/meta-tiger` 不存在，本轮对配套事实使用 T-019 发行记录和 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f` 的公开固定文件，尚无 T-020 记录的第 7 章配套提交或运行证据。 [第 6 章书稿与配套工程](artifacts/README.md#第-6-章书稿与配套工程)
+
+| 自查位置 | 问题、依据与影响 | 修订建议和需核验的证据 |
+|---|---|---|
+| 章首 L3～15、§7.1 L19～52、§7.8 L797、§7.9 L805、L837～839 | “等 BL33”“准备移交”“FIP 只有 BL31”与定稿 §6.6～6.7 冲突。当前由 `tfa-image` 生成启动配置，`runqemu` 给 QEMU 传 raw BL1 和独立只读 FIP。FIP 含 BL2、BL31，后者在运行时服务前主动停驻。第 6 章仅用所选上游 TF-A 配方及平台补丁，L13、L277 的“照抄配方/改源码入口”回指也过时。 | 章首从停驻标记和真实产物接到“准备后续可用作 BL33 的 U-Boot”。`TFA_UBOOT` 至多说明特定上游配方中的构建参数和部署依赖。若将来要声称 TF-A 移交 BL33，由 architect 核对 FIP 条目及平台校验、BL2 装载描述、BL31 运行时初始化、非安全入口状态与实际串口/调试证据。用单独入口启动 U-Boot 是本章候选验收，待专业复核与用户选定。 |
+| §7.2～§7.4 L62～405、§7.7 L544～558 | 固定 Poky 输入 `77d1feb` 确有 OE-Core 的 `u-boot_2024.01.bb` 及其上游固定 `SRCREV`。草稿却要求读者边读边改目录、机型和 append，并用内网私有 fork、全零修订号及 2024.04 假设收尾。在该稿中无法取得可构建的 U-Boot。L343 将 `PV`、部署名与二进制自报版本写成同一来源。 | 采用 D-013/D-018 的已准备工程，以固定公开上游加 `meta-tiger` 版本化 append、平台 patch 和实际配置交付。读者先取件再解释差异。Yocto 工程师核对实际选择的上游版本、URI/分支/提交、`PE/PV/PR`、版本化匹配与机型作用范围，再分别回填真实部署名和固件 `version`。现有 `2024.04`、私有地址和占位提交均须以所选版实证替换。 [固定 OE-Core 主配方](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot_2024.01.bb) · [固定的 u-boot-common.inc](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot-common.inc) |
+| §7.4.2 L288～339（沿接 C-W2） | 表中十项仍为按时间线预判，§7.7 L623 却把“全部保留”写成核验结论。L306～307 的 `&& … || …` 把 Git 无法解析对象等错误也归为“未合入”。`do_patch` 能否应用只证明本次补丁处理结果。 | 如所选版本涉及基线变化，按实际 `SRC_URI`、精确上游提交及修复内容逐项注明保留、移除或重做的依据，区分 Git 的祖先否定和查询错误。由 Yocto 工程师保存正式补丁顺序与 `do_patch` 结果，表格回填实际处置。 |
+| §7.3 L165～263、§7.5 L407～417、§7.6 L421～492（沿接 C-W1） | 旧稿的 defconfig/DTS 路径和板级环境为示意。L262、L425、L488 将 `CONFIG_EXTRA_ENV_SETTINGS` 当成 defconfig 普通 Kconfig 项，U-Boot v2024.04 官方写法区分板级文本 `.env` 与旧式 C 宏 `CFG_EXTRA_ENV_SETTINGS`。运行时 `uEnv.txt` 的导入及 `boot.scr` 的查找依赖有效启动脚本和介质，稿中 `run distro_bootcmd` 也未给出真实查找、兜底依据。 | 保留 `UBOOT_MACHINE` 到 defconfig、构建产物到控制设备树、默认/持久化环境与脚本生成的教学关系。由工程成员核对目标 `.config`、真实 DTS/DTB 来源与交付形态（内嵌、拼接或单独输入）、板级环境来源，以及最终管道是否生成部署 `boot.scr` 和初始环境文本。以目标串口命令和干净环境核对当前值。NAND/UBI、A/B、内核加载只保留经决定的适用范围和待验证接口。 [U-Boot v2024.04 环境文档](https://docs.u-boot.org/en/v2024.04/usage/environment.html) |
+| §7.4.4 L388～405、§7.7 L496～728（含 C-W10） | 在仓库搜到 edk2 或其他板卡配置，无法判断本机型有几个可用提供者。L560 的 `??=`“谁先设谁生效”与 BitBake 2.8 规则冲突，后一个弱默认会替换先前弱默认。L577 的 epoch 来自固定 OE-Core `u-boot-common.inc` 的 `PE = "1"`。L643～699 的机型全文也与 `chapter6` 固定文件冲突，基线为 `serial`、单核，TF-A 部署依赖由专用 `tfa-image.bb` 承接。L710～728 在 `virtual/kernel` 阻断的 dry-run 无从证明 U-Boot 已构建或其余依赖可满足。 | 用当前文件增量代替旧机型全文，区分层内候选、有效追加及 override、配方变量和目标依赖。由 Yocto 工程师对照 `show-layers`、`show-recipes`、`show-appends`、有效 `PE/PV/PR`、provider/defconfig 和受测目标任务图。读者先实际构建已发布的 U-Boot 目标，记录部署产物，再作对应启动。缺内核的整镜 dry-run 若保留，只作为已归档的诊断对照。 [固定机型文件](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/75875ec9c4c9cbfc49f56f5e831e543aa27a479f/conf/machine/tiger-aarch64.conf) · [固定的 tfa-image.bb](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/75875ec9c4c9cbfc49f56f5e831e543aa27a479f/recipes-core/images/tfa-image.bb) · [BitBake 2.8 弱默认值](https://docs.yoctoproject.org/bitbake/2.8/bitbake-user-manual/bitbake-user-manual-metadata.html#setting-a-weak-default-value) |
+| §7.8 L730～799、§7.9 L812～819（C-W3/C-W4） | 产物名、软链接、DRAM/倒计时、版本和环境输出均待证，章末却宣称命令行通过。L795 说 `-smp 4` 有效，发布模型明确只接受 1 CPU，PSCI conduit 禁用。当前 `-bios` 把不超过 1 MiB 的 raw 文件装入 0 地址 ROM，且拒绝直接传 `-dtb`。因此冻稿的 `-bios u-boot.bin` 能否到提示符依赖实际二进制的装载和启动约定。 | QEMU 工程师和 architect 先核对 raw 文件尺寸、链接/复位入口、异常级、ROM 到 RAM 的初始化与重定位、控制 DTB 来源、PL011、计时器和单核条件，再选择最小可行启动方式。若需新 loader 或模型变更，先固定配套并实测。正文使用经核验的同树 helper 和部署路径，列真实 argv、串口停在命令行及 `version`、`printenv bootcmd` 等最小验收输出，保留真实退出操作和状态。单核按实际模型范围说明。 [固定 QEMU append](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/75875ec9c4c9cbfc49f56f5e831e543aa27a479f/recipes-devtools/qemu/qemu-system-native_8.2.7.bbappend) · [固定的 tiger 模型补丁](https://raw.githubusercontent.com/yinzhongkai/meta-tiger/75875ec9c4c9cbfc49f56f5e831e543aa27a479f/recipes-devtools/qemu/files/0001-arm-add-minimal-tiger-machine.patch) |
+| 标题与全章体例，§7.2、§7.3、§7.7、§7.8～§7.9 | 章/节/小节仍是 H2/H3/H4，章名及人物引语多为半角直引号。L646 文件路径注释格式不全，L738、L767～769 混用未解释的 `$BUILDDIR`。L172、L223、L437 是 BitBake 内嵌片段，需让读者识别其执行环境。L399、L512、L611、L744 处含路径占位、手工压缩空格或作者省略行，L632 的“本机实测”也需要对应版本、命令和原始输出。L821～837 保留章末提交、打标签和内部任务编号。 | 后续按 H1/H2/H3、中文引号和一致术语统一正文，变量/路径等用反引号，区分机型 `tiger-aarch64` 与 QEMU 板型 `tiger`、构建期虚拟提供目标与运行时包。文件用书中约定的绝对路径和合适的语言标记，演示命令使用书中统一的构建环境。示例保留所选日志的内容、顺序、空白，节选说明放在代码块外。章末保留结果和下一章承接，内部任务、验收台账与发布操作归 OPC。重组前列节号回指映射，重点检查第 8～10 章及第 16 章对旧 §7.1.2、§7.6.3、§7.7.3 和启动方式的引用。 |
+
+- **建议主线（D-018）**。从第 6 章的已发布 `chapter6` 和 `tiger-aarch64` 接起，交代本章只验收经选定的固件阶段；再提供实际可取得且核过解引用的第 7 章配套引用、固定 Poky/层依赖和正常构建路径。在同一个配套目录展示上游配方与板级增量，依次解释 defconfig、设备树、环境和该阶段确需的脚本。接着初始化本章环境、核对机型/配方与任务输入、实际构建、查看部署产物，最后用同一构建目录的 QEMU 和产物启动、核对串口、退出。反向版本选择或缺配置对照若有教学必要，另在隔离环境复验并给恢复点。主线的命令、产物和日志取自同一固定版本。 [A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)
+- **本轮核验边界**。全稿 42 个围栏均有语言标记，围栏内外空行符合当前约定，17 个 `bash` 围栏通过 `bash -n`。语法检查不涵盖 BitBake 展开和运行。已定位 C-W1、C-W2、C-W3、C-W4、C-W6、C-W10 的有效问题，旧 C-W5、C-W9 的原位置不可直接用于当前稿。作者仅静态审校。正式配套来源、实际首次构建、部署摘要、真实 U-Boot 命令行和后续阶段均待进一步证据。正文和工程保持冻结，后续由 architect 按表接续。
+
+#### architect 的第 7 章专业核对与工程交接（2026-12-12）
+
+- 署名 `book-yocto / architect`。首轮结论 **revise**，独立启动候选可进入开发。OPC 起点 `feature/book-yocto/t-020-chapter7-review@fa304d1d22cf7290138ae946fda55b6ffe1e24a2`。冻结书稿 `D:/book-yocto` 的 `main@1e9d98d4617f049470cc5fb6b22659588639f822`，第 7 章 blob `935b123cb07ba9e7846ff97f006d685fdde489f1`。只读核对 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review`、`main` 和 `chapter6` 标签解引用均为 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`，工程工作树干净。实际构建配置为 `tiger-aarch64`，Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`。
+
+| 编号及位置 | 工程事实与修订要求 |
+|---|---|
+| A7-001 · 阻塞首轮正文 · 章首 L3～15、§7.1 L19～52、§7.8 L797、§7.9 L805、L837～839 | 延续第 6 章已经引入的 FIP。发布日志 `tiger:/home/oops/workspace/build-t019-integrated/t019-meta-tiger-release.ejlmbU/runqemu.log` 确认 raw BL1 从 ROM 启动，经只读 FIP `0x0a000000` 实际装载 BL2 `0x40100000`（secure EL1h）及 BL31 `0x40400000`（以 EL3h 进入）。同一部署目录 `fip-tiger.bin` 的 SHA-256 为 `a58b5f594732f1eebd5fb6222a8fa3ad6ffa5d8010aa34376f9fc6f60e500d5f`，文件长 49634 字节。直接读目录得到 BL2 `tb-fw`（偏移 `0x88`、长度 `0x5149`）、BL31 `soc-fw`（`0x51d1`、`0x7011`）及结束项（`0xc1e2`、长度 0）。平台只登记 BL31 的 BL2 装载描述，BL31 在 `bl31_early_platform_setup2()` 校验交接后受控停驻，运行时服务尚未开始。章首应从这个实际终点引出先独立启动后续可作 BL33 的 U-Boot。 [D-022](DECISIONS.md#d-022第-6-章采用只读-fip-并验证到-bl31-早期入口) · [固定 BL31 补丁](https://github.com/yinzhongkai/meta-tiger/blob/75875ec9c4c9cbfc49f56f5e831e543aa27a479f/recipes-bsp/trusted-firmware-a/trusted-firmware-a/0004-plat-tiger-add-bl31.patch) |
+| A7-002 · 阻塞启动示例 · §7.8 L730～770、L795，§7.9 L812 | `tiger_init()` 把必选的非空 raw `-bios` 放进 `[0x0, 0x00100000)` 的 1 MiB 只读 ROM，CPU0 在 `0x0` 以 secure EL3h 复位。机型固定为 TCG、单 Cortex-A53、1024 MiB，DDR 为 `[0x40000000, 0x80000000)`。`-smp 4` 会被板型拒绝，QEMU 的 PSCI conduit 已关闭。单独 `-bios u-boot.bin` 无法兑现下述 DDR 链接和入口契约。即使二进制小于 1 MiB，偏离链接基址时，启用位置无关启动的 AArch64 `start.S` 也可能在原址写动态重定位项。另做 ROM 专用设计需重新证明链接、可写内存和重定位。用下述实测替换启动命令、单核成因、输出及退出方式。 [固定 QEMU 板型补丁](https://github.com/yinzhongkai/meta-tiger/blob/75875ec9c4c9cbfc49f56f5e831e543aa27a479f/recipes-devtools/qemu/files/0001-arm-add-minimal-tiger-machine.patch) · [固定 U-Boot AArch64 入口](https://github.com/u-boot/u-boot/blob/866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e/arch/arm/cpu/armv8/start.S#L56-L144) |
+| A7-003 · 需按实物修订 · §7.5 L407～417、§7.8 L774～793、§7.9 L809～819 | 控制 DTB、串口选路、版本和部署名均须对应最终配置与产物。PL011 UART0 在 `0x09000000`、窗口 4 KiB、输入 24 MHz，连接首个串口后端，仅轮询。正文应说明 U-Boot 控制设备树如何进入实际启动文件，环境示例取真实 `printenv` 结果。Linux 设备树、NAND/UBI、持久环境及 `boot.scr` 执行另取证。 [A-005 §4](artifacts/A-005-tiger-platform-design.md#4-本章实例化与后续预留契约) · [固定 PL01x 驱动](https://github.com/u-boot/u-boot/blob/866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e/drivers/serial/serial_pl01x.c#L314-L374) |
+
+##### 独立启动的最小候选
+
+- `qemu-engineer` 先用现有 QEMU 8.2.7 验证。第 6 章构建目录 `tmp/work/x86_64-linux/qemu-system-native/8.2.7/build/aarch64-softmmu-config-devices.mak` 已确认 `CONFIG_GENERIC_LOADER=y`。从 `-bios <ROM入口.bin>` 执行链接在 `0x0` 的小型入口，保留复位的 secure EL3h，屏蔽异常、约定 `x0`～`x3` 为零，再跳转到 DDR 的 `0x48000000`。用 `-device loader,file=<u-boot.bin>,addr=0x48000000,force-raw=on` 预装原始组合镜像，省略 `cpu-num` 以保留板型复位入口。此路径只需 ROM 入口和 DDR 镜像，无 FIP 和外传 DTB。按 A-005 §4.2 将 `[0x48000000, 0x4a000000)` 作为初始镜像预算，核对非空及容量上限。generic loader 按机型总 RAM 大小读取，32 MiB 预算由配套产物检查。若现用 QEMU 实测无法满足预装或复位契约，再评估只给独立模式增加有界 DDR 装载入口，保留 `-bios`、`fip=` 和缺失输入的原行为。 [QEMU 8.2.7 generic loader 文档与实现](https://github.com/qemu/qemu/blob/v8.2.7/docs/system/generic-loader.rst) · [装载与复位实现](https://github.com/qemu/qemu/blob/v8.2.7/hw/core/generic-loader.c#L41-L156)
+- `yocto-engineer` 从已锁定的 `u-boot_2024.01.bb` 开始。`u-boot-common.inc` 实际 `SRCREV` 为 `866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e`，含上游配方已有补丁。按任务约定保留开发检出，通过 `devtool finish` 交付机型适用的追加文件和板级补丁，清除开发态覆盖后重建。候选为 AArch64 U-Boot proper，`tiger-aarch64` 选用板级 defconfig，`CONFIG_TEXT_BASE=0x48000000`。用 ELF 头、程序头、符号、链接 map 和 raw 起始指令核对入口 `_start`、VMA/LMA 及文件起点。`crt0_64.S` 需要可写的初始栈和全局数据，然后由 `board_init_f()` 为重定位镜像、BSS、后续栈、malloc 和 FDT 等分配 RAM，再调用 `relocate_code()`。让板级 DRAM 初始化和内存 bank 报告真实 1 GiB，并以 map 与运行结果核对初始栈、装载文件和最终占用互不碰撞。`0x48000000` 是初始入口，最终运行地址取实测。 [固定 OE-Core 源码锁](https://github.com/yoctoproject/poky/blob/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot-common.inc) · [AArch64 C 运行环境](https://github.com/u-boot/u-boot/blob/866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e/arch/arm/lib/crt0_64.S) · [重定位内存分配](https://github.com/u-boot/u-boot/blob/866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e/common/board_f.c)
+- 控制设备树候选采用 `OF_CONTROL`、`OF_SEPARATE`、板级 `DEFAULT_DEVICE_TREE`。核对已部署 `u-boot.bin` 的尾部 DTB 与构建出的 `u-boot.dtb`，避免误用 `u-boot-nodtb.bin`。PL011 节点使用 `arm,pl011`、实际 `reg`、`serial0` alias、`stdout-path = "serial0:115200n8"`，确保重定位前可绑定。固定 U-Boot 驱动从首个 `clocks` 取得频率，或读取本驱动支持的 `clock` 属性／`CFG_PL011_CLOCK`。首轮可在 U-Boot 控制树中用 `clock = <24000000>`，也可用已验证可早期探测的 24 MHz 固定时钟。确认实际串口收发和计数器轮询，保留无持久介质可进命令行的默认环境。用独立的启动配置部署 ROM 入口、组合镜像和启动参数，按需沿用第 6 章 `qemuboot` 部署方式。 [固定 U-Boot 控制设备树说明](https://github.com/u-boot/u-boot/blob/866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e/doc/develop/devicetree/control.rst#L84-L103) · [固定 PL01x 驱动](https://github.com/u-boot/u-boot/blob/866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e/drivers/serial/serial_pl01x.c#L321-L374)
+- 可复验判据。保存解除开发态覆盖后的构建日志、工程和配方版本、ELF/map、有效 `.config`、部署文件摘要与真实启动命令。冷启动在 ROM 入口和 U-Boot `_start` 分别取 PC、异常级和栈选择，在 U-Boot 写内存前将 DDR 输入与组合镜像对账。串口进入 `=>`，输入 `version`、`bdinfo`、`printenv bootcmd`，保留回显与运行时 RAM、重定位和控制 FDT 证据。记录宿主退出状态，并用宿主 `system_reset` 核对 ROM 重新进入及再到提示符。检查缺失镜像、容量校验及 `-smp 4` 的拒绝层级。以同一版本 QEMU 回归 `tfa-image` 的独立 raw BL1、只读 FIP 和 BL31 停驻，也回归 `minboot-image` 的 raw ROM 串口标记。宿主正常退出、TF-A 早期停驻和独立 U-Boot 命令行分别记账。
+
+##### 后续 BL33 交接与确认范围
+
+- 按现有安排，以独立 U-Boot 命令行为本章首个运行验收。若把 TF-A 实际移交 BL33 纳入本章完成条件，由项目经理提交用户确认。该链路需要新增 FIP `nt-fw` 及对应 UUID、目录枚举和范围校验，给 BL2 增加 `BL33_IMAGE_ID` 装载描述及交接链。候选复用 `0x48000000` DDR 链接和入口，核对 BL33 长度、FIP 总容量、完整控制 DTB、BL31 常驻区及 U-Boot 重定位区。需让 BL31 通过早期校验、完成交接所需的运行时和非安全上下文初始化，提供 BL33 入口参数，并验证以约定的 AArch64 非安全异常级（候选 EL2h）实际退出到 U-Boot。独立入口的 EL3h 证据不能替代这组记录。固定 meta-arm 的 `TFA_UBOOT=1` 只接入依赖和 `BL33=<u-boot.bin>` 构建参数，平台仍有 `NEED_BL33=no`、两项 FIP 校验、BL31 停驻和返回 `NULL` 的下一阶段入口，须单独修改并取证。PSCI、GIC、SMP、存储和 Linux 按各自后续用例验证。 [固定 meta-arm TF-A 配方](https://github.com/jonmason/meta-arm/blob/0a4b911d9fd63ab29c4532a907fae3282dbdcfe4/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a.inc#L125-L137) · [A-005 §4.2](artifacts/A-005-tiger-platform-design.md#42-ram-使用与镜像边界)
+- 本轮读取发布日志、现存 FIP 原始目录、固定补丁和上游源码，完成设计核对。尚无 T-020 U-Boot 实物、入口/重定位证据、串口或回归结果，由工程阶段接续。
+
+### 配套代码开发与实测安排（2026-12-12）
+
+- 工作区核对：用户此前指定 `meta-tiger` 位于 `tiger:/home/oops/workspace/meta-tiger`。本机 `D:/meta-tiger` 缺失，通过只读 SSH 核对实际工程检出干净，`main` 和 `chapter6` 均指向 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`，已据此更新工作区检出位置。Poky 为 `77d1feb37e280733684ae8a9449fb031d5d7ff40`，`meta-arm` 为 `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`。`/home/oops/workspace/build/conf/local.conf` 已设 `MACHINE = "tiger-aarch64"`，当前 `DISTRO` 为 `poky`。固定 Poky 树包含 `u-boot_2024.01.bb`，`chapter6` 配套树还没有 U-Boot 追加文件。
+- 开发和集成：architect 先提交独立启动的入口、地址、异常级、设备树及与第 6 章兼容条件的核对。qemu-engineer 验证现有固件装载路线，按确需的范围实现并验证模型改动。yocto-engineer 从固定的 Poky 配方和其上游提交开始，在 `/home/oops/workspace/sources/` 导出开发源码，加入板级 defconfig、设备树和独立启动所需配置，导出源码补丁和追加文件至 `meta-tiger`，核对有效配方、机型、版本、部署路径及产物。旧稿中的 `2024.04`、`u-boot-tiger` 私有 fork 和启动脚本均以实际配套为准。
+- 实测顺序：沿用读者的 `/home/oops/workspace/build`，保留现有发行版、层配置与缓存。解除临时开发覆盖后构建，保存 `bitbake` 的实参、状态及日志和部署产物校验值。用同一配套构建出的 QEMU 和固件到串口 `=>`，采集 `version`、`printenv bootcmd` 与退出状态，再回归第 6 章的 `tfa-image` 启动。记录哪些步骤已执行，以及当轮覆盖的阶段。
+- 交付顺序：先完成工程与实测，再由 writer 对照已验证的配套文件逐段重写。本轮冻结稿仍供其余专业成员和独立评审者按首轮安排完成意见。问题、结论、提交及原始证据位置归入 T-020。
+
+#### qemu-engineer 的第 7 章首轮审校与板型验证（2026-12-12）
+
+- 署名 `book-yocto / qemu-engineer`。首轮书稿结论 **revise**，现有 QEMU 的独立 ROM→DDR 启动路径以替身实测通过。OPC 起点 `feature/book-yocto/t-020-chapter7-review@27f6d4674b0ee4af62589bbe522fa2eecfd70ab9`。受评书稿为 `D:/book-yocto` 的 `main@1e9d98d4617f049470cc5fb6b22659588639f822`，`yocto/task08-7-集成U-Boot：让板子_会启动_.md` 的 Git blob 和工作树内容均对应 `935b123cb07ba9e7846ff97f006d685fdde489f1`。范围为 §7.5、§7.8 及 §7.9 对这两节的回指。正文责任人为 `writer`。
+- 工程 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review` 从 `chapter6@75875ec9c4c9cbfc49f56f5e831e543aa27a479f` 接续，本地提交 `ccddb59e05f67dc789c101ef4f58589ae35cc96e`。新增 `recipes-bsp/tiger-uboot-rom/files/tiger-uboot-rom.S` 和 `scripts/run-tiger-uboot`。QEMU 配方与补丁、TF-A 和机型配置与第 6 章基线逐路径无差异。源码、脚本进 Git，生成的 ELF、目标文件和二进制留在测试输出目录。工作树干净，提交留在本地 feature 分支。
+- 主试验使用第 6 章发布构建 `/home/oops/workspace/build-t019-integrated` 中 `qemu-helper-native` 的 QEMU 8.2.7，SHA-256 `864ad93fa14686cd69ecc23b597a33f722000be7c03b67d221fdebdf0e7ddad2`。已对照发布构建展开树中的 `hw/arm/tiger.c` 和 `hw/core/generic-loader.c`，两者与持久源码 `9dc70a6e842049361fb0bd0c0e37a59fad497b5d` 的现存文件逐字节相同，配置为 `CONFIG_GENERIC_LOADER=y`。常用 `/home/oops/workspace/build` 的旧 helper 能运行该独立探针，其 `-machine tiger,help` 中缺少 `fip=`，因此第 6 章回归使用成套的发布 helper、BL1 和 FIP。ROM 和探针在现有 `build` 的独立子目录用已有交叉工具构建。本轮沿用现有 BitBake 配置和产物，未触发 BitBake 重建。
+
+| 编号和位置 | 依据、影响与修订要求 |
+|---|---|
+| Q7-001 · §7.8 L730、L760～770，§7.9 L812 | raw `-bios` 载入 `[0x0, 0x00100000)` 的 1 MiB ROM，复位 `PC=0`、secure EL3h。独立启动的组合镜像应使用 `-device loader,file=…,addr=0x48000000,force-raw=on` 预装到 DDR，省略 `cpu-num`，由 ROM 入口跳转。以两个实际部署文件和运行命令替换草稿的 `-bios u-boot.bin`。第 6 章的 `-bios BL1` 加 `fip=` 是另一条启动路径。 |
+| Q7-002 · §7.8 L778、L795，§7.9 L812 | `tiger` 使用 TCG、单颗 Cortex-A53、1024 MiB RAM，DDR 范围 `[0x40000000, 0x80000000)`。实测 `-smp 4` 由 QEMU 的机型 CPU 上限拒绝，退出 1。板型禁用 PSCI conduit。将单核原因写成机型限制，DRAM、重定位和环境的显示值由实际 U-Boot 联调回填。 |
+| Q7-003 · §7.5 L409～417，§7.8 L774～793 | 模型 UART0 为 `0x09000000` 的 PL011，4 KiB、24 MHz，接第一个串口后端，替身轮询发出可辨识标记。直接传 `-dtb` 实测由板型拒绝，退出 1。正文应使用实际 U-Boot defconfig 和尾部控制 DTB 的证据说明组合镜像，串口收发仍由实物联调取证。NAND、Linux DTB、持久环境及 `boot.scr` 执行暂无本轮证据。 |
+| Q7-004 · §7.8 L774～799，§7.9 L819 | 终端确认 `-serial mon:stdio` 的 Ctrl+A 后按 x 可退出，宿主返回 0。用实测的 `=>`、`version`、`bdinfo`、`printenv bootcmd` 和退出操作替换示意日志。第 6 章本次实际到 BL31 早期停驻，第 7 章本次只执行 DDR 探针，真实 U-Boot 和 TF-A 移交 BL33 均未验证。 |
+
+| 本轮实测 | 结果和原始证据 |
+|---|---|
+| 冷启动与宿主复位 | 28 字节 ROM 在 0 地址逐字节读回。576 字节探针在 CPU 开始执行前从 `0x48000000` 全量读回。两次进入探针都从 `0x48000000` 记录 `CurrentEL=0xc`、`SPSel=1`、`DAIF=0x3c0`、`x0…x3=0`，PL011 输出 `TIGER CH7 DDR PROBE`。探针写入镜像内的状态记录区后，QMP `system_reset` 使 CPU 回到 `PC=0` 的 EL3h，DDR 恢复到原始 576 字节，再次运行后得到第二次标记。QMP 退出为 0。见 `standalone-reset.{qmp,argv,serial}.log`。 |
+| 镜像边界与诊断 | `[0x48000000, 0x4a000000)` 内 32 MiB 的镜像完整读回与原文件相同，左侧最后 8 字节为 `TIGEREND`，自 `0x4a000000` 起的 8 字节仍为零，随后启动成功。启动脚本在调用 QEMU 前拒绝缺失、空文件及大于 32 MiB 的 DDR 镜像，缺失、空文件及大于 1 MiB 的 ROM 镜像也逐项拒绝，均返回 2。通过含逗号和空格的 DDR 文件名验证 QEMU option 转义。见 `standalone-32m.*.log` 和 `verification.log`。 |
+| 宿主终端 | 两个现有 helper 均通过原生终端路径输出探针标记，Ctrl+A 后按 x 返回 0。见 `standalone-terminal.*.log` 和 `main-build-terminal.*.log`。 |
+| 第 6 章及 minboot 回归 | 发布 helper 使用各自的 raw BL1 和只读 FIP。启动前全量读取 24053 字节 BL1 和 49634 字节 FIP，与文件一致。BL2 从 `0x40100000` 进入 EL1，BL31 从 `0x40400000` 到达早期停驻标记，QMP 暂停时观察到 `PC=0x40402328`，宿主退出为 0。同一 helper 无 `fip=` 启动既有第 4 章 minboot，首次及 `system_reset` 后均输出 `TIGER-CH4: Hello from UART0!`，宿主退出为 0。见 `chapter6.*.log`、`minboot.*.log` 和[第 4 章发布串口记录](artifacts/work-records/manual-monitor-minboot-20261120.log)。 |
+
+- 复验材料在 `tiger:/home/oops/workspace/build/t020-qemu.3weDuO`。原始归档 SHA-256 `946eb92022c396be8e988443c608f84dddeb0acd54af09a1a1914153b925ef5a`，含实际参数、QMP、UART、失败诊断、输入摘要、反汇编和探针复验源码。首次运行将 minboot 标记写成了占位值，第二次运行对 DTB 拒绝文字用了错误的字面匹配。依据发布日志与板级诊断修正判据后完整重跑，最终 `verification.log` 记录 `PASS`。 [第 7 章 QEMU 原始归档](artifacts/work-records/t020-chapter7-qemu-raw-20261212.tar.gz)
+- 交给 `yocto-engineer` 的入口为上述 `tiger-uboot-rom.S`，用 AArch64 GNU Binutils 执行 `as -o tiger-uboot-rom.o tiger-uboot-rom.S`、`ld -Ttext=0 -e _start --build-id=none -o tiger-uboot-rom.elf tiger-uboot-rom.o`、`objcopy -O binary -j .text tiger-uboot-rom.elf tiger-uboot-rom.bin`。当前 `tiger-uboot-rom.bin` 为 28 字节，SHA-256 `27b0b01f5a80bfe5b9a6e117d6590cf3e3e4ab54325b675632405d1ed7524dae`。正式配方需将 ROM 文件与基址 `0x48000000` 的 `u-boot.bin` 部署在同一 `tmp/deploy/images/tiger-aarch64/`，其中 `u-boot.bin` 是含控制 DTB 的原始组合镜像，大小 1～33554432 字节。用清除开发态覆盖后同一构建的 helper、ROM 和映像执行以下独立启动命令，随后取证真实 `=>`、`version`、`bdinfo`、`printenv bootcmd`、复位回到提示符以及第 6 章回归。
+
+```bash
+WORKSPACE=/home/oops/workspace
+BUILD="$WORKSPACE/build"
+DEPLOY="$BUILD/tmp/deploy/images/tiger-aarch64"
+QEMU="$BUILD/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64"
+"$WORKSPACE/meta-tiger/scripts/run-tiger-uboot" \
+    "$QEMU" "$DEPLOY/tiger-uboot-rom.bin" "$DEPLOY/u-boot.bin"
+```
+
+#### yocto-engineer 的第 7 章配套交付与首轮核对（2026-12-12～13）
+
+- 署名 `book-yocto / yocto-engineer`。工程独立启动实测 **pass**，冻结稿首轮结论 **revise**。实际受评正文为 `D:/book-yocto` 的 `main@1e9d98d4617f049470cc5fb6b22659588639f822`，第 7 章 blob `935b123cb07ba9e7846ff97f006d685fdde489f1`，书稿工作树干净。OPC 起点 `feature/book-yocto/t-020-chapter7-review@a003fcfe9cf01d05825a4088bafb5726071fffb1`。在 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review` 从 `ccddb59e05f67dc789c101ef4f58589ae35cc96e` 接续，正式配套为本地提交 `9e42d7b34687707e7d29abd7b1607875004ca716`。`main` 和 `chapter6` 均解引用到 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。
+- 环境为 `/home/oops/workspace/build`，`MACHINE=tiger-aarch64`、`DISTRO=poky` 5.0.20、BitBake 2.8.1，Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`。现有层顺序为 `meta`、`meta-poky`、`meta-yocto-bsp`、`meta-arm-toolchain`、`meta-arm`、`meta-tiger`、`workspace`。`bitbake -R "$EVIDENCE/formal.conf" -e virtual/bootloader` 实际解析到 Poky 的 `u-boot_2024.01.bb`，`PE=1`、`PV=2024.01`、`PR=r0`、`UBOOT_MACHINE=tiger_defconfig`。有效 `S` 为本构建目录 `tmp/work/tiger_aarch64-poky-linux/u-boot/2024.01/git`，无 `EXTERNALSRC`，`UBOOT_ENV` 为空。实际 `SRC_URI` 使用配方原有 DENX Git `master`、10 份原有修复和最后追加的 tiger 板级补丁，`do_patch` 全部成功，虎板增量逐文件与持久开发检出一致。
+- `devtool modify u-boot /home/oops/workspace/sources/u-boot` 以 `866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e` 为锁定上游，应用配方已有补丁后的 Git 基线为 `0ba366934dab1a3c37241d7f6cb894a81bf77e25`。常规 Git 下载遇超时及提前断流，本轮用官方 GitHub 标签的提交和目录对象校验公开源码归档，完整树均为 `6ec664a399f8e91dbcbb3a4dd4757290485833ce`；另从 Yocto 公共镜像获取 `pyelftools-0.30.tar.gz` 并匹配 Poky 配方 SHA-256。以已核验的文件填充下载缓存后，`devtool modify`、正式 `do_fetch` 均成功。正式配方保留上游 URI 和锁定提交。
+- U-Boot 本地开发提交为 `9b3865d1ef1efe1b993537d6178126bae32a58f7`。板级补丁包含 `configs/tiger_defconfig`、`arch/arm/dts/tiger.dts`、`board/emulation/tiger/`、板级头文件与 Kconfig/构建登记。内存来自控制树的一条 1 GiB bank，PL011 `0x09000000`、窗口 `0x1000`、24 MHz，`stdout-path` 为 `serial0:115200n8`。环境来自 `board/emulation/tiger/tiger.env`，`CONFIG_ENV_IS_NOWHERE=y`、`CONFIG_BOOTDELAY=-1`。开发构建曾在链接中报 `print_cpuinfo`、`reset_cpu` 未定义，最终关闭通用 CPU 信息输出并选用现有 SYSRESET 框架，未给 tiger 接入客户机复位后端。`devtool finish u-boot /home/oops/workspace/meta-tiger --mode patch --no-overrides --no-clean` 导出后解除 U-Boot 覆盖，将工具生成的追加文件归入 `u-boot_2024.01.bbappend`，以 `:tiger-aarch64` 限定补丁与 defconfig。板级 patch SHA-256 `f190fd7ba69dbe26d3d96bb06c5ede6a9c4cad593a440338290d67ecefe80bfb`。`tiger-uboot-rom_1.0.bb` 用配套源码和交叉 binutils 生成 ROM 的 ELF 与 raw `.bin`，由 `do_deploy` 安装到同一部署目录。
+
+已执行的正式构建与启动命令如下。验证机原有的第 4 章 QEMU `devtool` 登记由 `formal.conf` 仅在本次 BitBake 命令中屏蔽。其余配置采用现有 `build`。作者按已确认的章节实验顺序说明读者取件、构建和串口验证。 [D-018](DECISIONS.md#d-018以已准备的配套工程组织逐章实验)
+
+```bash
+source /home/oops/workspace/poky/oe-init-build-env /home/oops/workspace/build
+EVIDENCE=/home/oops/workspace/build/t020-yocto.EZpUby
+bitbake -R "$EVIDENCE/formal.conf" u-boot tiger-uboot-rom qemu-helper-native tfa-image
+
+DEPLOY=/home/oops/workspace/build/tmp/deploy/images/tiger-aarch64
+QEMU=/home/oops/workspace/build/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64
+/home/oops/workspace/meta-tiger/scripts/run-tiger-uboot \
+    "$QEMU" "$DEPLOY/tiger-uboot-rom.bin" "$DEPLOY/u-boot.bin"
+runqemu "$DEPLOY/tfa-image-tiger-aarch64.qemuboot.conf" nographic
+```
+
+| 验证项 | 实际结果和证据 |
+|---|---|
+| 正式构建 | `bitbake` 退出 0，共 1,852 项任务，1,819 项无需重跑，U-Boot 的 `do_fetch`、`do_patch`、`do_configure`、`do_compile` 和 `do_deploy` 实际成功。此前 QEMU/TF-A/ROM 同目录准备构建共 1,613 项、1,464 项无需重跑，包含 QEMU 8.2.7 的 `do_compile` 与 `qemu-helper-native:do_addto_recipe_sysroot`。helper 的实际 `fip=<string>` 能力和 SHA-256 `df780dde0c780b400e1706cea2e749f472ea71f7c491def209ce162c08be0129` 已核对。见 `initial-formal.log`、`complete-formal.log`、`artifact-verification.log`。 |
+| ROM 与组合镜像 | `tiger-uboot-rom.bin` 为 28 字节，入口 `0x0`，SHA-256 `27b0b01f5a80bfe5b9a6e117d6590cf3e3e4ab54325b675632405d1ed7524dae`，对应汇编和 ELF 与 raw 读回匹配。`u-boot.bin` 指向 `u-boot-tiger-aarch64-2024.01-r0.bin`，共 180,584 字节，SHA-256 `38da6a8183f26321db599ce12c9b814ee61d69d0c2fcb800214875fc2c50e041`。逐字节验证等于 180,072 字节 `u-boot-nodtb.bin` 加 512 字节 `u-boot.dtb`。ELF `_start` 在 `0x48000000`，初始栈顶 `0x40200000`。QMP/GDB 实测 ROM `0x0` 与 DDR `_start` 都为 EL3h，入口 `x0`～`x3` 为 0。正式镜像小于脚本的 32 MiB 上限，CPU 执行前的 ROM 与 DDR 全量读回通过。见 `verified-inputs/`、`standalone-reset.qmp.log`、`standalone-reset.rsp.log`。 |
+| 独立串口与复位 | 实际进入 `=>`。`version` 输出 `U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)`，GCC 13.4.0、GNU ld 2.42.0.20240723。`bdinfo` 的 DRAM 起点及大小均为 `0x0000000040000000`，重定位到 `0x000000007ffbd000`，`fdt_blob = 0x000000007fb9dbe0`，大小 `0x0000000000000200`。`printenv bootcmd` 输出 `bootcmd=echo No boot media configured`，`run bootcmd` 输出 `No boot media configured`。QMP `system_reset` 使 `PC` 回到 `0x0`，ROM/DDR 再次全量读回匹配，再次出现 `=>` 并可读默认环境。两次终端用 Ctrl+A 后按 x，宿主均退出 0。缺 ROM/DDR 文件由 runner 拒绝，均退出 2。`-smp 4` 由 QEMU 拒绝并退出 1。见 `standalone-*.log`、`missing-*.log`、`smp4.*.log`。 |
+| 第 6 章和 minboot 回归 | 同一 helper 实际启动 `tfa-image`，BL1 自 ROM 运行，读取 49,634 字节的独立只读 FIP。`fiptool info` 显示 BL2 的偏移与长度为 `0x88`/`0x5149`，BL31 为 `0x51d1`/`0x7011`。实际到 BL2 的 `0x40100000`/EL1 和 BL31 的 `0x40400000`/EL3，末行 `TIGER BL31: handoff 0x40106180, entry 0x40400000; stopping before runtime services`。本轮 FIP SHA-256 `c166c9a8a58f868070237bcd0e58fe16c250038ea83d093737e0527cf8f90d47`，本次 TF-A 自报 `v2.10.4(debug):569e16c-dirty`。已有 `minboot` 部署文件使用同一 helper，实际出现 `TIGER-CH4: Hello from UART0!`。两条回归均用 Ctrl+A 后按 x，宿主退出 0。见 `chapter6-runqemu.*.log`、`fip-info.log`、`minboot.*.log`。 |
+
+| 首轮书稿位置 | 需按实测修订 |
+|---|---|
+| §7.2～§7.4、§7.7 | 以固定 Poky 公共上游、版本限定 append 和同一锁定提交替换私有 fork、全零修订号与 `2024.04`。`PE=1` 来自配方；部署名 `u-boot-tiger-aarch64-2024.01-r0.bin` 与串口版本分别取有效变量和实测。保留 10 份上游配方原有补丁，随后应用 1 份板级补丁。使用已验证的 `u-boot`、`tiger-uboot-rom`、`qemu-helper-native` 目标记录 `virtual/bootloader` 的实际选择及构建。 |
+| §7.5～§7.6 | 以实际 defconfig、控制树、`tiger.env` 和初始环境文件说明 UART、拼接镜像和无持久介质的默认环境。本轮用最小提示命令作为默认 `bootcmd`，正式候选在部署目录交付 `u-boot-initial-env`，`UBOOT_ENV` 为空。`boot.scr`、`uEnv.txt`、持久环境及 NAND/UBI、Linux 留给后续用例。 |
+| §7.8～§7.9 与第 6 章回指 | 用已实测的 ROM→DDR 入口、控制 DTB、单核 `tiger`、命令行与退出方式替换旧稿示意。章首从第 6 章的 BL31 早期停驻接入本章的独立 U-Boot 验收。TF-A→BL33 实际移交仍属于后续链路。宿主复位使用 QEMU `system_reset`。 |
+
+- 终态。两个工程检出均干净，`meta-tiger` 候选和 U-Boot 开发提交留在本地。核对第 6 章 QEMU、TF-A 配方路径与 `tfa-image.bb` 相对发布基线无差异，读者 `build/conf/local.conf`、`build/conf/bblayers.conf` 与原 QEMU `devtool` 登记的 SHA-256 前后一致。书稿维持固定提交，公开取件版本待项目经理协调。原始证据位于 `tiger:/home/oops/workspace/build/t020-yocto.EZpUby`，归档 SHA-256 `6afc6157dba3d6fed815adbb68e1db9154b715baeee8b5418b6f1d31c3996292`。 [第 7 章 Yocto 原始证据](artifacts/work-records/t020-chapter7-yocto-raw-20261213.tar.gz)
+
+#### reviewer 的第 7 章首轮独立审校（2026-12-13）
+
+- 署名 `book-yocto / reviewer`，**冻结书稿结论为 revise**。正式工程的独立 U-Boot 命令行、宿主复位和同一 helper 的第 6 章回归均有原始证据，足以供作者重写。本稿的取件、配方和启动命令会妨碍读者照做，统一修订并复核后再交用户最终通读。正文责任人为 `writer`，公开配套交付待项目经理协调。
+- OPC 起点 `feature/book-yocto/t-020-chapter7-review@d94d6c9c0b41f110f742a8fa52c014ae3bb788b1`，目标基线 `0cb0e18227140226b6dde653837e3a3dc756785b` 为祖先。实核 `D:/book-yocto` 的 `main@1e9d98d4617f049470cc5fb6b22659588639f822` 中 `yocto/task08-7-集成U-Boot：让板子_会启动_.md`，blob `935b123cb07ba9e7846ff97f006d685fdde489f1`，文件 SHA-256 `b098940aeabba96d74e8f864e447c53e752ea0c1067b9a44d8344eb874156cb2`。SSH 只读实查 `tiger:/home/oops/workspace/meta-tiger` 为干净的 `feature/t-020-chapter7-review@9e42d7b34687707e7d29abd7b1607875004ca716`，`main` 和 `chapter6` 均为 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。相对基线只有五项新增，分别为 ROM 源码及配方、U-Boot 追加及板级补丁和启动脚本。
+- 通读同一冻结稿及四位成员意见。重算 QEMU 原始归档 SHA-256 为 `946eb92022c396be8e988443c608f84dddeb0acd54af09a1a1914153b925ef5a`，Yocto 原始归档为 `6afc6157dba3d6fed815adbb68e1db9154b715baeee8b5418b6f1d31c3996292`。下表的日志先按文件名定位到 Yocto 归档，引用探针时另注明 QEMU 归档。 [QEMU 原始归档](artifacts/work-records/t020-chapter7-qemu-raw-20261212.tar.gz) · [Yocto 原始归档](artifacts/work-records/t020-chapter7-yocto-raw-20261213.tar.gz)
+
+| 编号及严重度 | 位置、问题和影响 | 最小修订与复核条件 |
+|---|---|---|
+| **R7-001 · P1** 读者取件尚未闭环 | 章首 L9～15、§7.3.3 L244～263、§7.4 L270～284、L349～382 及 §7.9 L821～832。旧稿要求私有 fork、手工集成和读者自行打标签。现有正式候选为已核对的本地工程头。该候选的 U-Boot 配方仍用 DENX HTTPS 的 `master`，验证机直接下载曾超时，另一路 Git 全量取件出现中止或断流，后续用公开标签的提交与 Git tree `6ec664a399f8e91dbcbb3a4dd4757290485833ce` 对账源码归档，填入经 `fsck --strict` 核对的浅层 Git 下载缓存并补齐经配方 SHA-256 核对的 `pyelftools-0.30.tar.gz`，正式 fetch 退出 0。证据为 `devtool-modify*.log`、`public-release-tree.log`、`install-uboot-cache-and-build.sh`、`pyelftools-cache.sha256`、`complete-formal.log`。验证机的 Git 缓存经过重建，仅凭缓存路径或 `origin` 无法证明 DENX 公网首建成功。 | 按 D-018 先给从已发布 `chapter6` 接续、可实际取得的第 7 章工程引用及所需层与配置。发行时从干净检出取件并解引用，核对五项文件，说明并验证读者可取得的上游源码路径。若采用备用下载缓存，公开其可用来源及提交、树和依赖校验方法。实测空缓存的网络取件和无旧构建产物的首建各自应有记录，暂缺的证据明确标注。 |
+| **R7-002 · P1** 配方版本、源码与板级交付错误 | §7.2.3 L150～161、§7.3 L219～263、§7.4 L266～405、§7.7 L603～623、§7.9 L806～809。旧稿的 `2024.04`、全零 `SRCREV`、`tiger_aarch64_defconfig`、替换 `SRC_URI` 及 `u-boot_%.bbappend` 均与实物冲突。正式工程使用 Poky 的 `u-boot_2024.01.bb`，有效 `PE=1 PV=2024.01 PR=r0`、`SRCREV=866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e`。版本化 `u-boot_2024.01.bbappend` 以 `:tiger-aarch64` 设 `UBOOT_MACHINE=tiger_defconfig` 并追加板级补丁。`show-appends.log` 同时列出 meta-arm 的通配 append；具体影响按有效变量判断。原十个修复按 `verified-inputs/uboot-do-patch.log` 逐条应用，最后加板级补丁。 | 以固定上游、开发检出和正式 patch 的三者关系重写，移除虚构的换版本、CVE 去留预判和反向版本实验。展示真实追加文件、展开的 `FILE`、`PE/PV/PR`、`SRCREV/SRC_URI`、`UBOOT_MACHINE`、`S` 及正式补丁顺序。文件命名由 BitBake 变量解释，固件自报版本用串口实测。 |
+| **R7-003 · P2** 构建入口缺正式 QEMU 选择与缓存条件 | §7.3 L185～215、§7.7.4 L702～728、§7.8 L736～770。冻稿只反复进入 `build`，未处理第 4 章开发环境留下的 QEMU override。QEMU 探针归档说明旧 helper 能进入替身，但其机型缺 `fip=`。正式 `formal.conf` 通过一次性 `-R` 的 `BBMASK` 屏蔽 `/build/workspace/appends/qemu-system-native_8[.]2[.]7[.]bbappend$`。前后配置摘要及 `devtool status` 证明原 QEMU 登记仍在，U-Boot 工作区覆盖已解除。实际准备构建为 1613 项中 1464 项无需重跑，QEMU 本体编译及 helper sysroot 准备成功；正式组合为 1852 项中 1819 项无需重跑，`u-boot` 的 fetch、patch、configure、compile、deploy 成功，两命令均退出 0。 | 给出固定 Poky `77d1feb`、meta-arm `0a4b911`、`MACHINE=tiger-aarch64`、层与构建环境前置。对已有覆盖的读者提供等效的临时隔离并核对有效 QEMU 配方，对没有覆盖的读者给正常入口。引用 `initial-formal.cmd`、`complete-formal.cmd` 交代实测中的 `-R`、实际四个目标、已有下载和构建缓存。复核 U-Boot 无 `EXTERNALSRC`、QEMU 正式追加有效、同树 helper 支持 `fip=`。 |
+| **R7-004 · P2** 提供者和整镜验收判据失实 | §7.3.2 L236～242、§7.7 L498～728、§7.9 L811、L818。目录中搜到 edk2 不能证明该机型实际有两个候选。四条 machine 配置、2024.04 版本回退和 `EXTRA_IMAGEDEPENDS` 整镜论证均与固定工程或验证入口不符。现有机型文件相对 `chapter6` 未变。L560 误把 `??=` 解释为先设者生效，L577 误称 `PE=1` 为默认。整镜 dry-run 在缺 `virtual/kernel` 时无从证明 U-Boot 成功或剩余依赖完备。 | 用冻结工程的 `bitbake -R … -e virtual/bootloader` 对照 `uboot-metadata.log` 说明实际选中 OE-Core 的 `u-boot`，选择与构建部署分别取证。若展示竞争或版本回退，先取得固定机型下可重复的候选和退出码。删掉虚构的机型全文与整镜通过推断，以实际固件目标的正式构建、部署文件和串口作为验收。 |
+| **R7-005 · P1** 启动命令不能兑现入口约定 | §7.5 L407～417、§7.8 L730～795、§7.9 L812。旧命令把 U-Boot 本体交给 `-bios`，而该参数落在地址 0 的 1 MiB ROM，正式 U-Boot ELF 入口及预装地址为 DDR `0x48000000`。实际串口由同树 helper 运行 `scripts/run-tiger-uboot`，用 28 字节 `tiger-uboot-rom.bin` 复位后跳转，generic loader 预装 180,584 字节组合镜像并省略 `cpu-num`。QMP/GDB 记录两处均为 EL3h，并在执行前读回 ROM 和 DDR。机型只接受一核，`-smp 4` 被 QEMU 拒绝并退出 1。 | 按 `standalone-terminal.argv.log`、`standalone-reset.qemu-argv.log`、`runtime-verification.log` 给出同树 helper、两个部署文件和实测终端参数，保留 `=>`、`version`、`bdinfo` 及 Ctrl+A 再按 x 的退出 0。按 QMP `system_reset` 原记录说明回到 `PC=0`、两段读回再次匹配并再到提示符。明确宿主复位与客户机 `reset` 命令的覆盖区别，单核缘于机型限制。32 MiB 装载边界和 `-dtb` 拒绝属 QEMU 替身阶段证据。 |
+| **R7-006 · P2** 控制树、默认环境和介质脚本混写 | §7.5～§7.6 L409～492、§7.8 L734～758、L773～793、§7.9 L809～810、L816～819。正式 `u-boot.bin` 是 180,072 字节 `u-boot-nodtb.bin` 加 512 字节控制 DTB，构建验收已逐字节比对。本人在归档中核对 DTB 文件头、长度、PL011 兼容串和 `stdout-path`。实际配置 `CONFIG_OF_SEPARATE=y`、`CONFIG_ENV_IS_NOWHERE=y`、`CONFIG_BOOTDELAY=-1`，`UBOOT_ENV` 为空。各轮串口都可读到默认 `bootcmd=echo No boot media configured`。旧稿的倒计时、defconfig 内置环境宏和已部署 `boot.scr` 均与工程和日志冲突。 | 以板级 `tiger.env`、`tiger.dts`、实际展开的配置、串口和 `u-boot-initial-env` 重写。说明控制树用于本章 U-Boot，`run bootcmd` 实测仅打印提示。介质上的 `uEnv.txt`、`boot.scr` 与 A/B、NAND/UBI、内核加载留在对应的后续工程和验证中。 |
+| **R7-007 · P2** 第 6 章回指和正常世界移交边界错误 | 章首 L3～15、§7.1 L19～52、§7.8 L760、L795～799、§7.9 L805、L837～839。第 6 章已正式引入 FIP，由 `tfa-image` 为 `runqemu` 生成配置，raw BL1 经只读 FIP 装入 BL2 和 BL31，到早期停驻。第 7 章正式 helper 路径在 `standalone-terminal.argv.log` 和 `chapter6-runqemu.stderr.log` 完全相同，后者记录本次 `nographic` 实际带 `-nic none`，得到两项 FIP 目录和末行停驻标记。`tfa-vs-chapter6.log` 同时表明此次重建的固件摘要和自报字符串与发布产物有差别。独立 EL3h 启动没有执行 BL31→非安全 BL33。 | 用已发布第 6 章 §6.6～6.7 及本轮同 helper 的功能回归改写章首和小结，标清具体 argv 与产物来源。仅将 `TFA_UBOOT=1` 解释为配方依赖和构建参数。后续宣称真正移交前须有新增 FIP 条目、BL2 装载描述、BL31 运行时和非安全入口证据。 |
+| **R7-008 · P3** 体例和跨章接口回指需更新 | 全章 H2/H3/H4、人物直引号、输出内的占位和作者说明、§7.9 L821～837 的提交/标签与内部任务进入了读者主线。17 个 Bash 块通过 `bash -n`，执行依据仍取实际日志。第 8 章 L224、L458、L622～627、L743 回指旧反向实验、`boot.cmd`、机型与直接 `-bios`；第 9 章 L292～305 把旧脚本当作存储布局裁决的已交付依据；第 16 章 L54 回指旧节号。 | 按 A-004 v0.5 和 D-011/D-018 整理章、节、小节，给可读的绝对路径或已定义变量，输出按固定证据节选。章末保留已验收结果和下一章入口，项目管理步骤归任务记录。重组时保存受影响回指，由相应章节用实际配套重验，尤其保留第 9 章需要重新核对的存储布局依据。 |
+
+- **覆盖与终态。** 两份归档支持替身装载边界检查、正式 U-Boot 实物的独立启动和宿主复位，以及同一正式 helper 上的 TF-A 早期停驻与已有 minboot 串口回归。本人进行了固定版本和归档独立核对，未重跑 BitBake、QEMU 或 GDB。公开配套的取件、空下载与 sstate 的完整首建、客户机复位、TF-A 到正常世界 BL33 实际移交、PSCI/SMP、持久环境和 SPI NAND/UBI/Linux 启动均留待相应阶段。书稿和工程未改动。
+
+#### writer 的第 7 章统一修订与处理回复（2026-12-13）
+
+- 署名 `book-yocto / writer`。按用户确认的六节结构改写原文件，交付作者自查稿，待专业复核、独立复核和用户通读。OPC 起点 `feature/book-yocto/t-020-chapter7-review@d94d6c9c0b41f110f742a8fa52c014ae3bb788b1`，含项目经理已协调保留的审校意见与安排。本次只在 T-020 追加本回复。
+- 书稿 `D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`，分支 `feature/t-020-chapter7-review`，基线 `1e9d98d4617f049470cc5fb6b22659588639f822`，原 blob `935b123cb07ba9e7846ff97f006d685fdde489f1`。新稿为未暂存、未提交的工作树文件，`git hash-object` 计算的正文 blob 为 `52fcec26ac6663a0c860faf23270b343e1fa8920`，工作树 SHA-256（UTF-8、CRLF）为 `72dbc2443eec9f2840799f303daf7ed251899fc8ba98e1e10b6be12b684b4264`，转 LF 后 SHA-256 为 `0e562ae640c0cd9fa2d5354035530f3ca8c05580a7c3f264dfb21acae279cbc4`。复核请直接读该文件并先比对摘要，`HEAD` 仍为旧稿。
+- 通过 SSH 只读核对 `tiger:/home/oops/workspace/meta-tiger` 工作树干净，`feature/t-020-chapter7-review@9e42d7b34687707e7d29abd7b1607875004ca716`，树 `7dd1d2b57afa4f69238f04feb24195743586c57f`。`chapter6`、`main`、`github/main` 均指向 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。相对该基线只新增五个文件。重算 [QEMU 探针归档](artifacts/work-records/t020-chapter7-qemu-raw-20261212.tar.gz)和 [Yocto 正式归档](artifacts/work-records/t020-chapter7-yocto-raw-20261213.tar.gz)的 SHA-256，与两位工程成员记录一致。下表无特别说明的日志均出自后者。
+
+| 意见 | 新稿位置与处理 | 核对依据及剩余条件 |
+|---|---|---|
+| R7-001 | §7.1、§7.5.3 先核对 Poky、meta-arm、工程提交和文件树，再看相对 `chapter6` 的五项新增。公开 `chapter7` 尚未发布，检出明确限已有该提交的本地仓库。未取得配套可先读代码。 | `start.log`、`public-release-tree.log`、`install-uboot-cache-and-build.sh`、`pyelftools-cache.sha256`。实测以 `866ca972…` 的树 `6ec664a399f8e91dbcbb3a4dd4757290485833ce` 校验公开归档并补齐 Git 缓存，未证实 DENX 公网空缓存首建。发行时仍须核对公开取件、解引用、从干净检出及空下载和 sstate 起步的构建。若需备用来源，另交付可复现的取件和校验步骤。 |
+| R7-002 | §7.2～7.3、§7.5.2～7.5.5 沿 [OE-Core 主配方](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot_2024.01.bb)、[源码锁](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot-common.inc)、[构建部署](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot.inc)及[配置调用](https://raw.githubusercontent.com/yoctoproject/poky/77d1feb37e280733684ae8a9449fb031d5d7ff40/meta/recipes-bsp/u-boot/u-boot-configure.inc)讲解版本化追加和 `tiger_defconfig`。删除换源、虚构版本、修复时间线推断。 | `show-appends.log`、`uboot-metadata.log`、`verified-inputs/uboot-do-patch.log`。原十份修复后应用一份板级补丁。`artifact-verification.log` 记录正式源码与开发检出对应文件相同。配方版本、部署名、串口版本分开核对。 |
+| R7-003 | §7.5.1～7.5.4 在同一 `build` 初始化。正常入口使用空数组。可选 `-R` 文件用读者路径 `/home/oops/workspace/build/conf/chapter7-qemu.conf`，沿用 `formal.conf` 的原始 `BBMASK` 规则。检查两份配方的 `S`、`EXTERNALSRC`、QEMU 两份补丁和同树 helper 的 `fip=`。 | `initial-formal.cmd/log` 对应准备阶段，配方仍在开发中，记录头 `ccddb59`，1613 项中 1464 项无需重跑。`complete-formal.cmd/log` 对应 `9e42d7b` 的四目标组合构建，1852 项中 1819 项无需重跑。两次带 `-R` 且退出 0。无旧覆盖的直接调用、读者路径下的等效配置及新版筛选命令仍需按正文复跑。 |
+| R7-004 | §7.2、§7.5.2～7.5.4 分清 `virtual/bootloader` 的选择、实际构建与部署。去掉提供者竞争推断、反向版本实验、整镜干跑和旧机型配置。 | `uboot-metadata.log` 中的 `FILE`、`PN`、`PE/PV/PR`，正式日志中 U-Boot 的取件、补丁、配置、编译和部署成功行，以及部署链接。没有推断整镜依赖已齐。 |
+| R7-005、A7-002、Q7-001/002/004 | §7.4、§7.5.4～7.5.6 区分 QEMU 预装、28 字节 ROM、EL3h 两处入口和运行重定位。按同树 helper、两个镜像、脚本实参讲串口命令与退出。 | `standalone-terminal.argv.log`、`standalone-reset.qemu-argv.log`、`runtime-verification.log` 和两份串口记录。宿主 QMP 复位后重新到提示符，客户机 `reset` 未验证。单核上限由板型决定。32 MiB 边界和直接传 DTB 的拒绝取自 QEMU 探针归档，正文只讲脚本限值与实际镜像。 |
+| R7-006、A7-003、Q7-003 | §7.3、§7.5.4～7.5.5 说明控制树、PL011、内存映射、板级默认环境与 `UBOOT_ENV` 的区别。用 `cmp` 核对 180072 字节程序加 512 字节 DTB，并从 `bdinfo` 查运行时地址。 | `verified-inputs/uboot.config`、`verified-inputs/u-boot-initial-env`、`artifact-verification.log` 和串口实录。`run bootcmd` 只执行 `echo`。没有引入持久环境、介质脚本、A/B、NAND/UBI 或 Linux 加载。 |
+| R7-007、A7-001 | 章首、§7.4.2、§7.6 从上一章 BL31 早期停驻引出独立启动。BL33 的实际交接留到启动链阶段。 | `chapter6-runqemu.*.log`、`fip-info.log`、`tfa-vs-chapter6.log`。同一 helper 运行 `runqemu … nographic` 时有 `-nic none`，重建固件的版本串和摘要与第 6 章发布件有别，功能回归仍到早期停驻。未验证新增 BL33 包条目、BL2 装载、BL31 运行时与非安全入口、PSCI 或多核。 |
+| R7-008、作者自查 | 按六节重排，保留原章名，统一标题层级、中文引号、绝对路径及紧凑列表。移除内部编号、章末发布动作和无实物依据的示例。 | 第 8 章 L102、202～224、352～378、458、565～627、743 需重核配置、控制树、旧脚本和单核假设。第 9 章 L256、292～305 的卷名与分区依据不能再引用旧脚本。第 10 章 L212～255、319、394～415 需重核环境、BL33 和启动方式。第 16 章 L54 的旧 §7.7.3 可对照新 §7.5.2。附录 B L43～44、88、176～177 仍引用通配追加、脚本和换源。本轮未改这些文件。 |
+
+- 自查通过。回读原文件 885 行，H1/H2/H3 分别为 1/6/19，六节起始行依次为 13、86、151、368、566、871。核对标题、节号回指、55 个带语言标记的围栏及空行、80 列示意图、代码与原始输出。拆开的启动脚本重组后与工程一致，18 个 Bash 块及重组脚本均通过 Git Bash `bash -n`。核对两份归档、17 组配置或输出节选和终端启动实参，书稿 `git diff --check` 通过。作者未重新运行 BitBake、QEMU、GDB，未修改工程、运行环境和其他章节，未提交或推送。本回复不代替复核和定稿。
+
+#### yocto-engineer 的标准 runqemu 工程交付与复验（2026-12-13）
+
+- 署名 `book-yocto / yocto-engineer`。按“第 7 章改用标准 runqemu”执行，工程验证通过，交 writer 同步。OPC 起点 `feature/book-yocto/t-020-chapter7-review@d94d6c9c0b41f110f742a8fa52c014ae3bb788b1`。书稿仅核对第 7 章在途 blob `618d7b6e0572ef2f0178a03a1f77b948c69760aa`，未修改。
+- `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review` 从 `9e42d7b34687707e7d29abd7b1607875004ca716` 本地提交到 `437d95c80dcbde48bee4c9749cf14ec9cd80200a`，树 `99954217f322a33b01518dd03b10a66f67d102e6`。仅删除 `scripts/run-tiger-uboot`，新增 `recipes-core/images/u-boot-image.bb`（SHA-256 `07b5aeef4511d85f13af3d050b7bdec5d14cd9b8c5751a4afe4d2997a5dd1290`）。相对 `chapter6` 仍新增五项，见 `changes-vs-chapter6.log`。工程干净，`main`、`chapter6^{}` 和本地 `github/main` 均为 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。未推送、合入或打标签。
+- 在 `tiger` 的原 `/home/oops/workspace/build` 实测。Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`、meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`，BitBake 2.8.1、poky 5.0.20、`MACHINE=tiger-aarch64`。第 4 章 QEMU 工作区追加仍在，临时用 `conf/chapter7-qemu.conf` 的唯一一行 `BBMASK += "/build/workspace/appends/qemu-system-native_8[.]2[.]7[.]bbappend$"` 排除它。文件仅在目标路径空闲时临时链接，退出时核对同一文件后解除。无此覆盖时通常直接 `bitbake u-boot-image`，本机实测用了下列带 `-R` 的路径。执行前需具备上述临时文件及已登记的层。
+
+```bash
+source /home/oops/workspace/poky/oe-init-build-env /home/oops/workspace/build
+bitbake -R /home/oops/workspace/build/conf/chapter7-qemu.conf u-boot-image
+runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/u-boot-image-tiger-aarch64.qemuboot.conf nographic nonetwork
+```
+
+- 配方与依赖。按相同 `-R` 分别取 `-e virtual/bootloader`、`-e qemu-system-native` 和 `-e u-boot-image`。正式 U-Boot 为 OE-Core `1:2024.01-r0`、`SRCREV=866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e`、`tiger_defconfig`。QEMU 8.2.7 和 U-Boot 的 `S` 均在 `tmp/work`，没有生效的 `EXTERNALSRC`。新目标限定本机型，继承 `deploy qemuboot`。实跑 `-g u-boot-image` 退出 0，`graph/task-depends.dot` 确认 `tiger-uboot-rom:do_deploy`、`u-boot:do_deploy` 与 `qemu-helper-native:do_addto_recipe_sysroot`。无内核镜像、rootfs 或 TF-A 构建依赖。
+- 构建与边界。主目录新目标首次及再次均退出 0，分别尝试 1513 项、1491 项无需重跑和 1513 项、1511 项无需重跑。`do_check_firmware[nostamp]` 两次均检查部署的普通可读文件，ROM 28 字节、`u-boot.bin` 180584 字节。用独立临时文件调用配方检查函数，两者均拒绝缺失、空文件、超限一字节，接受一字节及各自上限 1 MiB、32 MiB，见 `boundaries.log`。校验发生在构建时，之后手动替换文件不触发该检查。部署摘要见 `final.log`，主目录新配置 SHA-256 `1ecedaddf6508a3d770df0ef6fc57b12524b039c410da71d2ef912e90b61303a`。
+- 单目标补充试验。在同一 TOPDIR 用第二个 `-R` 切换独立空 TMPDIR 并设 `BB_NO_NETWORK=1`。首次 `restore.conf` 遇到 uninative 5.1 下载缓存仅存完成标记，安装返回 127，回退后开始编译 LLVM 和 QEMU，主动中断该次补充命令，退出 1。保留 `restore-*.log`。另起 `reuse.conf`，核对已安装加载器的校验记录匹配 Poky 后复用 `UNINATIVE_STAGING_DIR = "/home/oops/workspace/build/tmp/sysroots"`。四个目标文件起初均不存在，离线命中本地 sstate 455/456，单建 `u-boot-image` 退出 0（1513 项中 1508 项无需重跑）。ROM、U-Boot、helper 均与主目录逐字节一致，启动配置仅 `uninative_loader` 相对路径不同，无 BL1/FIP。见 `reuse-*.log` 与 `final.log`。未清理缓存和两处临时输出。
+- 运行。标准 Poky `runqemu` 选择 `/home/oops/workspace/build/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64`（SHA-256 `df780dde0c780b400e1706cea2e749f472ea71f7c491def209ce162c08be0129`）。`QB_DEFAULT_BIOS` 使 `-bios` 指向 `tiger-uboot-rom.bin`。由 `QB_OPT_APPEND` 的 `-device loader,file=@DEPLOY_DIR_IMAGE@/u-boot.bin,addr=0x48000000,force-raw=on` 预装 DDR，实参已展开部署路径，无 `cpu-num`，单核、1024 MiB、`-nic none`，无 `-kernel` 或 rootfs。原文见 `standalone.qemu-argv.json`、`standalone.stderr.log` 和 `standalone.serial.log`。
+- 串口进入 `=>`，`version` 返回 `U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)`，`bdinfo` 的 DRAM 起点和长度均为 `0x40000000`，重定位地址 `0x7ffbd000`，控制树地址 `0x7fb9dbe0`、大小 `0x200`。`printenv bootcmd` 返回 `bootcmd=echo No boot media configured`，`run bootcmd` 打印 `No boot media configured` 后回到提示符。另加 `qmp=unix:…` 执行宿主 `stop`、`system_reset`、`info registers`，确认 PC 为 0、EL3h，`cont` 后重新进入提示符并重复四条命令，见 `reset.qmp.log` 与 `reset.serial.log`。
+- 第 6 章回归。相同 `-R` 构建 `tfa-image` 退出 0，1382 项均无需重跑。`runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tfa-image-tiger-aarch64.qemuboot.conf nographic nonetwork` 仍用同一 helper，BL1 与 FIP 独立，串口出现 `TIGER BL31: handoff 0x40106180, entry 0x40400000; stopping before runtime services`。三次运行均用 Ctrl+A 再按 x 退出 0。未验证客户机复位、TF-A 到 BL33 移交、介质启动、公开取件或空下载与空 sstate 首建。
+- [本轮原始证据](artifacts/work-records/t020-chapter7-runqemu-raw-20261213.tar.gz) SHA-256 `d3d9b69323f9eccfe172360165c5dc702e17a12aaed4d2686fe3013ed5de1a9f`，与 `tiger:/home/oops/workspace/build/t020-runqemu.81Oae2/` 下同名包一致。含实际命令、有效变量摘录、构建日志、任务图、两章配置、实参、串口、复位和退出记录。`final.log` 确认原 `local.conf`、`bblayers.conf`、QEMU 工作区追加、两章既有固件、原 helper 和第 6 章配置摘要均未变。请 writer 同步工程版本、文件树、配方、单目标构建和标准启动入口；旧脚本实测只作为历史依据。OPC 保留未提交，待项目经理核对。
+
+#### writer 的标准 runqemu 同步回复（2026-12-13）
+
+- `book-yocto / writer` 已按用户通读意见更新 `D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`。工作树 blob 从 `618d7b6e0572ef2f0178a03a1f77b948c69760aa` 更新为 `6e3ea3fe57756dbd75b783ea1c287db4f7fc7306`，文件 SHA-256（CRLF）为 `e8ea498e7e4b51d98a3e6b1526c6fc8b9fef9c3fd70924d1b2901fd985ea8170`。原分支未提交，复核请读工作树。
+- §7.1.1 只换短提交，§7.1.2、§7.2～7.4 和小结同步五项文件与启动方式。只读核对工程 `437d95c80dcbde48bee4c9749cf14ec9cd80200a`，§7.4.4 四段代码与 `u-boot-image.bb` 原文一致。§7.5 给出单目标构建和标准 `runqemu`。原 R7-003～006 回复涉及的旧启动脚本、四目标统计和调试读回只适用于原版本。
+- 已核对[新归档](artifacts/work-records/t020-chapter7-runqemu-raw-20261213.tar.gz)的变量、任务图、容量检查、配置、实参、串口、QMP 复位与退出。普通入口为 `bitbake u-boot-image`，本机实测带 `-R` 屏蔽旧追加，原构建目录 1513 项中 1491 项无需重跑。控制 DTB 拼接沿用上轮 `cmp` 证据，`final.log` 确认两份固件摘要未变。未加 `-R` 的直接构建、公开取件、空缓存首建及 BL33 交接仍待验证。
+- 回读 735 行，六节顺序与标题不变，41 个围栏、9 个 Bash 块的 `bash -n`、配方内 Python 片段语法和 `git diff --check` 均通过。正文未检出旧脚本、旧提交、手工指定 QEMU 路径或旧构建统计。作者未重跑工程实验。
+
+#### yocto-engineer 的 D-023 实际 BL33 交接与工程复验（2026-12-13）
+
+- 署名 `book-yocto / yocto-engineer`。按用户确认的 D-023 及项目经理“第 7 章承接第 6 章的 BL33 交接”实施，工程主线通过。OPC 起点 `feature/book-yocto/t-020-chapter7-review@d94d6c9c0b41f110f742a8fa52c014ae3bb788b1`，书稿工作树第 7 章 blob `87131c7d0515efb1c388a94049a1b64d9777a5ab` 是交接时的旧路线输入，未改正文和 `debug.log`。原独立验证保留历史用途。
+- `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review` 从 `437d95c80dcbde48bee4c9749cf14ec9cd80200a` 本地提交至 **`0263eb2bce797aadda88712dfe9253a00aa033b2`**，树 `3145a5849074f9d7333257faf0dbc74315386399`。删除独立 ROM 汇编、配方和 `u-boot-image.bb`。相对 `chapter6` 的五处变化见 `commit.log`。保留原四份 TF-A 补丁与 U-Boot 第一份板级补丁，分别追加 `0005-plat-tiger-boot-bl33.patch`、`0002-arm-tiger-reserve-tfa-memory.patch` 并更新两份机型追加。原 `recipes-core/images/tfa-image.bb`、QEMU 和机型均未改动。第一份 U-Boot 补丁保留历史文件名中的 `standalone`。
+- 隔离开发目录为 `tiger:/home/oops/workspace/build/t020-bl33-1213/`（下称 E）。从持久源码已提交版本导出完整源码，E 下仅将涉及的板级文件纳入辅助 Git 记录。`tfa/` 基于 `7764393687c60ef486af3b53dd4a370e77f66076`，`plat/tiger` 起点与原正式应用四补丁的树相同，增量 `786928f… → faafbdb… → 467b12b4b31c113734128906991bca69fb46fcf0` 合并导出第五份补丁。`uboot/` 基于 `9b3865d1ef1efe1b993537d6178126bae32a58f7`，增量 `41a7f6a… → c1cb02bc8b2149c62bc2aff53612c0396deb9c8a`。正式配方重放后逐文件比对通过。原 TF-A 工作树 `plat/tiger/include/plat_def.h` 两处注释删除按文件及差异摘要核对未动。两棵持久源码均未提交。本轮未给 TF-A、U-Boot 启用开发态覆盖。
+- 平台实现。BL1/BL2 只接受三种指定 UUID 各一次及结束项，检查非空、区间不重叠、镜像上限、FIP 窗口、结束偏移和尾字节读回。BL2 在原 MMU 布局上加 `MT_NS` 可写区 `[0x48000000,0x4a000000)`，按 BL31、BL33 描述符装载，传递双节点参数链。BL31 检查 BL2 参数范围与对齐、类型、版本、长度、镜像及入口、目标状态和链尾，在常驻区复制 BL33 入口信息，开启 EL3 MMU，走 TF-A 标准运行时和非安全上下文退出。单核平台的 PSCI 操作表无电源操作回调，未引入 GIC 或多核模型。
+
+##### 构建与入口
+
+- Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`，BitBake 2.8.1，poky 5.0.20，`MACHINE=tiger-aarch64`。TF-A 2.10.4 的 `SRCREV_tfa=569e16caad976a0684147da1ecc6333fd9b7f813`，U-Boot 2024.01 的 `SRCREV=866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e`、`tiger_defconfig`。见 `*.vars` 及 `graph/task-depends.dot`。机型设置 `TFA_UBOOT=1`，meta-arm 实际引入 `trusted-firmware-a:do_compile → u-boot:do_deploy`，传入 `PLAT=tiger DEBUG=1 BL33=/home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/u-boot.bin`。单目标依赖还包括 TF-A 部署和 `qemu-helper-native:do_addto_recipe_sysroot`。
+- 主目录仍有第 4 章 QEMU 覆盖，沿用临时文件 `/home/oops/workspace/build/conf/chapter7-qemu.conf`，内容仅 `BBMASK += "/build/workspace/appends/qemu-system-native_8[.]2[.]7[.]bbappend$"`。仅在文件名空闲时临时链接，结束后已解除。无此覆盖时普通入口是 `bitbake tfa-image`，此处保留本机实测的 `-R` 命令。
+
+```bash
+source /home/oops/workspace/poky/oe-init-build-env /home/oops/workspace/build
+bitbake -R /home/oops/workspace/build/conf/chapter7-qemu.conf tfa-image
+runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tfa-image-tiger-aarch64.qemuboot.conf nographic nonetwork
+```
+
+- `ub1.log` 的 U-Boot 先行构建 1082 项中 1059 项无需重跑。TF-A 首次链接因固定版本未定义 `IS_ALIGNED` 失败，退出 1（`tf1.log`、`tf1-compile.log`）。改为 C 取余检查后 `tf2b.log` 构建并启动成功。加入 FIP 总长检查并移除独立路径后 `candidate.log` 为 1515 项中 1498 项无需重跑，正式编译部署成功。提交后 `final.log` 同一单目标 1515 项均无需重跑，以上成功命令退出 0。使用已有下载和 sstate。
+
+##### 同一次启动、装载与交接
+
+- 见 `artifacts.log`、`toc.log` 和 `normal.argv.json`。标准入口用同树 `tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64` 8.2.7，实参有 `-bios …/bl1-tiger.bin`、`-machine fip=…/fip-tiger.bin`、`-machine tiger -accel tcg -cpu cortex-a53 -smp 1 -m 1024`，无 loader、内核、外部 DTB 或 rootfs。BL1 为 24069 字节，SHA-256 `912af1d3a5e8fa479a65fd2eb4356ceb325831cbb8417807641644d60ec7c741`。FIP 为 230538 字节，SHA-256 `80efc0f429c2bcb6fc7578d15279227f9e8c0a327846d17510767b8246410cbf`。配方源树的 `tools/fiptool/fiptool info` 和 `unpack` 后三个条目分别与部署件 `cmp` 一致，结束偏移 `0x3848a` 正好是文件长度。
+
+| 条目 | FIP 偏移 | 字节 | 入口及实际状态 |
+|---|---|---:|---|
+| BL2 `tb-fw` | `0xb0` | 20993 | `0x40100000`，安全 EL1h |
+| BL31 `soc-fw` | `0x52b1` | 28785 | `0x40400000`，EL3h |
+| BL33 `nt-fw` | `0xc322` | 180584 | `0x48000000`，非安全 EL2h |
+
+- `u-boot-nodtb.bin` 的 180072 字节加 `u-boot.dtb` 的 512 字节与 `u-boot.bin`、解包的 `nt-fw.bin` 和首指令前的 DDR 内容完全相同，SHA-256 `871f21ccd8cee8ecc9778e09e09e5b230f5c3168e3dd996bebfeedffa4c17f44`。原样复用第 6 章启动配置，摘要 `8ffedd565251babf5047787d92b2ec7db7c4a28465f419516769172f95bedf01`。
+- `normal.serial.log` 为未附调试器的一次连续串口。BL1 进入 EL3，经只读 `0x0a000000` FIP 取 BL2。BL2 在 EL1 依次读入 BL31、BL33，经 BL1 进入 BL31。BL31 初始化运行时并准备向正常世界退出，目标 `0x48000000`、SPSR `0x3c9`。随后直接出现 U-Boot 提示符，阶段间无复位。TF-A 保留 Cortex-A53 勘误 835769、843419、855873、1530924 的原有警告。串口 `version` 返回 `U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)`，`bdinfo` 见下项，`printenv bootcmd` 返回 `bootcmd=echo No boot media configured`，`run bootcmd` 打印 `No boot media configured` 后回到 `=>`，Ctrl+A 再按 x 退出 0。
+- 另一次连续启动只附加 `qemuparams=-S -gdb unix:…`，见 `bl2.gdb.cmd/log`、`bl2.serial.log`、`bl2-readback.sha256`、`readback.sha256`。上电 PC=0、CPSR=`0x400003cd`，BL33 目标区全零。BL2 入口 CPSR=`0x3c5`。两次在 BL2 装载后回调 `0x401020d0` 断下，`SCTLR=0x8100f`。当 x0=3 时该区仍全零，当 x0=5 时已完整匹配 U-Boot。BL31 入口 CPSR=`0x3cd`、x0=`0x40106240`，BL33 字节保持一致。到达 U-Boot 首指令时 CPSR=`0x3c9`、`SCR_EL3=0x731`（NS 位为 1）、`SCTLR_EL3=0x30cd183f`，确认实际非安全 EL2h。所有阶段的镜像与 FIP 窗口均完成读回比对。
+- `input-manifest.log`、链接 map 和 `bdinfo` 一致。BL31 含栈、BSS、页表的区间为 `[0x40400000,0x40411000)`。U-Boot 的控制树、RAM 基址和 MMU 映射排除 DDR 低 16 MiB，可用区为 `[0x41000000,0x80000000)`，显示 **1008 MiB**。初始栈从 `0x48000000` 向下，`board_init_f` 实测 SP=`0x47ffde70`。镜像向上至 `0x4802c168`，重定位地址 `0x7ffbd000`，控制树 `0x7fb9dbe0`，重定位后栈顶 `0x7fb9dbd0`，均与 BL31 常驻区分离。软件保留范围不能证明硬件安全隔离。
+
+##### 反例与回归
+
+- 沿用主目录 helper 直接指向独立 FIP 副本。缺 BL33、重复 UUID、零长、偏移重叠、越过窗口均在 BL1 报 `invalid FIP at 0xa000000`。截去最后一字节报 `FIP read aborted at 0xa038489 (ESR_EL3=0x96000010)`，首次截行保留，完整行见 `short2.serial.log`。均未到 BL2，Ctrl+A、x 的宿主退出码 0 仅表示正常退出模拟器。见 `negative.log`、`toc.log` 和各自的 `*.serial.log`。另用临时文件逐项调用配方内的长度判断，0、16777217 字节拒绝，1、230538、16777216 字节接受，见 `size.log`，此项只验证长度。
+- 第 6 章回归。原 `build-t019-integrated` 已不在 tiger。先用本轮开始时保存的 BL1、FIP、原配置副本和主目录同一 helper，确认 `TIGER BL31: handoff 0x40106180, entry 0x40400000; stopping before runtime services`（`snapshot.serial.log`）。另将 `chapter6^{}=75875ec9c4c9cbfc49f56f5e831e543aa27a479f` 导出到 E 下 `ch6/meta-tiger`，在 `base6` 离线复建。复用既有下载、sstate 及已核实的 uninative 加载器，未登记 devtool workspace，`TFA_UBOOT=0`。BL1、BL2、BL31、FIP 均与开工前主目录快照一致，两项 FIP 为 49634 字节，SHA-256 `c166c9a8a58f868070237bcd0e58fe16c250038ea83d093737e0527cf8f90d47`。本次验证第 6 章标签与启动行为，未声称与过往 `a58b5f59…` 发布二进制字节一致。隔离构建 1382 项中 1351 项无需重跑，同目录 QEMU helper 也复现早期停驻并退出 0（`base6-retest.serial.log`）。
+- 另在 E 下 `reader` 以主目录配置副本去掉工作区层，沿用上述离线下载、sstate 及宿主加载器配置。先执行 `bitbake --setscene-only tfa-image` 和干跑检查，等第 6 章隔离构建完成后复用 QEMU 缓存，实跑不带 `-R` 的 `bitbake tfa-image`，1515 项中 1489 项无需重跑，退出 0。BL1、BL2、BL31、FIP 和 U-Boot 与主目录逐字节相同。标准 `runqemu` 在该目录自己的 helper 上再次到达 U-Boot 并完成四条命令。
+- 两个新目录首次启动均超过取证程序 5 秒的进程发现时限。第 6 章超时遗留的 QEMU 已按确切父子 PID 和 argv 单独退出（`orphan-check.log`）。延长取证等待后两组均通过。缓存恢复可能只准备了 helper，缺少启动配置中 `tfa-image` 自身的 `recipe-sysroot-native` 时，固定版 `runqemu` 尝试 `bitbake -e None`，提示 `Nothing PROVIDES 'None'` 后通过 `virtual/kernel` 回取环境，实际没有传入内核。主目录未出现此提示。隔离 reader 单独执行 `bitbake -c prepare_recipe_sysroot tfa-image` 后复测，提示消失且串口退出 0。见 `reader-retest.stderr.log`、`reader-helper.log`、`reader-ready.stderr.log` 与 `reader-ready.serial.log`。
+- [原始证据](artifacts/work-records/t020-chapter7-bl33-raw-20261213.tar.gz) 与 E 下同名归档 SHA-256 均为 `49ba7d73079394d4278db7d118e1033080f4e9fd45197f3a575e071fb2ad3a87`。主要入口为 `commit.log`、`final.cmd/log`、`artifacts.log`、`normal.cmd`、`normal.argv.json`、`normal.serial.log`、`bl2.gdb.cmd/log` 和 `end.log`。源文件与追加文件通过空白检查，外层 Git 将补丁上下文前缀空格及邮件格式尾部分隔符标为警告，原始提示见 `patch-context.log`。未改动无关源码、配置或缓存策略，主部署目录已无原独立 ROM 和专用启动配置。保留 E 下的隔离输出、源码与取证文件。
+- 工程工作树干净，`main`、`chapter6^{}`、本地 `github/main` 均仍为 `75875ec…`。未合并、发布或打标签。OPC 仅追加本节与证据，未提交。未验证公网冷取件、空 sstate 首建、硬件安全隔离、PSCI 电源操作、GIC、SMP、存储或 Linux。请 writer 同步工程版本与文件树，移除本章独立 ROM、预装和阶段间复位的描述，用正式串口、FIP 目录、非安全入口与 1008 MiB 可用 RAM 重写对应示例。
+
+#### writer 的 D-023 正文同步与自查（2026-12-13）
+
+- 署名 `book-yocto / writer`。按用户通读意见和 D-023 修订 `D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`。书稿 `feature/t-020-chapter7-review@1e9d98d4617f049470cc5fb6b22659588639f822`，工作树正文 blob 从 `87131c7d0515efb1c388a94049a1b64d9777a5ab` 更新为 `e8e6c9cf2b7c8d2109b5e432987c1d64b5352c79`，CRLF 文件 SHA-256 `c531145f8a45e7c213943fc6b2b52172e6ecc9f256d08e821a42f0499bed534d`。已保存，未提交，待复核。
+- R7-001～004。只读核对 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review@0263eb2bce797aadda88712dfe9253a00aa033b2`、`chapter6` 与 `main` 的 `75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。§7.1.1 沿用三条查询，仅更新本地短提交。§7.1.2～7.2 核对四新增一修改、两份 U-Boot 补丁、TF-A 第五份补丁和整包长度检查。§7.5.1～7.5.3 直接查询三份实际配方，按 `*.cmd/vars` 和 `graph/task-depends.dot` 解释依赖。普通命令统计仅取自 `reader-build.log`（无开发覆盖，已有下载、离线共享状态及事先缓存恢复，1515 项中 1489 项无需重跑）。主目录保留第 4 章覆盖，实际按 `final.cmd` 带 `-R`，`reader-helper.log` 核对五份产物一致。缺配方 sysroot 后的处理只对应 `reader-retest.stderr.log`、`reader-prepare.cmd` 和 `reader-ready.stderr.log`。
+- R7-005～007、A7-001～003、Q7-001～004。章首、§7.3～7.6 已按实际 BL33 交接改写。上电从地址 0 进入 BL1，BL2 装入两份镜像并通过 SMC 交回 BL1，BL1 进入 BL31，BL31 准备非安全上下文，经 `ERET` 进入 BL33。无额外复位。按 [BL33 归档](artifacts/work-records/t020-chapter7-bl33-raw-20261213.tar.gz)（已核 SHA-256 `49ba7d73079394d4278db7d118e1033080f4e9fd45197f3a575e071fb2ad3a87`）的 `artifacts.log`、`toc.log`、`normal.argv.json` 对照实际源码树 `fiptool`、三项 FIP、控制 DTB 与启动实参。§7.5 的 53 行串口摘录依序匹配 `normal.serial.log`，§7.4.1 的两行同源。另以 `bl2.gdb.cmd/log`、两份读回摘要和 `input-manifest.log` 核对装载前后字节、非安全 EL2h、初始栈与重定位。`base6-retest.serial.log` 仍到早期停驻。历史独立启动和复位验证不再作为本章证据。
+- R7-008。回读确认 880 行，H1/H2/H3 分别 1/6/20 个，20 处不同章节引用有对应标题。52 个围栏块配对，10 个 Bash 块逐块及串联 `bash -n` 通过，23 段代码与固定工程配方、补丁及其依次应用的结果匹配。等宽图逐行 77 列，旧入口和旧统计无残留，书稿 `git diff --check` 通过。第 8、9、10、16 章和附录 B 的旧回指仍留相应章节核验，第 10 章另需区分本章已完成的交接和存储介质上的启动。本轮只读核对既有实测，未重跑构建或 QEMU，未验证公开 `chapter7`、空缓存首建、硬件隔离、存储或 Linux。其他章节、工程和 `debug.log` 未改动。
+
+#### writer 的 D-023 通读修订回复（2026-12-13）
+
+- 署名 `book-yocto / writer`。第 7 章工作树稿由 `e8e6c9c` 更新为 blob `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`。章首承接第 6 章停驻处，§7.3.4 改为相关配置节选，§7.4.1、§7.4.4 聚焦 BL31 通过 `ERET` 进入 U-Boot，§7.5.5 精简说明。已通查并移除复位话题。
+- 六节及所有 Bash 命令保留，52 个围栏块、77 列等宽图、10 个 Bash 块语法和 `git diff --check` 通过。§7.4.1 与 §7.5 的摘录均已对照 `normal.serial.log`。未重测、未提交，待复核。
+
 ## 记录样式（不是真实任务）
 
 ```text

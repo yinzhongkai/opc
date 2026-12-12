@@ -99,6 +99,12 @@
 - 上一工程版本 `feature/t-019-chapter6-tfa@e3625901c1ebeba233aa946a589b3fd8508eb259` 同步了 QEMU 只读 FIP 补丁的代码格式。重应用所得 `hw/arm/tiger.c` 与持久源码逐字节一致。 [T-019 源码与补丁核对](../TASKS.md) · [上一版远端工程](https://github.com/yinzhongkai/meta-tiger/tree/e3625901c1ebeba233aa946a589b3fd8508eb259)
 - 上一轮构建、读者路径和模型用例各有固定版本及独立归档。R6-001～004 的复核见 T-019 署名记录。 [系统实测](work-records/t019-chapter6-tfa-system-20261201.md) · [同构建目录的读者流程](work-records/t019-chapter6-a6-001-reader-20261201.md) · [QEMU 介质及回归原始归档](work-records/t019-chapter6-qemu-fip-raw-20261201.tar.gz)
 
+## 第 7 章书稿与配套工程
+
+- 2026-12-16 修订稿位于 `D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`，书稿分支 `feature/t-020-chapter7-review@827a8de6287e1c34999200dc94d4853b69a2844f`，正文 blob 为 `603a9e244f486acb12bd24eb2fb57cf6bde7948b`。[用户审校已确认](../DECISIONS.md#d-025第-7-章用户审校确认)，待专业复核。见 [T-020](../TASKS.md#t-020第-7-章集成-u-boot配套工程实测与审校) 和 [D-023](../DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot)。
+- 配套工程为 `tiger:/home/oops/workspace/meta-tiger` 本地 `feature/t-020-chapter7-review@98b2bb65fc02027d4d7b72e1300460a817d5a8ff`。沿用第 6 章的 BL1 启动入口、只读 FIP 和标准 `runqemu`。BL2 装入 BL31 和 BL33，BL31 交给 U-Boot，串口到达 `=>`。含缓存的普通构建和保留第 4 章开发覆盖时的构建均通过。公开取件和空缓存首建尚未验证。[启动、调试及第 6 章回归记录](work-records/t020-chapter7-bl33-raw-20261213.tar.gz)
+- 2026-12-15 已在 `tiger:/home/oops/workspace/sources/u-boot`（`devtool@9b3865d` 加工作树修改）和配套补丁中改用 `ARCH_TIGER`，板名保留 `tiger`。重新构建后 U-Boot、BL1 和 FIP 摘要不变。见[补丁、配置、构建及串口记录](work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz)。
+
 ## 正文元信息样式（不是真实成果）
 
 ```text
