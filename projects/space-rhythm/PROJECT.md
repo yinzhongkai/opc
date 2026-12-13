@@ -2,8 +2,14 @@
 
 项目 ID：`space-rhythm`
 
-- 框架基线：`v0.0.4`（提交 `464ca52aafc6c73ff780a7120acd3bf63c9d31dd`）。采用独立多仓库及 SSH 工作区声明、新增共享角色/技能和快进合并流程；后续 feature/bugfix 使用 `--ff-only`，框架发布保留 `--no-ff`，项目框架升级继续使用 rebase。TEAM 版本 3、WORKSPACE 版本 1 及底层 `knowledge` 字段不变。
-- 最近升级：2026-10-12，依据本会话用户“先同步下最新代码，然后将项目升级到v0.0.4框架”的授权，同步 OPC 远程引用并将两条项目独有提交 rebase 到正式 `v0.0.4` 标签之上，没有新增升级 merge commit，也没有活动项目开发分支需要迁移。升级前项目头为 `44b0c73524d394be44e40dd18dec973f00d016ad`，恢复标签为 `archive/space-rhythm-before-v0.0.4-20261012`；重放后项目目录树、既有忽略规则及工作区声明与升级前一致，结构校验和全部 60 项框架测试通过。产品 checkout 精确匹配 `58144c029091d8390e6e9616233c522c7423ec0e`，本次不推进产品版本。已有成员会话保持原身份，后续工作前按会话协议刷新新版规则。
+- 当前框架基线为 `v0.0.7`，发布提交为 `91d084606f710740ed21ab5dcfec89f33fa8c4a6`。项目使用 TEAM 版本 3 和 WORKSPACE 版本 1。
+- 2026-12-13，按用户要求将 `project/space-rhythm` 从 `v0.0.4` rebase 到 `v0.0.7`。升级前本地和远程项目头均为 `930a561ba440a2e02ed3e90f7ca551208133c56a`，本地恢复标签为 `archive/space-rhythm-before-v0.0.7-20261213`。逐一核对了 6 个项目提交的补丁、项目目录树和忽略规则，均与升级前一致。
+- 升级时本地 `feature/space-rhythm/t-045-manual-reproduction` 与原项目头一致，T-045 仍在进行。产品仓库 `main` 的提交为 `58144c029091d8390e6e9616233c522c7423ec0e`，与 [WORKSPACE.yaml](WORKSPACE.yaml) 一致。
+
+## 框架升级历史
+
+- 历史框架基线：`v0.0.4`（提交 `464ca52aafc6c73ff780a7120acd3bf63c9d31dd`）。采用独立多仓库及 SSH 工作区声明、新增共享角色/技能和快进合并流程；后续 feature/bugfix 使用 `--ff-only`，框架发布保留 `--no-ff`，项目框架升级继续使用 rebase。TEAM 版本 3、WORKSPACE 版本 1 及底层 `knowledge` 字段不变。
+- 升级记录：2026-10-12，依据本会话用户“先同步下最新代码，然后将项目升级到v0.0.4框架”的授权，同步 OPC 远程引用并将两条项目独有提交 rebase 到正式 `v0.0.4` 标签之上，没有新增升级 merge commit，也没有活动项目开发分支需要迁移。升级前项目头为 `44b0c73524d394be44e40dd18dec973f00d016ad`，恢复标签为 `archive/space-rhythm-before-v0.0.4-20261012`；重放后项目目录树、既有忽略规则及工作区声明与升级前一致，结构校验和全部 60 项框架测试通过。产品 checkout 精确匹配 `58144c029091d8390e6e9616233c522c7423ec0e`，本次不推进产品版本。已有成员会话保持原身份，后续工作前按会话协议刷新新版规则。
 - 历史框架基线：2026-10-08 将项目提交 rebase 到重新发布的 `v0.0.3`（提交 `6f79b98e219e0bbf8f7de45dd35ec54c2a6f1f07`）正式标签之上，采用角色/技能术语、项目历史工作流、会话消息边界和项目升级 rebase 规则。此前 `v0.0.2` 升级、工程角色与技能回灌及归档记录继续有效。
 - 分支迁移：2026-09-28 从原 `master`/`space-rhythm` 历史收敛为 `project/space-rhythm` 的干净项目基线；迁移前完整历史由 `archive/2026-09-28/master-with-strategy` 和 `archive/2026-09-28/space-rhythm` 保存。
 
