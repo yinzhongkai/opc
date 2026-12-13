@@ -6,6 +6,15 @@
 - 2026-12-13，按用户要求将 `project/space-rhythm` 从 `v0.0.4` rebase 到 `v0.0.7`。升级前本地和远程项目头均为 `930a561ba440a2e02ed3e90f7ca551208133c56a`，本地恢复标签为 `archive/space-rhythm-before-v0.0.7-20261213`。逐一核对了 6 个项目提交的补丁、项目目录树和忽略规则，均与升级前一致。
 - 升级时本地 `feature/space-rhythm/t-045-manual-reproduction` 与原项目头一致，T-045 仍在进行。产品仓库 `main` 的提交为 `58144c029091d8390e6e9616233c522c7423ec0e`，与 [WORKSPACE.yaml](WORKSPACE.yaml) 一致。
 
+## 提前采用的代码规范
+
+2026-12-13，按用户要求从 `opc-v0.0.8-dev` 引入两项[软件工程](../../knowledge/software-engineering.md)默认规范，供项目成员在现有约定未覆盖的地方使用。正式框架基线为 `v0.0.7`。
+
+- C++ 和 CMake 源提交为 `c1adda6e3b44a7090af3e7199217568e5bf7918d`，项目提交为 `692a322`。
+- HTML、CSS 和 JavaScript 源提交为 `d52ff5849628f32743b9ce50e50dab30917a0c1e`，项目提交为 `4cfb39d`。
+
+默认规则可能与现有模块的命名或缩进惯例冲突，优先遵循项目已确认的规范、仓库格式化配置和模块既有风格。两项补丁均与源提交等价，框架校验和 60 项测试通过。升级到包含这些补丁的正式版本时，按补丁等价性去重。
+
 ## 框架升级历史
 
 - 历史框架基线：`v0.0.4`（提交 `464ca52aafc6c73ff780a7120acd3bf63c9d31dd`）。采用独立多仓库及 SSH 工作区声明、新增共享角色/技能和快进合并流程；后续 feature/bugfix 使用 `--ff-only`，框架发布保留 `--no-ff`，项目框架升级继续使用 rebase。TEAM 版本 3、WORKSPACE 版本 1 及底层 `knowledge` 字段不变。
