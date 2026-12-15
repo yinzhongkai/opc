@@ -105,6 +105,16 @@
 - 配套工程为 `tiger:/home/oops/workspace/meta-tiger` 本地 `feature/t-020-chapter7-review@98b2bb65fc02027d4d7b72e1300460a817d5a8ff`。沿用第 6 章的 BL1 启动入口、只读 FIP 和标准 `runqemu`。BL2 装入 BL31 和 BL33，BL31 交给 U-Boot，串口到达 `=>`。含缓存的普通构建和保留第 4 章开发覆盖时的构建均通过。公开取件和空缓存首建尚未验证。[启动、调试及第 6 章回归记录](work-records/t020-chapter7-bl33-raw-20261213.tar.gz)
 - 2026-12-15 已在 `tiger:/home/oops/workspace/sources/u-boot`（`devtool@9b3865d` 加工作树修改）和配套补丁中改用 `ARCH_TIGER`，板名保留 `tiger`。重新构建后 U-Boot、BL1 和 FIP 摘要不变。见[补丁、配置、构建及串口记录](work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz)。
 
+## 第 8 章书稿与内核实验
+
+- 2026-12-15 通读稿位于 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`，2026-12-16 提交到 `feature/t-020-chapter7-review@beab19cf7c19823e1c0500893898ff6cf37c0df0`，正文 blob `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`。见 [T-021](../TASKS.md#t-021第-8-章集成-linux-kernel通读稿) 和 [D-024](../DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66)。
+- 当前工程位于 `tiger:/home/oops/workspace/meta-tiger`，已提交到 `feature/t-020-chapter7-review@0f5efb626c05abcbc5c2026db223ab5936d7fdd3`。独立配方 `recipes-kernel/linux/linux-tiger_6.6.bb` 使用官方 Linux 6.6，四个文件的摘要见 [12 月 15 日构建与启动归档](work-records/t021-chapter8-linux-tiger-6.6-raw-20261215.tar.gz) 中的 `final.sha256`。在原构建目录中启动 Linux 6.6.0，停在 `time_init()`。
+
+### 早期 linux-yocto 隔离实验
+
+- 2026-12-14 通读稿位于 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`，书稿 `feature/t-020-chapter7-review` 工作树 blob 为 `fe6e8c7bdd9be10382ea29c59f225dc4ddac84f8`，未提交。见 [T-021](../TASKS.md#t-021第-8-章集成-linux-kernel通读稿)。
+- 使用 `tiger:/home/oops/workspace/meta-tiger@0263eb2bce797aadda88712dfe9253a00aa033b2` 的副本，四文件补丁位于 `tiger:/home/oops/workspace/build/t021-kernel-1214/t021-kernel.patch`，SHA-256 为 `6eb0bbfd1824a12d3a379ad33322a977525abbdc7cc7aa5855400dfb21700aab`。补丁已在独立副本重放，未写入第 7 章工程或发布。复用已有缓存，`booti` 进入 Linux 后停在 `time_init()`。[内核、设备树、RPM 及串口原始记录](work-records/t021-chapter8-kernel-raw-20261214.tar.gz)
+
 ## 正文元信息样式（不是真实成果）
 
 ```text
