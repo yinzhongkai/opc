@@ -4,6 +4,7 @@
 
 | 技能 ID | 名称 |
 |---|---|
+| [three-dimensional-asset-validation](three-dimensional-asset-validation.md) | 三维资产通用检查与交付验收 |
 | [ai-character-image-consistency](ai-character-image-consistency.md) | AI 角色图片一致性 |
 | [ai-comic-asset-design](ai-comic-asset-design.md) | AI 漫剧角色场景与道具资产设计 |
 | [ai-comic-audio-production](ai-comic-audio-production.md) | AI 漫剧配音音效与音乐设计 |
@@ -15,6 +16,7 @@
 | [ai-comic-video-production](ai-comic-video-production.md) | AI 漫剧视频生成与连续性控制 |
 | [ai-comic-visual-storytelling](ai-comic-visual-storytelling.md) | AI 漫剧分镜与视觉叙事 |
 | [backend-development](backend-development.md) | 后端开发 |
+| [blender-modeling-assessment](blender-modeling-assessment.md) | Blender 建模分阶段评估 |
 | [asset-and-contract-risk-analysis](asset-and-contract-risk-analysis.md) | 投资资产与合约风险分析 |
 | [audio-dsp-rhythm-engineering](audio-dsp-rhythm-engineering.md) | 音频 DSP 与节奏工程 |
 | [book-planning](book-planning.md) | 图书定位与章节规划 |
