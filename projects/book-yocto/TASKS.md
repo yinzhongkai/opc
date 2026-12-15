@@ -2701,6 +2701,117 @@ runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tfa-image-tig
 - 署名 `book-yocto / writer`。第 7 章工作树稿由 `e8e6c9c` 更新为 blob `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`。章首承接第 6 章停驻处，§7.3.4 改为相关配置节选，§7.4.1、§7.4.4 聚焦 BL31 通过 `ERET` 进入 U-Boot，§7.5.5 精简说明。已通查并移除复位话题。
 - 六节及所有 Bash 命令保留，52 个围栏块、77 列等宽图、10 个 Bash 块语法和 `git diff --check` 通过。§7.4.1 与 §7.5 的摘录均已对照 `normal.serial.log`。未重测、未提交，待复核。
 
+## T-021：第 8 章《集成 Linux Kernel》通读稿
+
+- 负责人：project-manager 协调，yocto-engineer 核对实验，writer 修订原稿。
+- 状态：in_review。§8.1.1 已精简，独立配方和官方 Linux 6.6 的实测已写入通读稿。
+- 授权来源与日期：2026-12-14 用户确认第 7 章整体结构可用，细节仍在通读，要求先按同样的章节结构和风格更新第 8 章。此项不代表第 7 章定稿。
+- 目标与范围：承接第 7 章的 U-Boot 提示符，依次组织准备工程、配套增量、配置与设备树、内核交接、构建与核验、小结。核对 `virtual/kernel`、`Image`、Linux DTB、模块和可观察的启动阶段，清除旧仓库与占位输出。串口和构建按已验证的范围写明。
+- 输入与依赖：第 7 章工作树 blob `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`、第 8 章旧稿 `9d97fb18a2a2528d727d654ef06c63b2a5eb8661`、[T-020](#t-020第-7-章集成-u-boot配套工程实测与审校)、[D-010、D-013、D-017、D-018、D-023](DECISIONS.md)、A-002 §5、A-003 第 8 章与 X-1、A-004 v0.5、A-005 v0.2。
+- 范围与分支：本轮为第 7 章通读期间相邻章节的书稿预修，沿用当前 OPC `feature/book-yocto/t-020-chapter7-review` 和书稿 `feature/t-020-chapter7-review`，不另起一轮功能开发。OPC 目标 `project/book-yocto@0cb0e18227140226b6dde653837e3a3dc756785b`，书稿目标 `main@1e9d98d4617f049470cc5fb6b22659588639f822`。2026-12-16 按用户要求与第 7 章分开提交，保留 `yocto/debug.log`，未合并。
+- 优先级：按本次通读意见先行修稿。
+- 完成条件与确认方式：交付六节可通读正文，核对前后衔接、可运行命令、输出证据、代码块和节号。未覆盖项如实记录。正式配套交付、真实环境复核及用户确认另按定稿要求跟踪。
+- 进展：已按 [D-024](DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66) 在 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review@0f5efb626c05abcbc5c2026db223ab5936d7fdd3` 提供独立配方和板级文件。通读稿提交为 `beab19cf7c19823e1c0500893898ff6cf37c0df0`，待用户审校。
+- 成果与验证证据：[第 8 章通读稿与实验记录](artifacts/README.md#第-8-章书稿与内核实验)。在 `/home/oops/workspace/build` 构建 `linux-tiger`，生成 `Image`、`tiger.dtb` 和 `loop.ko` 的 RPM。第 7 章固件经 `booti` 进入 Linux 6.6.0，停在架构定时器初始化。12 月 14 日的隔离实验仅保留为历史证据。
+- 阻塞与下一位行动人：项目经理跟踪专业复核及用户通读。需复核中断控制器、架构定时器及后续启动范围。冷下载、模块实际加载和根文件系统挂载未验证。第 9、10、11、14、15 章旧引用留各章修订时处理。
+- 更新日期：2026-12-16。
+
+### 第 8 章通读意见（2026-12-15）
+
+- 用户要求 §8.1.1 沿用上一章的精简格式，内核使用自己的 Linux，不再沿用 `linux-yocto`。由 writer 先在 `fe6e8c7` 基础上把版本核对缩为三条命令。原先的版本、配置和运行记录保留为历史依据，后续内核实验需按选定源码重新核对。
+- 用户明确 [D-024](DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66)。PM 已核对 §8.1.1 工作树稿 `c4c4e7e24de295264b6785e65b663725d363be53`，仅保留与 §7.1.1 相同的三条命令。
+- 本次在原通读轮中扩大配套修改范围。yocto-engineer 在 `tiger:/home/oops/workspace/meta-tiger` 的现有 `feature/t-020-chapter7-review@0263eb2bce797aadda88712dfe9253a00aa033b2` 工作树提供独立配方、板级配置、DTS 补丁和机型选择，目标 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`，不改第 7 章固件或其提交。核实上游校验值、配方、部署文件、模块包、实际串口及停止点。writer 依照新实测全面更新第 8 章。保持现有三仓库分支，不提交、推送或发布。
+
+- 2026-12-15 PM 核对当前稿 `0b7744ad9e718e770f78ab534abb3a8a85f5ea93` 的 §8.1.1 和第 7 章命令逐字相同。工程四文件摘要与归档一致，已复核源码包 SHA-256、配方、部署文件大小、9 条 U-Boot 命令、启动输出、14 段 Bash 语法和节号。第 7 章正文仍为 `335be33`。
+
+### 项目经理的通读核对（2026-12-14）
+
+- 核对稿 `623820e`。§8.2.1 中 `KERNEL_IMAGETYPE` 的来源为第 5 章，但用 `bitbake -e virtual/kernel` 检查 `qemuarm64` 提供者的实际示例在第 2 章第 185 行。请 writer 更正后一处回指，保留第 5 章配置的引用。已对照实验增量、实际串口与配置文件，书稿命令按统一目录表述。
+- writer 已修正上述一处引用。项目经理对比确认仅第 62 行变化。当前通读稿 blob `fe6e8c7bdd9be10382ea29c59f225dc4ddac84f8`，文件 SHA-256 `08a22572681d01d283f4472774923ce598b32fc7dce54b2b277e766defc368a1`。复查六节顺序、55 个围栏、10 段 Bash 语法、实验记录摘要、串口和第 7 章原稿摘要均通过。
+
+### yocto-engineer 的第 8 章内核隔离核验（2026-12-14）
+
+- **交给 writer 的结论**　第 7 章原机型没有可启动的内核。应用下述实验增量后，原 TF-A 和 U-Boot 可把控制权交给 Linux，PL011 早期串口可见。两次均在架构定时器初始化处 panic，尚未尝试挂载根文件系统。旧稿的根文件系统报错不能作为本章实测终点。
+- **输入和复现**　以 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review@0263eb2bce797aadda88712dfe9253a00aa033b2` 导出副本。Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`，BitBake 2.8.1，poky 5.0.20。实验根目录 `tiger:/home/oops/workspace/build/t021-kernel-1214/` 中保留 `REPRODUCE.md`、`meta-tiger/`、`b/` 和 `t021-kernel.patch`（4,324 字节，SHA-256 `6eb0bbfd1824a12d3a379ad33322a977525abbdc7cc7aa5855400dfb21700aab`）。另一次对干净导出执行 `git apply --check -p1` 和应用后 `diff -qr` 一致。独立配置排除 devtool 工作区，禁用联网，复用下载、sstate 及已有 uninative，未核验冷下载。
+- **提供者**　`bitbake -e virtual/kernel` 原为 `linux-dummy 1.0`。只指定 `PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"` 退出 1，诊断为 `incompatible with machine tiger-aarch64 (not in COMPATIBLE_MACHINE)`。独立 local.conf 在加载机型前选 `qemuarm64`，对照为 `linux-yocto` 的 `v6.6/standard/qemuarm64`，不能沿用原 local.conf 后置改名代替此对照。
+- **四个文件**　`conf/machine/tiger-aarch64.conf` 指定提供者和 `KERNEL_DEVICETREE = "tiger/tiger.dtb"`。在 `recipes-kernel/linux/` 下用 `linux-yocto_6.6.bbappend` 为本机型扩展兼容性，配合 `linux-yocto/defconfig`、`linux-yocto/0001-arm64-dts-add-tiger.patch`。精简配置用 `--allnoconfig`，首轮网络测试配置项不匹配，按机型移除无关片段后复验。最终 `meta2.vars` 为 `linux-yocto 6.6.151+git`，`v6.6/standard/base`，`SRCREV_machine=5ae544e1312ed5b4ed130d22ff1f44333494c4c3`，`SRCREV_meta=dd201eb6ec53179f45836d41610ca68c725d28e2`。
+- **构建与包格式**　`source /home/oops/workspace/poky/oe-init-build-env /home/oops/workspace/build/t021-kernel-1214/b` 后 `bitbake virtual/kernel` 最终退出 0，994 项中 968 项无需重跑。`b/tmp/deploy/images/tiger-aarch64/` 下 `Image` 4,505,608 字节、独立 Linux `tiger.dtb` 804 字节，均与编译输出逐字节相同。唯一的模块配置为 `CONFIG_BLK_DEV_LOOP=m`。`PACKAGE_CLASSES="package_rpm"`，在 `b/tmp/deploy/rpm/tiger_aarch64/` 查到 `kernel-module-loop-6.6.151-yocto-standard`。初查遇到宿主 RPM 数据库和工具路径问题，直接使用配方原生 rpmdb 在实验目录初始化后查询通过，见 `rpm-final.log`。包内和模块归档均有 `lib/modules/6.6.151-yocto-standard/kernel/drivers/block/loop.ko`，未测试安装或加载。
+- **交接与停止位置**　完整 `runqemu` 命令、实参和串口命令见 `boot.cmd`、`boot.argv.json`、`boot.uboot.cmd`。沿用第 7 章 `tfa-image-tiger-aarch64.qemuboot.conf nographic nonetwork` 和 QEMU 8.2.7，仅用两个无 cpu-num 的 loader 预装 Image 和 Linux DTB。DTS 为单核 Cortex-A53、可用内存 `[0x41000000,0x80000000)`、PL011 及其时钟。Image 按头部占用 `[0x42000000,0x424a0000)`，DTB 在 `[0x46000000,0x46000324)`。BL1、BL2、BL31、U-Boot 2024.01 顺序可见，`md.l 42000038 1` 读到 `644d5241`，`fdt addr 46000000` 后 `fdt header` 报 `0xd00dfeed`。执行 `setenv bootargs earlycon=pl011,mmio32,0x09000000 keep_bootcon loglevel=8 panic=0` 和 `booti 42000000 - 46000000`，设备树移至 `0x7fb95000`。串口依次可见 `Linux version 6.6.151-yocto-standard`、`Machine model: tiger`、`printk: bootconsole [pl11] enabled`、`nr_cpu_ids=1`、`timer_probe: no matching timers found`、`Kernel panic - not syncing: Unable to initialise architected timer.`。设备树未声明 GIC 或定时器中断。Ctrl+A 再按 x 后宿主退出 0。未验证完整系统、存储及 rootfs。
+- **证据和终态**　[精简原始记录](artifacts/work-records/t021-chapter8-kernel-raw-20261214.tar.gz) SHA-256 `1db8274823f3ebaf4f32f8e9d65412a28de14bbb50ee74b49904217783d80518`。解包根目录对应虎机实验的 `log/`，正文取 `build2.log`、`artifacts.log`、`decompiled.dts`、`rpm-final.log`、`boot.serial.log`、`check.log`，首轮记录仅供对照。`end.log` 确认原配置、QEMU 开发追加文件、BL1、FIP、U-Boot、启动配置和 helper 摘要未变，原工程干净。实验增量仅在虎机隔离目录，未改书稿、未提交、未发布。
+
+### writer 的第 8 章通读稿修订与自查（2026-12-14）
+
+- **工作树稿**　已在 `D:/book-yocto` 的 `feature/t-020-chapter7-review@1e9d98d4617f049470cc5fb6b22659588639f822` 保存 `yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`。原 blob `9d97fb18a2a2528d727d654ef06c63b2a5eb8661`，新 blob `623820ebabde9fa66235d441be7f62a4e9ada082`，文件 SHA-256 `770d9e17d207bec0da97a2aed2fb73d5ca7c4852869924ad1187a68461c8d6f1`。第 7 章仍为 `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`。未改其他章节、`debug.log` 或配套工程，未提交、推送或发布。
+- **正文和依据**　承接 `run bootcmd`，按第 7 章体例组织六节。§8.1～8.3 对照 `0263eb2` 导出副本的四文件增量（补丁 SHA-256 `6eb0bbfd1824a12d3a379ad33322a977525abbdc7cc7aa5855400dfb21700aab`）、Poky `77d1feb` 和上方归档，核对 `linux-dummy`、只改首选时的兼容性错误、最终配方、11 行配置、两份 Makefile 和 48 行 DTS。§8.4～8.6 按 U-Boot、内核源码和最终一次串口记录区分文件长度与头部占用、两份 DTB、`booti` 交接和定时器初始化失败。C-W11、C-W12、C-W13、C-W16 的旧示例改用本次增量、`build2.log`、`artifacts.log`、`rpm-final.log` 和实测启动链，X-1 采用 RPM。按 D-017 删去 C-W14、C-W15 所涉旧演示，未据此认定旧实验通过。
+- **回读自查**　1 个章题、6 节、24 个小节、55 个闭合代码块，节号、16 处节内外引用、地址表列界和旧引用扫描通过。10 段 Bash 单独及合并执行 `bash -n` 通过。18 组示例输出共 101 行逐行对应归档，九条 U-Boot 命令与 `boot.uboot.cmd` 顺序一致。将内核部署路径换算为书中布局后，比对了 `boot.cmd` 和 `boot.argv.json` 中两个装载器的实参。第 8 章 `git diff --check` 通过。
+- **尚待核验**　四文件增量尚未公开配套。本次依据隔离目录离线复用缓存的记录，正文按 `/home/oops/workspace/build` 统一路径。未新跑构建或启动，未验证该统一目录全流程、冷下载、模块安装和自动加载。Linux 停在 `time_init()`，尚未尝试挂载根文件系统。GIC、定时器中断、存储和用户空间另需验证。
+- **后章回指**　请在对应章节修订时核对第 9 章开头的根挂载报错及第 527 行旧 §8.10、第 10 章第 460 行旧 §8.10 传参、第 11 章第 236 行旧 §8.7 包格式注记、第 14 章第 735 行及第 15 章第 62 行旧 §8.9 引用。本轮交项目经理核对通读稿，待用户通读。
+
+### yocto-engineer 的官方 Linux 6.6 独立配方和实测（2026-12-15）
+
+- **结论**　按 D-024 对照第 8 章输入稿 `c4c4e7e24de295264b6785e65b663725d363be53` 核验。在书中原目录完成 `virtual/kernel` 选取、内核与模块构建、部署比对及启动。第 7 章 TF-A 和 U-Boot 已启动 Linux 6.6.0，早期串口可见，仍在架构定时器初始化时 panic。请 writer 使用本次实测替换 12 月 14 日的旧配方、版本、地址上界和包名。
+- **版本与文件**　`tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review@0263eb2bce797aadda88712dfe9253a00aa033b2` 加以下四个未提交文件变更。Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`、meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`，BitBake 2.8.1，poky 5.0.20，`MACHINE=tiger-aarch64`。四项构建前后摘要相同，见 `files.log` 和 `final.sha256`。
+
+| 工程相对路径 | 变更及 SHA-256 |
+|---|---|
+| `conf/machine/tiger-aarch64.conf` | 只加 `PREFERRED_PROVIDER_virtual/kernel = "linux-tiger"` 和 `KERNEL_DEVICETREE = "tiger/tiger.dtb"`，保留 `KERNEL_IMAGETYPE = "Image"`。 `1b563465a48cd478fe126ccbfc874c2e25f4d83044dd97353dc7329e7dc05138` |
+| `recipes-kernel/linux/linux-tiger_6.6.bb` | 新增独立配方，`7db9dffa5c5d2b6a268a91ba161e5f673ec85a9378ab803db38af211a9f25c52` |
+| `recipes-kernel/linux/linux-tiger/defconfig` | 11 行，`19799e5072427aaf3d795434ddfa9e6833b124fca77849b12f59af7a40de3788` |
+| `recipes-kernel/linux/linux-tiger/0001-arm64-dts-add-tiger.patch` | 官方 6.6 的 DTS Makefile 与补丁基线相同，原补丁直接应用，`bd351e8577b0eaf0ca9fd03b92e573ef70552ad2cc96a65a10eb6c7b858385c6` |
+
+- **§8.2～8.3**　缓存 [linux-6.6.tar.xz](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz) 的 SHA-256 为 `d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0`，与 [kernel.org 清单](https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc) 相同。包内及解包后 `COPYING` 的 MD5 均为 `6bc538ed5bd9a7fc9398086aedcd7e46`。配方直接 `inherit kernel`，追加 `flex-native`，限定 `^tiger-aarch64$`。取件用发布包 SHA-256，去掉旧稿的双 Git 分支与 SRCREV、内核元数据仓库、配置片段剔除和 `KCONFIG_MODE`。实际类与配置命令见 `resolved-includes.log`、`config-command.log`。通用类的 `do_symlink_kernsrc` 使 `S` 指向 `/home/oops/workspace/build/tmp/work-shared/tiger-aarch64/kernel-source`。`KERNEL_CONFIG_COMMAND` 执行 `oe_runmake -C ${S} O=${B} KCONFIG_ALLCONFIG=${WORKDIR}/defconfig allnoconfig`，11 项逐一匹配最终 `.config`，PL011 控制台和 earlycon 均内建。
+- **§8.5 构建与检查**　修改前 `bitbake -e virtual/kernel` 为 `linux-dummy 1.0`，修改后为 `linux-tiger 6.6`。无内核外部源码覆盖。沿用当前层和已有下载、sstate，内核构建不需要 `-R`。以下命令按实测目录整理，构建后再查 `KERNEL_VERSION`。详见 `original.vars`、`build1.vars`、`build1.log`、`final.vars`、`artifacts.log`、`rpm.log`。
+
+```bash
+source /home/oops/workspace/poky/oe-init-build-env /home/oops/workspace/build
+bitbake-layers show-layers
+bitbake -e virtual/kernel | grep -E '^(B|FILE|KERNEL_DEVICETREE|KERNEL_IMAGETYPE|MACHINE|PACKAGE_CLASSES|PN|PV|S|SRC_URI|WORKDIR)='
+bitbake virtual/kernel
+bitbake-layers show-recipes linux-tiger
+bitbake -e virtual/kernel | grep '^KERNEL_VERSION='
+KWORK=/home/oops/workspace/build/tmp/work/tiger_aarch64-poky-linux/linux-tiger/6.6
+KB="$KWORK/build"
+DEPLOY=/home/oops/workspace/build/tmp/deploy/images/tiger-aarch64
+cat "$KB/include/config/kernel.release"
+grep '=m$' "$KB/.config"
+wc -c "$DEPLOY/Image" "$DEPLOY/tiger.dtb"
+cmp "$KB/arch/arm64/boot/Image" "$DEPLOY/Image"
+cmp "$KB/arch/arm64/boot/dts/tiger/tiger.dtb" "$DEPLOY/tiger.dtb"
+tar -tzf "$DEPLOY/modules-tiger-aarch64.tgz" | grep -E '\.ko(\..*)?$'
+find /home/oops/workspace/build/tmp/deploy/rpm/tiger_aarch64 -name 'kernel-module-loop-*.rpm'
+```
+
+- 构建退出 0，871 项任务全部成功，其中 843 项无需重跑。首次构建前实测 `KERNEL_VERSION="None"`，构建后为 `6.6.0`，与配方 `PV="6.6"` 分开写。补丁正常应用，`patch.log` 有未集成上游 pytest 的 `unimplemented-ptest` 提示，未执行 ptest。唯一的模块选项是 `CONFIG_BLK_DEV_LOOP=m`。包格式 `package_rpm`，文件 `kernel-module-loop-6.6.0-6.6-r0.tiger_aarch64.rpm`，SHA-256 `a981ad4f1f792f249ed7808a017d10cd823b4a5094c58c422f557ca83d575969`。按 §8.5.4 用配方原生 `rpmdb` 在独立临时目录初始化，`rpm -qp`、`-qpl`、`--provides` 均通过。包名 `kernel-module-loop-6.6.0`，提供 `kernel-module-loop`，包内与模块归档均含 `lib/modules/6.6.0/kernel/drivers/block/loop.ko`。
+- **§8.4 地址**　两次 `cmp` 均退出 0。`Image` SHA-256 `85c71fa7afade72c1513047b9216126b5c4efd5ac5d3a841bfcac68ff960d4c1`，文件长 4,438,024 字节（`0x43b808`），从 `0x42000000` 写到不含 `0x4243b808`。头部 `text_offset=0`、`image_size=0x490000`、`flags=0xa`，需保留 `[0x42000000,0x42490000)`。独立 Linux `tiger.dtb` SHA-256 `d330ed31c3aa63b84253f3123bb5f9e54c4b9d531a096e045e8a9f4a49df89da`，804 字节，初始 `[0x46000000,0x46000324)`，U-Boot 将它移到 `0x7fb95000`。U-Boot 自身控制树位于 `0x7fb9dbe0`，大小 `0x200`。见 `layout.log`、`decompiled.dts` 和 `boot.serial.log`。
+- **§8.5 启动**　原第 7 章 QEMU 8.2.7 helper 和 `tfa-image`，完整命令与实参见 `boot.cmd`、`boot.argv.json`、`boot.uboot.cmd`。两次预装只写入 Image 和 Linux DTB，均无 cpu-num，保留原 BL1 和 FIP 入口。
+
+```bash
+runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tfa-image-tiger-aarch64.qemuboot.conf nographic nonetwork 'qemuparams=-device loader,file=/home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/Image,addr=0x42000000,force-raw=on -device loader,file=/home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tiger.dtb,addr=0x46000000,force-raw=on'
+```
+
+在同一串口提示符执行以下命令。
+
+```text
+version
+bdinfo
+md.l 42000038 1
+fdt addr 46000000
+fdt header
+fdt print /memory@41000000
+setenv bootargs earlycon=pl011,mmio32,0x09000000 keep_bootcon loglevel=8 panic=0
+printenv bootargs
+booti 42000000 - 46000000
+```
+
+- BL1、BL2、BL31 与 U-Boot 2024.01 顺序可见，BL2 从 FIP 装入 180584 字节的 BL33 到 `0x48000000`。U-Boot 核对 Image 魔数 `644d5241`、DTB 魔数 `0xd00dfeed`，内存 `[0x41000000,0x80000000)`。接着看到 `Starting kernel ...`、`Linux version 6.6.0`、`Machine model: tiger`、`printk: bootconsole [pl11] enabled`、`nr_cpu_ids=1`。最后为 `timer_probe: no matching timers found` 和 `Kernel panic - not syncing: Unable to initialise architected timer.`，对应官方 6.6 的 `drivers/clocksource/timer-probe.c:44` 和 `arch/arm64/kernel/time.c:60,66`。Ctrl+A 再按 x，宿主退出 0。未到 rootfs 挂载，未扩展 GIC、定时器中断或存储，未验证模块安装、加载、冷下载和完整系统。
+- **证据和终态**　[本轮精简原始证据](artifacts/work-records/t021-chapter8-linux-tiger-6.6-raw-20261215.tar.gz) SHA-256 `85101388401a3166b8ac44ed4f578eb8003b5f6dc10a5e397671ac3795b941f1`，虎机原始路径 `/home/oops/workspace/build/t021-linux-tiger-1215/log/`。见 `exit-codes.log`、`check.log` 和 `end.log`。原 21 个部署路径及配置、QEMU 开发追加文件与 helper 共 25 项摘要不变。既有第 7 章提交、用户配置、原稿和旧实验保留，工程仅上述四项在工作树，未暂存、提交或发布。交 writer 按本次结果同步通读稿。
+
+### writer 的官方 Linux 6.6 通读稿修订与自查（2026-12-15）
+
+- **版本**　按 D-024 在 `D:/book-yocto` 的 `feature/t-020-chapter7-review@1e9d98d4617f049470cc5fb6b22659588639f822` 保存 `yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`，工作树 blob 从 `c4c4e7e24de295264b6785e65b663725d363be53` 更新为 `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`，文件 SHA-256 `c261ba484bab0002fac39612af1fc188142ffdaa6d270b67bbada4a9b4885bf3`。§8.1.1 三条命令原样保留，第 7 章仍为 `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`。
+- **依据与处理**　只读核对 `meta-tiger@0263eb2` 上四项工作树改动，摘要与上方 12 月 15 日归档一致。§8.1～8.3 按独立配方、官方压缩包、`inherit kernel`、`KCONFIG_ALLCONFIG` 与 `allnoconfig` 重写，逐项核对 19 行配方、11 行配置和设备树补丁。§8.4～8.6 采用本次 `build` 下不带 `-R` 的实测，区分 `PV=6.6`、构建前 `KERNEL_VERSION="None"` 与构建后 `6.6.0`。同步镜像、RPM、`booti` 和串口记录，Linux 仍停在架构定时器初始化，未到根挂载。
+- **自查与边界**　六节、24 个小节、63 个代码块及 18 处节号引用已核对。14 段 Bash 分段与合并 `bash -n` 通过，21 组示例输出共 112 行与新归档逐行一致。九条串口命令、两个装载器实参、镜像头与地址表、旧版本残留扫描及 `git diff --check` 通过。作者未重跑构建或启动。缓存外首次下载、模块安装与加载、定时器中断、存储和完整启动尚未验证。本轮只改第 8 章及本回复，工程和书稿均未提交。
+
 ## 记录样式（不是真实任务）
 
 ```text

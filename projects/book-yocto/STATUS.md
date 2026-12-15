@@ -1,6 +1,6 @@
 # 项目状态摘要
 
-- 汇总日期与信息截至点：2026-12-16，覆盖第 7 章用户审校确认及配套工程提交、第 6 章用户审校及配套启动复验。第 5 章用户通读认可见 D-019，暂缓的 T-018 两项核对见 D-020。
+- 汇总日期与信息截至点：2026-12-16，覆盖第 8 章官方 Linux 6.6 实验及通读稿提交、第 7 章用户审校确认及配套工程提交、第 6 章用户审校及配套启动复验。第 5 章用户通读认可见 D-019，暂缓的 T-018 两项核对见 D-020。
 - 维护人：project-manager（按 [PROJECT.md](PROJECT.md) 指定的协调记录维护人）。
 - 当前阶段：P1/P2 完成，P3 已完成第 1～4 章，T-001～T-016 为 completed。第 5 章书稿和配套工程已进入各自的 `main`，T-018 保持 `in_review`。T-019 的第 6 章用户审校已完成，待发行核验。
 - 任务进展：
@@ -24,6 +24,7 @@
   - T-018 chapter 5《读懂 tiger 的 MACHINE 配置》修订与评审：`in_review`。用户认可正文，配套 `chapter5` 标签已发布。剩余两项核对按 D-020 暂缓。 [任务与实测范围](TASKS.md)
   - T-019 第 6 章《集成 TF-A》配套工程、书稿修订与评审：`in_review`。用户于 2026-12-11 完成书稿审校，审校稿已整理为一条提交并合入书稿本地 `main@1e9d98d`。配套工程 `main@75875ec` 和 `chapter6` 标签已推送 GitHub，整理分支已清理，构建与启动复验通过。 [任务与分支基线](TASKS.md) · [成果索引](artifacts/README.md#第-6-章书稿与配套工程)
   - T-020 第 7 章《集成 U-Boot》配套工程、实测与审校：`in_review`。按 [D-023](DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot) 接续第 6 章。工程 `98b2bb6` 和书稿 `827a8de` 已分仓提交。以 `tfa-image` 和标准 `runqemu` 一次启动进入 U-Boot，原 `chapter6` 回归通过。用户已确认本版书稿，见 [D-025](DECISIONS.md#d-025第-7-章用户审校确认)。专业复核、公开取件和空缓存首建待核验。[当前书稿及原始证据](artifacts/README.md#第-7-章书稿与配套工程)
+  - T-021 第 8 章《集成 Linux Kernel》通读稿：`in_review`。依照 D-024 使用独立的 `linux-tiger_6.6.bb`。正式 `build` 目录已完成内核、设备树和模块构建，U-Boot 启动 Linux 6.6.0 后停在架构定时器初始化。工程 `0f5efb6` 和书稿 `beab19c` 已分仓提交，待专业复核和用户通读。[当前书稿与实验记录](artifacts/README.md#第-8-章书稿与内核实验)
 - 团队状态：第 6 章 Yocto 工程、QEMU、架构、作者和独立评审均已交付，独立评审确认 R6-005～010 全部闭环。
 - 后续章节修订参考：[第 4 章人工校审记录](artifacts/work-records/t016-chapter4-manual-review-style.md)已整理本轮明确的正文、示例、命令输出和排版偏好，结合 A-004 使用。
 - 第 6 章开工基线为书稿 `main@7eee7220c20b23a2c4cb9785051d6681a7a9ef1a` 和工程 `main@cdf0add3bac20883ec4dd30495b5ab3db8c1f45a`。工程 `chapter5` 标签指向同一工程提交。第 5 章旧版隔离实测的适用范围见原报告。 [工作区声明](WORKSPACE.yaml) · [实测报告](artifacts/work-records/t018-chapter5-yocto-validation-20261121.md)
