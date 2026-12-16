@@ -101,14 +101,14 @@
 
 ## 第 7 章书稿与配套工程
 
-- 2026-12-16 修订稿位于 `D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`，书稿分支 `feature/t-020-chapter7-review@827a8de6287e1c34999200dc94d4853b69a2844f`，正文 blob 为 `603a9e244f486acb12bd24eb2fb57cf6bde7948b`。[用户审校已确认](../DECISIONS.md#d-025第-7-章用户审校确认)，待专业复核。见 [T-020](../TASKS.md#t-020第-7-章集成-u-boot配套工程实测与审校) 和 [D-023](../DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot)。
-- 配套工程为 `tiger:/home/oops/workspace/meta-tiger` 本地 `feature/t-020-chapter7-review@98b2bb65fc02027d4d7b72e1300460a817d5a8ff`。沿用第 6 章的 BL1 启动入口、只读 FIP 和标准 `runqemu`。BL2 装入 BL31 和 BL33，BL31 交给 U-Boot，串口到达 `=>`。含缓存的普通构建和保留第 4 章开发覆盖时的构建均通过。公开取件和空缓存首建尚未验证。[启动、调试及第 6 章回归记录](work-records/t020-chapter7-bl33-raw-20261213.tar.gz)
+- 2026-12-16 修订稿位于 `D:/book-yocto/yocto/task08-7-集成U-Boot：让板子_会启动_.md`，已合入 `main` 的第 7 章提交为 `827a8de6287e1c34999200dc94d4853b69a2844f`，正文 blob 为 `603a9e244f486acb12bd24eb2fb57cf6bde7948b`。[用户审校已确认](../DECISIONS.md#d-025第-7-章用户审校确认)，待专业复核。见 [T-020](../TASKS.md#t-020第-7-章集成-u-boot配套工程实测与审校) 和 [D-023](../DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot)。
+- 配套工程为 `tiger:/home/oops/workspace/meta-tiger` 的 `main` 分支上的提交 `f8c33620276366db018e0e69cc383b613e10bb25`。虎机本地标签 `chapter7` 指向此处，远程未查到同名标签。沿用第 6 章的 BL1 启动入口、只读 FIP 和标准 `runqemu`。BL2 装入 BL31 和 BL33，BL31 交给 U-Boot，串口到达 `=>`。含缓存的普通构建和保留第 4 章开发覆盖时的构建均通过。公开取件和空缓存首建尚未验证。[启动、调试及第 6 章回归记录](work-records/t020-chapter7-bl33-raw-20261213.tar.gz)
 - 2026-12-15 已在 `tiger:/home/oops/workspace/sources/u-boot`（`devtool@9b3865d` 加工作树修改）和配套补丁中改用 `ARCH_TIGER`，板名保留 `tiger`。重新构建后 U-Boot、BL1 和 FIP 摘要不变。见[补丁、配置、构建及串口记录](work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz)。
 
 ## 第 8 章书稿与内核实验
 
-- 2026-12-15 通读稿位于 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`，2026-12-16 提交到 `feature/t-020-chapter7-review@beab19cf7c19823e1c0500893898ff6cf37c0df0`，正文 blob `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`。见 [T-021](../TASKS.md#t-021第-8-章集成-linux-kernel通读稿) 和 [D-024](../DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66)。
-- 当前工程位于 `tiger:/home/oops/workspace/meta-tiger`，已提交到 `feature/t-020-chapter7-review@0f5efb626c05abcbc5c2026db223ab5936d7fdd3`。独立配方 `recipes-kernel/linux/linux-tiger_6.6.bb` 使用官方 Linux 6.6，四个文件的摘要见 [12 月 15 日构建与启动归档](work-records/t021-chapter8-linux-tiger-6.6-raw-20261215.tar.gz) 中的 `final.sha256`。在原构建目录中启动 Linux 6.6.0，停在 `time_init()`。
+- 2026-12-15 通读稿位于 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`，2026-12-16 合入 `main@beab19cf7c19823e1c0500893898ff6cf37c0df0`，正文 blob `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`。见 [T-021](../TASKS.md#t-021第-8-章集成-linux-kernel通读稿) 和 [D-024](../DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66)。
+- 当前工程位于 `tiger:/home/oops/workspace/meta-tiger`，已合入 `main@e056d4b039c1ffb43f636168dec682e7a4ca0323`。独立配方 `recipes-kernel/linux/linux-tiger_6.6.bb` 使用官方 Linux 6.6，四个文件的摘要见 [12 月 15 日构建与启动归档](work-records/t021-chapter8-linux-tiger-6.6-raw-20261215.tar.gz) 中的 `final.sha256`。在原构建目录中启动 Linux 6.6.0，停在 `time_init()`。
 
 ### 早期 linux-yocto 隔离实验
 

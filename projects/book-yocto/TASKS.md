@@ -2364,16 +2364,17 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 授权来源与日期：2026-12-12，用户先要求“先安排各个成员开始审校第7章的内容吧”，随后明确“把第7章的代码啥的，也需要要开发测试下”。
 - 变更类型：feature（从首轮静态审校扩展到配套工程、实测与正文修订）。
 - OPC 开发分支：`feature/book-yocto/t-020-chapter7-review` → `project/book-yocto`。
-- OPC 合入前目标提交：排期基线为 `0cb0e18227140226b6dde653837e3a3dc756785b`，合入前再核对目标分支。
+- OPC 合入前目标提交：2026-12-16 核对本地与远程 `project/book-yocto` 均为 `0cb0e18227140226b6dde653837e3a3dc756785b`。
 - 成果物仓库与开发分支：配套工程为 `tiger:/home/oops/workspace/meta-tiger`，从 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f` 建立 `feature/t-020-chapter7-review`，目标 `main`。书稿 `D:/book-yocto` 已于 2026-12-13 核对本地与远端 `main@1e9d98d4617f049470cc5fb6b22659588639f822` 并从该提交建立同名分支，目标 `main`。
-- 成果物仓库合入后的最终提交：待交付、验证及合入后记录。
+- 成果物仓库合入后的最终提交：第 7 章书稿 `827a8de6287e1c34999200dc94d4853b69a2844f`、配套工程 `f8c33620276366db018e0e69cc383b613e10bb25` 均已进入各自的 `main`。虎机上的附注标签 `chapter7` 指向该工程提交。
 - 目标与范围：按 [D-023](DECISIONS.md#d-023第-7-章由-tf-a-加载并启动-u-boot) 承接 `chapter6` 和 `tiger-aarch64`，开发并验证 U-Boot 板级适配、Yocto 集成、BL2 加载 BL33 和 BL31 实际移交 U-Boot。此前独立启动只保留历史记录。
 - 输入与依赖：[第 6 章书稿及配套工程](artifacts/README.md#第-6-章书稿与配套工程)，配套基线为 `meta-tiger/main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`（`chapter6`）。依据 [D-007、D-010、D-011、D-013、D-017、D-018、D-022](DECISIONS.md)、[A-002 第 5 节](artifacts/A-002-book-polishing-plan.md#5-逐章叙事建议从配套工程出发)、[A-004 v0.5](artifacts/A-004-体例约定草案.md) 和 [A-005 v0.2](artifacts/A-005-tiger-platform-design.md)。A-005 的后续启动设计候选按其原状态引用。
 - 优先级：未设定。
 - 完成条件与确认方式：收齐首轮评审意见，锁定实际采用的源码与启动路径。以固定 `meta-tiger` 提交交付追加文件、板级补丁及所需配置，解除 `devtool` 源码覆盖后重新构建，记录产物、真正执行的 QEMU 命令和串口结果，复核第 6 章启动回归。writer 依据实际配套版本和证据统一修订，再行专业复核和用户通读确认。
 - 进展：writer、architect、qemu-engineer、yocto-engineer、reviewer 均已提交旧稿意见，结论均为 `revise`。工程已按 D-023 切换到三镜像 FIP，writer 依据实测修订，当前版本见[成果索引](artifacts/README.md#第-7-章书稿与配套工程)。
-- 成果与验证证据：工程 `98b2bb65fc02027d4d7b72e1300460a817d5a8ff`，书稿 `827a8de6287e1c34999200dc94d4853b69a2844f`，正文 blob `603a9e244f486acb12bd24eb2fb57cf6bde7948b`。[平台改名与启动复验](artifacts/work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz) 补充原 [BL33 归档](artifacts/work-records/t020-chapter7-bl33-raw-20261213.tar.gz)。独立启动版本 `437d95c` 的 [runqemu 归档](artifacts/work-records/t020-chapter7-runqemu-raw-20261213.tar.gz) 以及此前的 [QEMU](artifacts/work-records/t020-chapter7-qemu-raw-20261212.tar.gz) 与 [Yocto](artifacts/work-records/t020-chapter7-yocto-raw-20261213.tar.gz) 归档仅作历史记录。
-- 合并与清理状态：保留各开发分支，尚未合入。公开取件和空缓存首建留待发行核验。
+- 成果与验证证据：正文 blob `603a9e244f486acb12bd24eb2fb57cf6bde7948b`。[平台改名与启动复验](artifacts/work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz) 补充原 [BL33 归档](artifacts/work-records/t020-chapter7-bl33-raw-20261213.tar.gz)。独立启动版本 `437d95c` 的 [runqemu 归档](artifacts/work-records/t020-chapter7-runqemu-raw-20261213.tar.gz) 以及此前的 [QEMU](artifacts/work-records/t020-chapter7-qemu-raw-20261212.tar.gz) 与 [Yocto](artifacts/work-records/t020-chapter7-yocto-raw-20261213.tar.gz) 归档仅作历史记录。
+- 合并与清理状态：书稿与配套工程均已快进合入 `main`。2026-12-16 核对虎机本地 `chapter7` 的标签对象为 `8e62c8f3b7c35c7a19b40260871784b34e615489`，远程未查到该标签。公开取件和空缓存首建留待发行核验。
+- 合入验证：工程按 U-Boot 板级支持和 TF-A 加载 BL33 整理为 `dd133fe`、`f8c3362`。第 7 章工程文件树与审校时一致。合入后用标准 `runqemu` 复验，BL2 将 BL33 装至 `0x48000000`，BL31 完成交接，串口四条命令执行正常。
 - 阻塞与下一位行动人：项目经理跟踪当前版本的专业复核与发行核验。后续章节涉及的旧回指按相应章节修订安排处理。
 - 更新日期：2026-12-16。
 
@@ -2708,10 +2709,12 @@ runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tfa-image-tig
 - 授权来源与日期：2026-12-14 用户确认第 7 章整体结构可用，细节仍在通读，要求先按同样的章节结构和风格更新第 8 章。此项不代表第 7 章定稿。
 - 目标与范围：承接第 7 章的 U-Boot 提示符，依次组织准备工程、配套增量、配置与设备树、内核交接、构建与核验、小结。核对 `virtual/kernel`、`Image`、Linux DTB、模块和可观察的启动阶段，清除旧仓库与占位输出。串口和构建按已验证的范围写明。
 - 输入与依赖：第 7 章工作树 blob `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`、第 8 章旧稿 `9d97fb18a2a2528d727d654ef06c63b2a5eb8661`、[T-020](#t-020第-7-章集成-u-boot配套工程实测与审校)、[D-010、D-013、D-017、D-018、D-023](DECISIONS.md)、A-002 §5、A-003 第 8 章与 X-1、A-004 v0.5、A-005 v0.2。
-- 范围与分支：本轮为第 7 章通读期间相邻章节的书稿预修，沿用当前 OPC `feature/book-yocto/t-020-chapter7-review` 和书稿 `feature/t-020-chapter7-review`，不另起一轮功能开发。OPC 目标 `project/book-yocto@0cb0e18227140226b6dde653837e3a3dc756785b`，书稿目标 `main@1e9d98d4617f049470cc5fb6b22659588639f822`。2026-12-16 按用户要求与第 7 章分开提交，保留 `yocto/debug.log`，未合并。
+- 范围与分支：本轮为第 7 章通读期间相邻章节的书稿预修，沿用当前 OPC `feature/book-yocto/t-020-chapter7-review`、书稿和配套工程的 `feature/t-020-chapter7-review`，不另起一轮功能开发。OPC 目标 `project/book-yocto@0cb0e18227140226b6dde653837e3a3dc756785b`，书稿目标 `main@1e9d98d4617f049470cc5fb6b22659588639f822`。配套工程目标为 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。2026-12-16 按用户要求与第 7 章分开提交并快进合并，`yocto/debug.log` 未纳入提交。
 - 优先级：按本次通读意见先行修稿。
 - 完成条件与确认方式：交付六节可通读正文，核对前后衔接、可运行命令、输出证据、代码块和节号。未覆盖项如实记录。正式配套交付、真实环境复核及用户确认另按定稿要求跟踪。
-- 进展：已按 [D-024](DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66) 在 `tiger:/home/oops/workspace/meta-tiger` 的 `feature/t-020-chapter7-review@0f5efb626c05abcbc5c2026db223ab5936d7fdd3` 提供独立配方和板级文件。通读稿提交为 `beab19cf7c19823e1c0500893898ff6cf37c0df0`，待用户审校。
+- 进展：已按 [D-024](DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66) 加入独立配方和板级文件，通读稿待用户审校。
+- 成果物仓库合入后的最终提交：书稿 `D:/book-yocto` 的 `main@beab19cf7c19823e1c0500893898ff6cf37c0df0`，工程 `tiger:/home/oops/workspace/meta-tiger` 的 `main@e056d4b039c1ffb43f636168dec682e7a4ca0323`。2026-12-16 已核对两者的本地和远程分支，均与 [WORKSPACE.yaml](WORKSPACE.yaml) 一致。
+- 合入验证：第 8 章内核增量独立于 `chapter7`。整理后文件树与原版本一致。四份补丁在临时副本重放后 17 个文件逐字节一致。离线运行 `bitbake` 核对 `tfa-image` 和 `linux-tiger`，1720 项任务均无需重跑。BL1、FIP、U-Boot、内核和设备树五个部署文件的摘要与实验记录一致。
 - 成果与验证证据：[第 8 章通读稿与实验记录](artifacts/README.md#第-8-章书稿与内核实验)。在 `/home/oops/workspace/build` 构建 `linux-tiger`，生成 `Image`、`tiger.dtb` 和 `loop.ko` 的 RPM。第 7 章固件经 `booti` 进入 Linux 6.6.0，停在架构定时器初始化。12 月 14 日的隔离实验仅保留为历史证据。
 - 阻塞与下一位行动人：项目经理跟踪专业复核及用户通读。需复核中断控制器、架构定时器及后续启动范围。冷下载、模块实际加载和根文件系统挂载未验证。第 9、10、11、14、15 章旧引用留各章修订时处理。
 - 更新日期：2026-12-16。
