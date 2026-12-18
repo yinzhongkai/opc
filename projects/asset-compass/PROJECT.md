@@ -123,6 +123,12 @@
 
 2026-10-12，框架超级管理员依据上述用户请求创建项目；用户未指定首批成员，采用版本 3 空团队 `members: []`、`roleKnowledge: {}`，协调记录维护人待指定。超级管理员建员或调整时记录实际日期、用户授权来源、涉及成员 ID、变更内容及配置路径；此处不重复维护成员当前字段。
 
+### 2026-12-18 创建博通专责证券分析师
+
+- 框架超级管理员依据用户请求“再增加一个博通的分析”，按此前的单股研究分工为博通（Broadcom Inc.，AVGO）新增专责成员 `securities-analyst-broadcom`。[成员配置](members/securities-analyst-broadcom.yaml)已登记到 [TEAM.yaml](TEAM.yaml)。
+- 复用现行框架 v0.0.7 的 active [证券分析师角色](../../roles/securities-analyst.md)及其 12 项基础技能。成员研究博通的半导体与基础设施软件业务，向投资顾问提供单股估值、流动性和共同风险输入，由项目经理按授权协调具体研究与交付。
+- OPC 开发分支为 `feature/asset-compass/add-broadcom-analyst`，合入前项目头为 `a675bdf691fa1ad23f2675304bade436a891e557`。成果物工作区已核对为 [WORKSPACE.yaml](WORKSPACE.yaml) 声明的 `main @ 6a42b987dbbea912e9a7f6de47741580cea4e3f0`。
+
 ### 2026-11-27 采用《股市真规则》与《怎样选择成长股》研究方法
 
 - 框架超级管理员依据用户提供两个本地 EPUB 并要求“继续把这两本书读下”，沿用先通读再整理知识的要求。已读完《股市真规则（畅销版）》全部7个阅读顺序文件、26章及文前文后，视觉查看全部91个图像资源；已读完《怎样选择成长股》全部31个阅读顺序文件、三个部分、附录及前后目录，查看其唯一封面图像。来源文件校验值、逐章覆盖、目录锚点问题、版本限制、OCR 和计算问题分别见[多尔西阅读记录](../../docs/stock-investing-rules-reading-notes.md)与[费舍阅读记录](../../docs/growth-stocks-reading-notes.md)。完整仅指所提供文件，不宣称已逐字校勘纸本。
