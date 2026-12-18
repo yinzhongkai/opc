@@ -4,6 +4,7 @@
 
 | 技能 ID | 名称 |
 |---|---|
+| [three-dimensional-asset-validation](three-dimensional-asset-validation.md) | 三维资产通用检查与交付验收 |
 | [ai-character-image-consistency](ai-character-image-consistency.md) | AI 角色图片一致性 |
 | [ai-comic-asset-design](ai-comic-asset-design.md) | AI 漫剧角色场景与道具资产设计 |
 | [ai-comic-audio-production](ai-comic-audio-production.md) | AI 漫剧配音音效与音乐设计 |
@@ -15,6 +16,7 @@
 | [ai-comic-video-production](ai-comic-video-production.md) | AI 漫剧视频生成与连续性控制 |
 | [ai-comic-visual-storytelling](ai-comic-visual-storytelling.md) | AI 漫剧分镜与视觉叙事 |
 | [backend-development](backend-development.md) | 后端开发 |
+| [blender-modeling-assessment](blender-modeling-assessment.md) | Blender 建模分阶段评估 |
 | [asset-and-contract-risk-analysis](asset-and-contract-risk-analysis.md) | 投资资产与合约风险分析 |
 | [audio-dsp-rhythm-engineering](audio-dsp-rhythm-engineering.md) | 音频 DSP 与节奏工程 |
 | [book-planning](book-planning.md) | 图书定位与章节规划 |
@@ -29,6 +31,8 @@
 | [frontend-development](frontend-development.md) | 前端开发 |
 | [growth-company-research](growth-company-research.md) | 成长企业研究 |
 | [investment-analysis](investment-analysis.md) | 投资组合分析与跟踪 |
+| [investment-consensus-and-downside](investment-consensus-and-downside.md) | 共识定价与投资下行风险 |
+| [market-and-credit-cycles](market-and-credit-cycles.md) | 市场与信贷周期定位 |
 | [kling-model-selection](kling-model-selection.md) | 可灵模型与创作入口选择 |
 | [kling-storyboard-prompts](kling-storyboard-prompts.md) | 可灵分镜与提示词 |
 | [kling-reference-assets](kling-reference-assets.md) | 可灵主体与关键帧素材 |
@@ -151,6 +155,10 @@ wechat-miniprogram-development 和 wechat-miniprogram-testing 分别提供微信
 | [成长企业研究](growth-company-research.md) | 用十五项调查问题连接需求、研发、销售、组织、融资与每股价值，持续复核证据 |
 
 两项进入证券分析师基础技能，投资顾问按项目需要补充。财务调整、现金和估值主模型继续复用现有技能；两位作者对持有与估值的侧重点分别保留，不转成自动买卖、仓位或行业禁令。现有角色可承担这些研究，无需因书籍另设角色。
+
+### 市场周期、共识与下行风险
+
+[市场与信贷周期定位](market-and-credit-cycles.md)用于核查当前定价与融资条件，[共识定价与投资下行风险](investment-consensus-and-downside.md)用于比较隐含预期、压力损失与事后归因。两项进入证券分析师和投资顾问基础技能。版本、阅读范围和应用限制见[霍华德·马克斯两书阅读记录](../docs/howard-marks-reading-notes.md)。
 
 ## 维护
 

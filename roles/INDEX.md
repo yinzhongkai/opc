@@ -17,6 +17,7 @@
 | [build-engineer](build-engineer.md) | 构建工程师 |
 | [ui-engineer](ui-engineer.md) | 用户界面工程师 |
 | [visual-designer](visual-designer.md) | 视觉设计师 |
+| [three-dimensional-asset-reviewer](three-dimensional-asset-reviewer.md) | 三维资产质量评估师 |
 | [video-algorithm-engineer](video-algorithm-engineer.md) | 视频算法工程师 |
 | [audio-dsp-engineer](audio-dsp-engineer.md) | 音频 DSP 工程师 |
 | [graphics-engineer](graphics-engineer.md) | 实时图形工程师 |
