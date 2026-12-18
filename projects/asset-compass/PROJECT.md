@@ -4,8 +4,8 @@
 
 ## 框架基线
 
-- 框架发布标签：`v0.0.7`。
-- 精确框架提交：`91d084606f710740ed21ab5dcfec89f33fa8c4a6`。
+- 框架发布标签：`v0.0.8`。
+- 精确框架提交：`de064771032cff3987511f4a2cf5fd617dfe9889`。
 - OPC 项目长期分支：`project/asset-compass`。
 - 建项开发分支：`feature/asset-compass/project-bootstrap`；建项提交及合并边界通过 Git 历史定位。
 - 工作区版本基线：当前 `driver: git`；成果物仓库为 `git@github.com:yinzhongkai/asset-compass.git`，本地 checkout 为 OPC 同级 `../asset-compass`（`C:/Users/YinZh/Documents/workspace/asset-compass`），演进线为 `main`，精确提交见 [WORKSPACE.yaml](WORKSPACE.yaml)。原 `D:/asset-compass` 记录保留在下述 Git 历史整理回执；2026-10-13 的实际环境无法访问该路径，本次按用户的投资表归档要求启用上述同级目录，配置依据见 D-006。
@@ -20,6 +20,16 @@
 - 最终版本：投资表归档合入 main 并验证后，WORKSPACE.revision、T-010 和成果索引共同引用最终提交。本节仅登记配置事实，不声称更新 STATUS 或批准原工作簿的模型结果。
 
 ## 框架升级记录
+
+### 2026-12-18 升级到 v0.0.8
+
+- 框架超级管理员依据用户要求，将 `project/asset-compass` rebase 到正式发布标签 `v0.0.8`，对应发布合并提交 `de064771032cff3987511f4a2cf5fd617dfe9889`。 [分支策略第 6 节](../../BRANCH_STRATEGY.md#6-公共框架演进发布和项目升级)
+- 升级前本地与远端项目头均为 `dcf63e8a754945259fd29379ddac206520cfc1a4`，工作树干净。恢复标签 `archive/asset-compass-pre-v0.0.8-20261218` 保存该提交，旧项目记录中的提交可通过该标签追溯。
+- 从 `v0.0.7 @ 91d084606f710740ed21ab5dcfec89f33fa8c4a6` 之后按原顺序重放了 33 个项目提交。逐提交核对项目文件树、作者、作者日期和完整提交说明均一致。公共文件树与正式发布一致，重放范围内合并提交数为 0，本页以一个普通提交登记新基线。
+- `v0.0.8` 将市场与信贷周期定位、共识定价与投资下行风险纳入投资顾问和证券分析师的基础技能。已核对 18 名在册成员的有效技能，3 名投资顾问各 15 项，14 名证券分析师各 14 项，项目经理为 1 项。 [市场与信贷周期定位](../../knowledge/market-and-credit-cycles.md) · [共识定价与投资下行风险](../../knowledge/investment-consensus-and-downside.md)
+- 成果物仓库 `git@github.com:yinzhongkai/asset-compass.git` 的本地 `main @ 6a42b987dbbea912e9a7f6de47741580cea4e3f0` 与声明一致，工作树干净。 [工作区声明](WORKSPACE.yaml)
+- 正式发布快照和升级后的项目均通过结构校验及现有 60 项测试，分别核对了 597 和 929 处本地链接。升级差异通过 `git diff --check`。
+- 远端同步使用升级前项目头 `dcf63e8a754945259fd29379ddac206520cfc1a4` 作为 `--force-with-lease` 的预期值，与恢复标签一起原子推送。推送结果以远端项目分支、恢复标签和正式发布标签的回读为准。
 
 ### 2026-11-27 升级到 v0.0.7
 
