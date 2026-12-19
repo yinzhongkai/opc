@@ -163,7 +163,7 @@ H-001 由发起人 project-manager 核对期望结果后关闭。本成员只维
 
 ### 2026 年 12 月期中
 
-用户补录了 11、12 月，未声明结月。[T-060](../TASKS.md#t-060更新实操记录报价并核对12月期中估值) 原始输入为 `5bc3cac3ea9b1aed7e9d3043f251bef11e62c584`，刷新行情后的 `portfolio/实操记录.xlsx` 为 `10afb9dbd4003cd0b0d64be9c850b274c2cfca83`。[T-061](../TASKS.md#t-061补充跨月买入说明) 补充了跨月说明。详细复盘 `portfolio/analysis/latest.json` 及工作簿共同定位于成果物 main `a2cfcbe56a2cb24780a58b548d9788f2bb51aa4e`。口径与待核项见 [A-004 v0.7](A-004-current-review.md)。
+用户补录了 11、12 月，未声明结月。[T-060](../TASKS.md#t-060更新实操记录报价并核对12月期中估值) 原始输入为 `5bc3cac3ea9b1aed7e9d3043f251bef11e62c584`，刷新行情后的 `portfolio/实操记录.xlsx` 为 `10afb9dbd4003cd0b0d64be9c850b274c2cfca83`。[T-061](../TASKS.md#t-061补充跨月买入说明) 补充了跨月说明。详细复盘 `portfolio/analysis/latest.json` 及工作簿共同定位于成果物 main `527ae06845e11427f6dda054eb19497c44fae79f`。口径与待核项见 [A-004 v0.7](A-004-current-review.md)。
 
 ### 2026 年 10 月期中历史定位
 

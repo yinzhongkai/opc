@@ -9,7 +9,7 @@
 - 状态：draft，已核对报价与重算，结月与收益口径待核。
 - 适用范围：用户补录 11、12 月后的期中参考估值。实际持仓和个人收支只保存在成果物仓库。
 - 来源及输入版本：本次用户保存的 `portfolio/实操记录.xlsx` 原样提交 `5bc3cac3ea9b1aed7e9d3043f251bef11e62c584`，SHA-256 `0c311455619b13e713278b9573b415d5f607357e9de5d8b90b021bd06fd672cb`。价格更新后工作簿为 `10afb9dbd4003cd0b0d64be9c850b274c2cfca83`，28790 字节，SHA-256 `786fbe64b69890a150a35b0112626574f11689a3ba5211affc98ba5e6ade3f40`。
-- 存储位置：OPC 仅留核查记录。成果物仓库 `git@github.com:yinzhongkai/asset-compass.git` 的 `portfolio/实操记录.xlsx` 和 `portfolio/analysis/latest.json` 均已核对至 main `a2cfcbe56a2cb24780a58b548d9788f2bb51aa4e`。
+- 存储位置：OPC 仅留核查记录。成果物仓库 `git@github.com:yinzhongkai/asset-compass.git` 的 `portfolio/实操记录.xlsx` 和 `portfolio/analysis/latest.json` 均已核对至 main `527ae06845e11427f6dda054eb19497c44fae79f`。
 - 批准依据：用户本次要求协助更新实操数据。沿用 T-013 的行情范围和 D-005、D-007 的月度分工与本地保存方式。投资安排继续按 A-002 v1.0 及 D-008，D-009 待确认。成果未获整体批准。
 - 版本记录：2026-10-13，v0.1，首次期中复盘，原表未修改；治理版本在 OPC `8b4c040a3d370367eab8bcf5c3aa00f07b250e0e`、详细结果在成果物 `09a2ea6e839cab902a2c5d78699bfd2fa0fa61d3` 可定位。
 - 版本记录：同日 v0.2，按 T-013 写回最新报价，区分美元和 USDT 汇率并更新相关估值。当前记录覆盖更新，历史由 Git 追溯，不另建逐月副本。

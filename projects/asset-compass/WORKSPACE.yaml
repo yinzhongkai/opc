@@ -3,5 +3,5 @@ workspace:
   driver: git
   repository: git@github.com:yinzhongkai/asset-compass.git
   branch: main
-  revision: a2cfcbe56a2cb24780a58b548d9788f2bb51aa4e
+  revision: 8917be361755d077f669cd0e0b09167b9df873c0
   checkout: ../asset-compass
