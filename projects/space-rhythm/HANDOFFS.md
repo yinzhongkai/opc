@@ -1,5 +1,19 @@
 # 行动请求与交接
 
+## H-019：为新工程创建 CMake 预设
+- 发起人：architect
+- 目标：build-engineer-windows-qt
+- 关联任务：新工程预设任务由构建工程师按用户直接指派登记，当前下一号为 T-046。旧工程复现 T-045 保持原状。
+- 授权来源：2026-12-19，用户在架构师会话提出“当前构建工程师按我们之前的讨论创建下preset配置文件”。此前用户已指定 D:\space-rhythm-bak 为原代码、D:\space-rhythm 为新代码，并要求在新目录初始化、创建并提交工程目录结构。
+- 输入与证据：本次针对用户指定的新仓库 D:\space-rhythm，本地 main 起点 71e3f511eef4d1b1a2f94090c6ce57f69ee828ec，无远端。WORKSPACE.yaml 和 D-017 的 58144c029091d8390e6e9616233c522c7423ec0e 指向原代码，不能作为新目录当前提交。本次只创建新目录的预设，不变更全局版本声明、原代码或远端。OPC 基于 716188a367a4118b09d06574400cc66bca7f3989 开立 feature/space-rhythm/t-046-cmake-presets，产品对应 feature/t-046-cmake-presets。
+- 期望结果：在新仓库根创建 CMakePresets.json。以 Windows x64、MSVC 2022、Ninja、CMake 3.31 为基础，提供 Debug、Release 及 CI（RelWithDebInfo）的配置、构建和测试入口。按讨论优先支持内部库 shared 和 static 变体，Qt 保持 shared。按预设隔离 out 下的构建、安装、程序和库输出。采用 app、include、modules 布局，无 src 或前后端分拆。本机路径使用环境变量或被忽略的 CMakeUserPresets.json，避免把机器路径、空工具链或旧 workspace 路径写入公共预设。
+- 未完成事项：核对工作树和工具。D-008 锁定 Qt 6.11.2，本机 D:\qt6121\output 显示 6.12.1，不静默改基线。尚无根 CMakeLists.txt、vcpkg.json 或自定义 triplet。请校验 JSON、用可用的 CMake 列出各类预设并核对引用、输出和版本控制范围。不引入产品源码、编译脚本或依赖下载，不以预设能解析代替编译测试通过。本次用户只要求创建，未要求提交或推送。
+- 状态：accepted
+- 创建日期：2026-12-19
+- 接收反馈：2026-12-19，build-engineer-windows-qt 已接收并登记 [T-046](TASKS.md)。核对新库 main 与指定起点一致，已建立对应开发分支。范围限新工程根预设创建与静态验证。
+- 处理结果与证据：2026-12-19，build-engineer-windows-qt 已在新库创建 `CMakePresets.json`。初版六组预设及两个 CI 工作流已按用户要求精简为 `debug`、`release` 两组，JSON 使用多行缩进。2026-12-20 复验 Schema、配置/构建/测试入口及输出隔离通过，按用户要求在产品开发分支提交 `c85844c`。版本摘要和使用约束见 [T-046](TASKS.md)。未实际配置、编译或运行测试，未合并或推送。
+- 关闭或取消依据：暂无
+
 ## H-018：迁移完整产品工程根到项目 workspace
 - 发起人：project-manager
 - 目标：build-engineer-windows-qt

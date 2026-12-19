@@ -1,5 +1,28 @@
 # 项目任务
 
+## T-046：为新工程创建 Windows x64 CMake 预设
+- 负责人：build-engineer-windows-qt
+- 状态：completed
+- 授权来源与日期：2026-12-19，用户在架构师会话直接要求“当前构建工程师按我们之前的讨论创建下preset配置文件”，见 [H-019](HANDOFFS.md)。
+- 变更类型：feature
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，目标 `project/space-rhythm`。
+- OPC 合入前目标提交：开工时目标及本地远端跟踪引用均为 `716188a367a4118b09d06574400cc66bca7f3989`，合入前另行复核。
+- 成果物仓库及开发分支：用户指定的新本地仓库 `D:\space-rhythm`，无远端，从干净的 `main`（`71e3f511eef4d1b1a2f94090c6ce57f69ee828ec`）建立 `feature/t-046-cmake-presets`。
+- 成果物仓库合入后的最终提交：尚无，产品开发分支的本地提交为 `c85844c10bc38eaaf1f95d08a336ee2080ac7716`，尚未合入 main。
+- 目标与范围：只在新工程根创建 `CMakePresets.json`，按用户最新要求只保留 `debug`、`release` 两组配置及同名构建和测试入口，JSON 使用多行缩进。按预设隔离构建、安装、程序和库输出，本机路径独立配置。
+- 输入与依赖：H-019、新工程目录骨架与忽略规则、[D-002～D-008、D-017](DECISIONS.md)。用户将新旧代码分开，WORKSPACE 及 D-017 的 `58144c0` 仍对应原工程。本任务不切换两套历史，不改原工程、T-045 或工作区声明。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人自查 JSON、CMake 3.31 预设枚举、继承与引用、输出隔离及 Git 范围。当前没有根 CMakeLists.txt，不包含真实配置、编译、运行测试或依赖安装。
+- 当前成果与验证：2026-12-19，用户要求仅保留 debug、release 并整理为多行 JSON，重开 T-046、移除 CI 工作流和独立静态库变体后完成，保留动态库默认值。2026-12-20 复验 CMake 3.31 Schema、CMake/CTest 枚举和两组 `cmake -N --preset` 变量展开通过，输出按预设隔离。文件 SHA-256 为 `0B6C0B5E563F0A91541EEAACB812493428F0A8E2DAA60A052CB58B660CC3955E`。
+- 初版进展：新工程根已创建预设。沿用 A-013 的三个基础名 `windows-msvc-x64-debug`、`windows-msvc-x64-release`、`ci-windows-msvc-x64`，默认 `BUILD_SHARED_LIBS=ON`，追加 `-static` 切换为 OFF。两种模式均用 Ninja、MSVC v143 x64、C17/C++20 和动态 CRT。仅未显式指定类型的 `add_library` 目标跟随该开关。
+- 成果与验证证据：`D:\space-rhythm\CMakePresets.json`，初版 SHA-256 `5FC2A495AA48E438EF884C0D1721F3C1260A0E1483822D4C523E092434B9FE80`。产品仓库仅新增这一文件，`out/` 与 `CMakeUserPresets.json` 已由原规则忽略。
+- 追加修订：2026-12-19，用户要求“再简化一些”，重开 T-046 并完成精简。176 行减至 92 行，Schema 通过，六组预设展开结果与初版一致。该版 SHA-256 `1587F2D54156A1EB0B72D2465A5E0A3472868C8E8D9D55BF17213993C2C469BF`。
+- 六组预设历史自查：VS Build Tools 的 CMake/CTest 3.31.6-msvc6、Ninja 1.12.1。JSON 重复键检查及随附 schema 校验通过。执行 `cmake --list-presets=all`、`cmake --build --list-presets`、`ctest --list-presets`、`cmake --workflow --list-presets`，配置、构建、测试各 6 个，CI 工作流 2 个。逐项 `cmake -N --preset <name>` 验证变量展开，检查继承、引用及 `out/{build,install,bin,lib}/<name>` 共 24 条路径无跨预设冲突。模拟 VS 目标变量为 x86 或 arm64 时无可选配置。
+- 使用边界：命令行需 VS 2022 x64 开发环境及 PATH 中的 Ninja。用环境变量 `Qt6_ROOT` 指向 6.11.2 动态 SDK，按需提供 `CMAKE_TOOLCHAIN_FILE`。未指定机器路径、Qt 6.12.1 或不存在的 triplet。实际编译器架构、Qt 精确版本与动态链接须在工程接入后验证。本轮未生成构建树、运行产品测试或启用远程 CI。
+- 合并与清理状态：2026-12-20 用户要求本地提交。未合并、推送或清理分支。
+- 阻塞与下一位行动人：本轮范围无阻塞。结果已记入 H-019，待发起人 architect 核对关闭。
+- 更新日期：2026-12-20。
+
 ## T-045：协助用户从干净目录手动完整复现项目
 - 负责人：project-manager
 - 状态：in_progress
