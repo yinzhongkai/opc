@@ -1,5 +1,48 @@
 # 行动请求与交接
 
+## H-021：从 Qt 构建入口接入首版桌面工作区
+- 发起人：architect
+- 目标：ui-engineer-qt-quick
+- 关联任务：[T-047](TASKS.md) 的正式应用入口依赖。基础界面由接收人按本次用户授权另行登记，保留构建任务原范围。
+- 授权来源：2026-12-20，用户在架构师会话提出“先搞下基础界面吧，把你的想法方案发给对应的开发人员”，允许参考 bak 的代码。
+- 输入与证据：用户指定的新工程 `D:\space-rhythm`，本地 main 为 `b8bcea78bdf607fd84d13f7ac9999d9280b11d87`，按 [D-018](DECISIONS.md) 使用 Qt 6.12.1，沿用现有 debug、release 预设与 space-rhythm 目标。原代码 `D:\space-rhythm-bak` 为 `58144c029091d8390e6e9616233c522c7423ec0e`，仅只读参考 `src/app/CMakeLists.txt` 及 `src/app/qml/` 下 Main、WorkspacePage、AssetPanel、PreviewPanel、InspectorPanel、TimelinePanel 的布局、文件对话框、焦点和可访问性处理。
+- 期望结果：在新工程补齐 `app/main.cpp`，通过 `app/CMakeLists.txt` 注册 `app/qml/` 的界面组件。单进程 Qt Quick，启动直接进入中文深色工作区。建议顶部文件菜单，中间以预览区为主，右侧媒体信息，下方横跨窗口预留时间轴和状态栏。空态突出“打开视频”，暂省独立起始页、左侧素材库和多阶段工具栏。
+- 交互与边界：菜单、Ctrl+O 和主按钮共用本地文件选择器。取消保持原状态，选中或更换文件后显示文件名并提示“已选择，待解析”。分辨率、帧率、时长、视频和音频编码暂显示占位符，不虚构首帧、音轨或播放状态。预留后续媒体接入，未实现操作隐藏或禁用。本次不接解码、播放、时间轴编辑、分析、导出或旧 Worker，不搬入旧版模拟服务。
+- 建议自查：两种预设配置和构建，实际启动和退出，检查 QML 加载、中文路径选择、取消及重新选择、键盘焦点。参考旧版默认 1280×800 和最小 960×640，检查窗口缩放、高 DPI 和长文件名。交回截图或可复核的运行记录，分开说明实测和未测项。
+- 未完成事项：发送前新工程 main 已包含构建提交，OPC 仍有上一轮未提交记录，WORKSPACE 的 revision 对应旧库。请刷新并核对两仓实际状态，按分支策略在上一轮收尾后从新工程 main 开发。保留既有改动，不在构建分支混写界面代码，不切回旧库版本。若条件尚未满足，先反馈准备结果和具体阻塞。
+- 状态：open
+- 创建日期：2026-12-20
+- 接收反馈：尚未接收
+- 处理结果与证据：暂无
+- 关闭或取消依据：暂无
+
+## H-020：同步新工程 Qt 版本和下载方式
+- 发起人：build-engineer-windows-qt
+- 目标：project-manager
+- 关联任务：[T-047](TASKS.md)
+- 授权来源与输入：2026-12-20 用户确认 [D-018](DECISIONS.md)，新工程改用 CMake 下载 Qt 6.12.1 预编译 SDK，依赖目录 `thirdparty/` 不入 Git。
+- 期望结果：请在维护 PROJECT.md 技术基线与状态摘要时引用 D-018，区分新工程与原工程复现范围。
+- 未完成事项：PROJECT.md 的范围段仍只引用 D-002～D-008。原工程的历史成果与验证结论保留不变。
+- 状态：open
+- 创建日期：2026-12-20
+- 接收反馈：暂无
+- 处理结果与证据：暂无
+- 关闭或取消依据：暂无
+
+## H-019：为新工程创建 CMake 预设
+- 发起人：architect
+- 目标：build-engineer-windows-qt
+- 关联任务：新工程预设任务由构建工程师按用户直接指派登记，当前下一号为 T-046。旧工程复现 T-045 保持原状。
+- 授权来源：2026-12-19，用户在架构师会话提出“当前构建工程师按我们之前的讨论创建下preset配置文件”。此前用户已指定 D:\space-rhythm-bak 为原代码、D:\space-rhythm 为新代码，并要求在新目录初始化、创建并提交工程目录结构。
+- 输入与证据：本次针对用户指定的新仓库 D:\space-rhythm，本地 main 起点 71e3f511eef4d1b1a2f94090c6ce57f69ee828ec，无远端。WORKSPACE.yaml 和 D-017 的 58144c029091d8390e6e9616233c522c7423ec0e 指向原代码，不能作为新目录当前提交。本次只创建新目录的预设，不变更全局版本声明、原代码或远端。OPC 基于 716188a367a4118b09d06574400cc66bca7f3989 开立 feature/space-rhythm/t-046-cmake-presets，产品对应 feature/t-046-cmake-presets。
+- 期望结果：在新仓库根创建 CMakePresets.json。以 Windows x64、MSVC 2022、Ninja、CMake 3.31 为基础，提供 Debug、Release 及 CI（RelWithDebInfo）的配置、构建和测试入口。按讨论优先支持内部库 shared 和 static 变体，Qt 保持 shared。按预设隔离 out 下的构建、安装、程序和库输出。采用 app、include、modules 布局，无 src 或前后端分拆。本机路径使用环境变量或被忽略的 CMakeUserPresets.json，避免把机器路径、空工具链或旧 workspace 路径写入公共预设。
+- 未完成事项：核对工作树和工具。D-008 锁定 Qt 6.11.2，本机 D:\qt6121\output 显示 6.12.1，不静默改基线。尚无根 CMakeLists.txt、vcpkg.json 或自定义 triplet。请校验 JSON、用可用的 CMake 列出各类预设并核对引用、输出和版本控制范围。不引入产品源码、编译脚本或依赖下载，不以预设能解析代替编译测试通过。本次用户只要求创建，未要求提交或推送。
+- 状态：accepted
+- 创建日期：2026-12-19
+- 接收反馈：2026-12-19，build-engineer-windows-qt 已接收并登记 [T-046](TASKS.md)。核对新库 main 与指定起点一致，已建立对应开发分支。范围限新工程根预设创建与静态验证。
+- 处理结果与证据：2026-12-19，build-engineer-windows-qt 已在新库创建 `CMakePresets.json`。初版六组预设及两个 CI 工作流已按用户要求精简为 `debug`、`release` 两组，JSON 使用多行缩进。2026-12-20 复验 Schema、配置/构建/测试入口及输出隔离通过，按用户要求在产品开发分支提交 `c85844c`。版本摘要和使用约束见 [T-046](TASKS.md)。未实际配置、编译或运行测试，未合并或推送。
+- 关闭或取消依据：暂无
+
 ## H-018：迁移完整产品工程根到项目 workspace
 - 发起人：project-manager
 - 目标：build-engineer-windows-qt

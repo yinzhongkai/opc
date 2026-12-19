@@ -31,6 +31,7 @@
 
 ## 目标与约束
 
+- 新工程的[代码风格](artifacts/A-040-code-style.md)由 OPC 维护。文件格式按 [D-019](DECISIONS.md) 执行。新工程和本项目资料的所有文本文件统一使用 UTF-8（无 BOM）编码和 Unix LF（`\n`）换行。
 - 目标：面向需要快速制作卡点内容的桌面音视频创作者，交付 Windows x64 独立桌面应用；一期以“视频到可编辑节奏音轨”为差异化主流程，以“音频到少量视觉模板”为配套流程，共用可编辑节奏事件时间线。依据 [D-001](DECISIONS.md) 与已批准的 [A-002 0.2](artifacts/A-002-audio-visual-rhythm-product-brief.md)。
 - 范围：一期覆盖素材导入、分析、事件编辑与锁定、试听、项目保存/恢复、预览及安全导出；界面使用 Qt Quick/QML，算法核心使用 C/C++，目标平台与构建基线按 D-002～D-008 执行。
 - 工程位置：按 [D-017](DECISIONS.md)，唯一产品工程根为独立仓库 `git@github.com:yinzhongkai/space-rhythm.git`，当前内容基线为 `58144c0`；本机建议按 [WORKSPACE.yaml](WORKSPACE.yaml) 检出到 OPC 同级 `../space-rhythm`。CMake/preset/vcpkg 入口以及 `cmake/`、`src/`、`tests/`、`tooling/` 和工程 `docs/` 均在该仓库根；历史工作流保存在 `.github/disabled-workflows/`，GitHub Actions 继续停用。项目管理资料、成果和验证证据留在 OPC 的 `projects/space-rhythm/`。

@@ -1,5 +1,66 @@
 # 项目任务
 
+## T-047：为新工程接入分层 CMake 构建
+- 负责人：build-engineer-windows-qt
+- 状态：completed
+- 授权来源与日期：2026-12-20，用户在构建工程师会话直接要求“下一步编写cmake吧，可以看下Z:\workspace\rbww-system目录下cmake的结构”。
+- 变更类型：feature，延续 T-046 所在的同一轮 CMake 开发。
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，目标 `project/space-rhythm`。
+- OPC 合入前目标提交：开工时目标及本地远端跟踪引用均为 `716188a367a4118b09d06574400cc66bca7f3989`，合入前另行复核。
+- 成果物仓库及开发分支：用户指定的新本地仓库 `D:\space-rhythm`，`feature/t-046-cmake-presets` 从 T-046 提交 `c85844c10bc38eaaf1f95d08a336ee2080ac7716` 继续，目标 main 仍为 `71e3f511eef4d1b1a2f94090c6ce57f69ee828ec`，无远端。
+- 成果物仓库合入后的最终提交：尚未合入。
+- 目标与范围：在现有目录中接入根工程、内部模块、Qt 应用与 CTest，沿用 debug、release 两套预设。只读参考 rbww-system 的分层和目标写法，不引入业务实现或下载安装依赖。
+- 输入与依赖：T-046、新库目录、[H-019](HANDOFFS.md) 的新旧仓库区分及 [D-002～D-008](DECISIONS.md)。不切换到 WORKSPACE 中原工程的历史。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人自查两套预设的配置、构建、测试入口与输出隔离，验证内部库链接方式，区分构建检查和真实应用验证。
+- 追加范围：2026-12-20 用户确认 [D-018](DECISIONS.md)，重开本项，使用 CMake 下载 Qt 6.12.1 Windows x64 预编译包至 thirdparty/，检查包哈希、缓存、Git 忽略和 Qt 组件可用性。关联 [H-020](HANDOFFS.md)。
+- 初版进展与证据：在新库增加根、app、modules、10 个模块及 tests 的 CMakeLists.txt，共用 cmake/modules/SpaceRhythmModule.cmake。空模块只传递 include 路径，列入实现文件后跟随 BUILD_SHARED_LIBS。保留现有预设。测试代码仅在 tests/contract/runtime.c、runtime_test.cpp，检查 C17 与 C++20 跨库共享同一线程的 CRT 状态。
+- 自查结果：VS 2022 x64，MSVC 19.44.35230.0，Windows SDK 10.0.26100.0，CMake/CTest 3.31.6-msvc6，Ninja 1.12.1。对 debug、release 依次运行 `cmake --preset <name>`、`cmake --build --preset <name>`、`ctest --preset <name>`，各 1/1 通过，二次构建无待执行项。另在 out/build/t-047-checks 隔离目录验证 BUILD_SHARED_LIBS=OFF，两种构建各 1/1 通过。dumpbin 核实四者均为 x64，只有动态版本导入 build-contract.dll，均使用对应动态 CRT。
+- 初版验证边界：关闭 BUILD_TESTING 后无测试目标，因暂无其他编译目标，CMake 提示输出和编译数据库变量未使用。新库尚无 app/main.cpp，默认跳过应用。独立检查确认提供入口后缺少 Qt 6.11.2 会在 find_package 失败，未编译或运行 Qt 应用。
+- 追加修订：2026-12-20 用户要求按字母排序，重开本项并完成调整。根 CMakeLists.txt 先接入 app 再接入 modules，工具集与预设不变。debug 和 release 复验配置、构建成功，CTest 各 1/1 通过，应用仍因缺少入口跳过。
+- 目录清理：2026-12-20 按用户要求删除 cmake/modules 和 tests/contract 中已被本轮文件替代的两个 .gitkeep。逐项核对其余 56 个仍用于保留空目录，git diff --check 通过。
+- 追加修订：2026-12-20 用户要求移除自定义模块函数，重开并完成。删除封装文件和根引用，10 个空模块直接使用原生 add_library 与 INTERFACE 头文件路径，后续加入实现时需显式列出源码并将路径作用域改为 PUBLIC。测试库直接使用 add_library，保留 BUILD_SHARED_LIBS 切换。cmake/modules 清空后恢复原 .gitkeep。新工程中已无封装引用，Debug、Release 各自动态和静态四组清理后重编，CTest 各 1/1 通过，dumpbin 复核链接方式符合预期。应用仍缺入口，未参与验证。
+- D-018 实现：2026-12-20 已在新工程接入 cmake/DownloadQt.cmake，app/CMakeLists.txt 精确查找动态 Qt 6.12.1，CMakePresets.json 同步使用说明。第三方包与 SDK 放在 Git 忽略的 thirdparty/qt/ 下。官方 qtbase、qtdeclarative 均为 Windows MSVC 2022 x64 构建 6.12.1-0-202611180427，SHA-256 实测分别为 `7e96dac9569f350c4e328be9f4a53ed18175ebfeec3e997cdd16832582ceb71e`、`00e0c3b59893fdb19379a50d695a795ba0264c5038c99b6f291f5b42752ebbe1`，匹配官方仓库摘要。初次解压发现归档直接包含 bin、lib 等，已修正目的目录为 thirdparty/qt/6.12.1/msvc2022_64。
+- D-018 自查：`cmake -P cmake/DownloadQt.cmake` 成功，重复运行和两套预设复用缓存，压缩包时间戳未变。git check-ignore 命中，thirdparty 下跟踪及未忽略文件均为 0。out/build/t-047-checks 中独立入口加载实际应用构建文件，临时将 SDK 的 bin 加入进程 PATH，使用 offscreen 创建 Qt Quick 对象并核验运行时版本，Debug、Release 下 Qt 和 C/C++ 测试各 2/2 通过。
+- 当前验证边界：两套实际预设均在独立构建目录定位到本地 Qt6Core、Gui、Qml、Quick。应用配置不再跳过缺失入口，当前缺 app/main.cpp，生成阶段报错。独立测试入口未写入 app，未生成正式产品。
+- 追加修订：2026-12-20 按用户建议重开本项并将 DownloadQt.cmake 的唯一引入点移至根 CMakeLists.txt 的子目录接入之前。app 保留 Qt 组件查找、动态库检查、应用定义与安装。使用实际两套预设及 out/build/t-047-checks/root-qt-{debug,release} 临时入口复验，Qt 缓存命中，Debug、Release 均通过编译、CTest 1/1、Qt Quick 离屏运行和 bin/space-rhythm.exe 安装路径检查。未新增正式入口，未验证独立部署。
+- 测试目录修订：2026-12-20 按用户要求重开并完成 tests 分层。tests/CMakeLists.txt 按字母顺序接入 10 个模块和 contract，每个 tests/<module>/CMakeLists.txt 独立定义程序，跟随工作树的 module-<module> 库名。各模块有 *_test.cpp 时查找 GTest、生成独立程序并注册带模块前缀和标签的用例。现有构建契约移入 tests/contract/CMakeLists.txt。
+- 自查：out/build/t-047-checks 中以临时应用入口验证两套预设，contract 各 1/1 通过，关闭 BUILD_TESTING 后无测试目录。临时 GoogleTest 1.17.0 归档首次与浮动分支摘要不符，核对原项目 vcpkg 基线 9e593bb18ea69cc5095e012465dcd675a822ed0d 的 SHA-512 及发布包 SHA-256 相符后，仅在 out 下构建。12 份测试 CMake 文件与验证副本逐一比对一致，临时用例验证 10 个独立程序、单独构建 audio、标签筛选和同名区分，含 contract 共 12/12 通过。正式工程当前仅有 contract 测试，未新增业务用例、正式 app/main.cpp 或 GTest 安装流程。
+- 测试清理：2026-12-20 用户明确要求删除 tests/contract，已移除该目录的三个文件和 tests/CMakeLists.txt 中的子目录引用。10 个测试模块与业务模块名称、顺序一致。保留工作树中已有的 tests-<module> 命名与显式空 sources 列表。复用 out 中临时应用入口重新生成 Debug 和 Release，均无契约测试目标，CTest 各发现 0 项。预设继续对无用例报错。
+- 合并与清理状态：未提交、合并、推送或清理分支。
+- 阻塞与下一位行动人：Qt 依赖下载和校验已完成。应用构建待入口源码，项目说明同步见 H-020。
+- 追加修订：2026-12-20 用户确认按建议消除可选 Vulkan 头文件提示，重开本项并完成。新库 main 已包含构建提交 `b8bcea78bdf607fd84d13f7ac9999d9280b11d87`。按用户要求在已告知的 `feature/t-048-basic-workspace` 现有工作树中，仅给 `app/CMakeLists.txt` 和 `tests/ui/CMakeLists.txt` 的 Qt 查找增加 `QUIET`，保留 `EXACT REQUIRED` 和已有界面改动。未切换分支或提交。
+- 复验：正式应用入口已在该工作树中提供。临时将缓存的 Qt 6.12.1 的 bin 加入进程 PATH，debug、release 的 CMake 配置与构建均通过，WrapVulkanHeaders 提示均为 0，CTest 的 ui-workspace 离屏测试各通过 1/1。独立示例模拟缺少必需的 Qt Quick，配置仍按预期失败。项目说明同步仍见 H-020。
+- 产品提交：2026-12-21 按用户要求在 `feature/t-048-basic-workspace` 提交 `0c658653cf6cbae3b3ee3cb05a0f21a93daf95c6`，仅包含应用和 UI 测试的两条 Qt 查找语句。原未跟踪的 `tests/ui/CMakeLists.txt` 只提交首行。其余 UI 代码仍在工作区，以上双配置验证基于含这些代码的工作区。已核对提交差异，未合并或推送。
+- 代码风格：2026-12-21 用户要求把本轮约定写入新工程，重开并完成本项的文档补充。当时在同一产品分支新增代码风格文档与 `.editorconfig`，记录目录与目标命名、分层 CMake、Qt 和测试、预设 JSON 及已采用的 C++ 默认写法。移除文档目录的空占位文件。核对 11 个相对链接、4 段 CMake、Release JSON、10 组模块和测试命名，13 个文件名的缩进匹配检查通过。对比 65 份既有文件哈希均未变化。当时文档与配置未提交。
+- 文档位置：2026-12-21，用户指定代码风格正文存放在 OPC。project-manager 已将其移至 [A-040](artifacts/A-040-code-style.md)，产品库保留格式配置并恢复空目录占位文件。
+- 安装修订：2026-12-21 用户反馈双击已安装程序缺少 DLL，确认按建议修改，重开并完成本项。沿用新库 `feature/t-048-basic-workspace` 的 `0c65865` 和已有界面工作树。根工程引入 `GNUInstallDirs`，应用按 `CMAKE_INSTALL_BINDIR` 安装并执行 `qt_generate_deploy_qml_app_script`。缓存的 Qt 6.12.1 缺少翻译包，使用 `NO_TRANSLATIONS`。2026-12-21 按用户要求在该产品分支提交 `eb7c03ec794dadae1ac5e2e87a1f03e611ddf9cf`，仅含根目录和 app 的 CMake 安装修订。下述验证基于含未提交 UI 代码的工作树。未合并、推送。
+- 自查：VS 2022 x64 下，debug 和 release 分别完成配置、构建与安装，CTest 各通过 1/1。仅保留 Windows 系统路径并清除 Qt 搜索路径后，两套安装目录的 EXE 在本机后台启动并响应，检查到的 26 个 Qt 相关模块各自来自对应安装目录。另用独立 Debug 构建验证 `CMAKE_INSTALL_BINDIR=runtime` 和 `cmake --install --prefix`，程序、Qt DLL 和 qt.conf 均随目录调整。未在其他机器验证。
+- 更新日期：2026-12-21。
+
+## T-046：为新工程创建 Windows x64 CMake 预设
+- 负责人：build-engineer-windows-qt
+- 状态：completed
+- 授权来源与日期：2026-12-19，用户在架构师会话直接要求“当前构建工程师按我们之前的讨论创建下preset配置文件”，见 [H-019](HANDOFFS.md)。
+- 变更类型：feature
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，目标 `project/space-rhythm`。
+- OPC 合入前目标提交：开工时目标及本地远端跟踪引用均为 `716188a367a4118b09d06574400cc66bca7f3989`，合入前另行复核。
+- 成果物仓库及开发分支：用户指定的新本地仓库 `D:\space-rhythm`，无远端，从干净的 `main`（`71e3f511eef4d1b1a2f94090c6ce57f69ee828ec`）建立 `feature/t-046-cmake-presets`。
+- 成果物仓库合入后的最终提交：尚无，产品开发分支的本地提交为 `c85844c10bc38eaaf1f95d08a336ee2080ac7716`，尚未合入 main。
+- 目标与范围：只在新工程根创建 `CMakePresets.json`，按用户最新要求只保留 `debug`、`release` 两组配置及同名构建和测试入口，JSON 使用多行缩进。按预设隔离构建、安装、程序和库输出，本机路径独立配置。
+- 输入与依赖：H-019、新工程目录骨架与忽略规则、[D-002～D-008、D-017](DECISIONS.md)。用户将新旧代码分开，WORKSPACE 及 D-017 的 `58144c0` 仍对应原工程。本任务不切换两套历史，不改原工程、T-045 或工作区声明。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人自查 JSON、CMake 3.31 预设枚举、继承与引用、输出隔离及 Git 范围。当前没有根 CMakeLists.txt，不包含真实配置、编译、运行测试或依赖安装。
+- 当前成果与验证：2026-12-19，用户要求仅保留 debug、release 并整理为多行 JSON，重开 T-046、移除 CI 工作流和独立静态库变体后完成，保留动态库默认值。2026-12-20 复验 CMake 3.31 Schema、CMake/CTest 枚举和两组 `cmake -N --preset` 变量展开通过，输出按预设隔离。文件 SHA-256 为 `0B6C0B5E563F0A91541EEAACB812493428F0A8E2DAA60A052CB58B660CC3955E`。
+- 初版进展：新工程根已创建预设。沿用 A-013 的三个基础名 `windows-msvc-x64-debug`、`windows-msvc-x64-release`、`ci-windows-msvc-x64`，默认 `BUILD_SHARED_LIBS=ON`，追加 `-static` 切换为 OFF。两种模式均用 Ninja、MSVC v143 x64、C17/C++20 和动态 CRT。仅未显式指定类型的 `add_library` 目标跟随该开关。
+- 成果与验证证据：`D:\space-rhythm\CMakePresets.json`，初版 SHA-256 `5FC2A495AA48E438EF884C0D1721F3C1260A0E1483822D4C523E092434B9FE80`。产品仓库仅新增这一文件，`out/` 与 `CMakeUserPresets.json` 已由原规则忽略。
+- 追加修订：2026-12-19，用户要求“再简化一些”，重开 T-046 并完成精简。176 行减至 92 行，Schema 通过，六组预设展开结果与初版一致。该版 SHA-256 `1587F2D54156A1EB0B72D2465A5E0A3472868C8E8D9D55BF17213993C2C469BF`。
+- 六组预设历史自查：VS Build Tools 的 CMake/CTest 3.31.6-msvc6、Ninja 1.12.1。JSON 重复键检查及随附 schema 校验通过。执行 `cmake --list-presets=all`、`cmake --build --list-presets`、`ctest --list-presets`、`cmake --workflow --list-presets`，配置、构建、测试各 6 个，CI 工作流 2 个。逐项 `cmake -N --preset <name>` 验证变量展开，检查继承、引用及 `out/{build,install,bin,lib}/<name>` 共 24 条路径无跨预设冲突。模拟 VS 目标变量为 x86 或 arm64 时无可选配置。
+- 使用边界：命令行需 VS 2022 x64 开发环境及 PATH 中的 Ninja。用环境变量 `Qt6_ROOT` 指向 6.11.2 动态 SDK，按需提供 `CMAKE_TOOLCHAIN_FILE`。未指定机器路径、Qt 6.12.1 或不存在的 triplet。实际编译器架构、Qt 精确版本与动态链接须在工程接入后验证。本轮未生成构建树、运行产品测试或启用远程 CI。
+- 合并与清理状态：2026-12-20 用户要求本地提交。未合并、推送或清理分支。
+- 阻塞与下一位行动人：本轮范围无阻塞。结果已记入 H-019，待发起人 architect 核对关闭。
+- 更新日期：2026-12-20。
+
 ## T-045：协助用户从干净目录手动完整复现项目
 - 负责人：project-manager
 - 状态：in_progress
