@@ -32,6 +32,8 @@
 - 追加修订：2026-12-20 用户确认按建议消除可选 Vulkan 头文件提示，重开本项并完成。新库 main 已包含构建提交 `b8bcea78bdf607fd84d13f7ac9999d9280b11d87`。按用户要求在已告知的 `feature/t-048-basic-workspace` 现有工作树中，仅给 `app/CMakeLists.txt` 和 `tests/ui/CMakeLists.txt` 的 Qt 查找增加 `QUIET`，保留 `EXACT REQUIRED` 和已有界面改动。未切换分支或提交。
 - 复验：正式应用入口已在该工作树中提供。临时将缓存的 Qt 6.12.1 的 bin 加入进程 PATH，debug、release 的 CMake 配置与构建均通过，WrapVulkanHeaders 提示均为 0，CTest 的 ui-workspace 离屏测试各通过 1/1。独立示例模拟缺少必需的 Qt Quick，配置仍按预期失败。项目说明同步仍见 H-020。
 - 产品提交：2026-12-21 按用户要求在 `feature/t-048-basic-workspace` 提交 `0c658653cf6cbae3b3ee3cb05a0f21a93daf95c6`，仅包含应用和 UI 测试的两条 Qt 查找语句。原未跟踪的 `tests/ui/CMakeLists.txt` 只提交首行。其余 UI 代码仍在工作区，以上双配置验证基于含这些代码的工作区。已核对提交差异，未合并或推送。
+- 代码风格：2026-12-21 用户要求把本轮约定写入新工程，重开并完成本项的文档补充。当时在同一产品分支新增代码风格文档与 `.editorconfig`，记录目录与目标命名、分层 CMake、Qt 和测试、预设 JSON 及已采用的 C++ 默认写法。移除文档目录的空占位文件。核对 11 个相对链接、4 段 CMake、Release JSON、10 组模块和测试命名，13 个文件名的缩进匹配检查通过。对比 65 份既有文件哈希均未变化。当时文档与配置未提交。
+- 文档位置：2026-12-21，用户指定代码风格正文存放在 OPC。project-manager 已将其移至 [A-040](artifacts/A-040-code-style.md)，产品库保留格式配置并恢复空目录占位文件。
 - 安装修订：2026-12-21 用户反馈双击已安装程序缺少 DLL，确认按建议修改，重开并完成本项。沿用新库 `feature/t-048-basic-workspace` 的 `0c65865` 和已有界面工作树。根工程引入 `GNUInstallDirs`，应用按 `CMAKE_INSTALL_BINDIR` 安装并执行 `qt_generate_deploy_qml_app_script`。缓存的 Qt 6.12.1 缺少翻译包，使用 `NO_TRANSLATIONS`。2026-12-21 按用户要求在该产品分支提交 `eb7c03ec794dadae1ac5e2e87a1f03e611ddf9cf`，仅含根目录和 app 的 CMake 安装修订。下述验证基于含未提交 UI 代码的工作树。未合并、推送。
 - 自查：VS 2022 x64 下，debug 和 release 分别完成配置、构建与安装，CTest 各通过 1/1。仅保留 Windows 系统路径并清除 Qt 搜索路径后，两套安装目录的 EXE 在本机后台启动并响应，检查到的 26 个 Qt 相关模块各自来自对应安装目录。另用独立 Debug 构建验证 `CMAKE_INSTALL_BINDIR=runtime` 和 `cmake --install --prefix`，程序、Qt DLL 和 qt.conf 均随目录调整。未在其他机器验证。
 - 更新日期：2026-12-21。

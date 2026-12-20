@@ -1,5 +1,15 @@
 # 项目决定
 
+## D-019：项目文本统一使用 UTF-8 和 Unix LF
+- 状态：confirmed
+- 提出者与确认人：本会话用户，项目默认最终确认人。
+- 确认来源与日期：2026-12-21，用户要求补充代码风格，检查所有文件并直接修正不符合要求的编码和换行。
+- 结果：所有文本文件统一使用 UTF-8（无 BOM）编码和 Unix LF（`\n`）换行。编辑器使用 `.editorconfig`，Git 通过 `.gitattributes` 以 LF 检出文本文件。
+- 适用范围与影响：太空律动新工程和 OPC 的 `projects/space-rhythm/` 项目资料，包括源码、脚本、配置、测试和文档。二进制文件、外部依赖和构建输出保持原样。
+- 关联任务与成果：[T-047](TASKS.md) 的[新工程代码风格](artifacts/A-040-code-style.md)按用户要求统一放在 OPC，保留既有缩进和命名约定。产品仓库保留 `.editorconfig` 和 `.gitattributes`。
+- 替代关系：无。
+- 记录人及更新日期：project-manager，2026-12-21。
+
 ## D-018：新工程使用 CMake 下载 Qt 6.12.1 预编译 SDK
 - 状态：confirmed
 - 提出者与确认人：本会话用户，项目默认最终确认人。
