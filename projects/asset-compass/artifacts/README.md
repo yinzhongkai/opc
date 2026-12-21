@@ -12,6 +12,7 @@
 | A-006 | [ETF底仓与止盈回补策略历史回测记录](A-006-etf-exit-backtest.md) | OPC 核查摘要；成果物仓库 `research/etf-exit-backtest/` 保存报告、决定、数据、脚本和图表 | investment-advisor | [T-019](../TASKS.md#t-019回测etf底仓与止盈回补策略)、[T-020](../TASKS.md#t-020记录回测结论并同步双仓库远程) | v1.1；成果物 main `6a42b987dbbea912e9a7f6de47741580cea4e3f0`，原计算结果不变 | draft（历史研究及作者验证）；暂不启用决定已确认 | [D-008](../DECISIONS.md#d-008维持现行准则并暂不启用etf止盈回补) 仅确认维持现行准则、暂不启用候选 |
 | A-007 | [投资组合与长期准则风险重评](A-007-portfolio-policy-reassessment.md) | OPC 治理评估；个人明细留在既有成果物输入及本次分析回复 | investment-advisor | [T-021](../TASKS.md#t-021结合新增技能重评组合与长期投资准则) | v1.0；只读输入基线 `6a42b987dbbea912e9a7f6de47741580cea4e3f0`；本轮没有成果物修改 | draft（基于 10 月期中快照的有界重评，候选待确认） | 尚无；[D-009](../DECISIONS.md#d-009组合风险预算流动性底线及etf到期规则的改进候选) 仍为 proposed。原评估基于 A-002 v1.0，ETF 后续计划见 D-010 |
 | A-008 | VOO 定投实操页及填报说明 | 本机 `asset-compass` 的 `portfolio/实操记录.xlsx` 和 `README.md` | investment-advisor | [T-064](../TASKS.md#t-064调整实操记录中的voo工作表)、[T-065](../TASKS.md#t-065更新voo美元报价和人民币市值公式)、[T-066](../TASKS.md#t-066提交用户最新保存的实操记录) | v1.1，2026-12-19，main `8917be361755d077f669cd0e0b09167b9df873c0`，用户再次保存，数据和公式同 T-065 | draft（已核对美元报价及人民币折算） | 保留 D-007 本地版本管理。未批准投资渠道或交易 |
+| A-009 | [分部估值与指数穿透复核](A-009-segment-valuation.md) | OPC 复核方法和核对表。业务基线见成员原会话正式回执 | project-manager | [T-059](../TASKS.md#t-059按日派发成员复核并汇总) | v1.0，2026-12-21 | draft | [D-011](../DECISIONS.md#d-011确认每日研究增加分部估值与指数穿透) 确认方法范围，不批准具体估值 |
 
 OPC 治理与协作成果使用当前项目 `artifacts/` 内的正文链接；产品代码和直接业务交付物使用“成果物仓库 + 仓库内路径”，并记录其最终合并提交。可移动分支名不能代替精确提交。
 
