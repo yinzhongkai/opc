@@ -7,6 +7,10 @@
 | A-001 | [真实报价场景需求说明](A-001-real-quotation-requirements.md) | `product-manager` | T-001 | 0.6 | draft | D-001（MVP 范围）、D-002（效率目标）、D-003（计费方式） |
 | A-002 | [MVP 架构候选方案与验证计划](A-002-mvp-architecture-candidate.md) | `architect` | T-002 | 0.3 | approved | [D-009](../DECISIONS.md)（批准内容提交 `dbd8216d17938a9d65b83d6e72b3e6be09896c7d`）；D-004 至 D-008 既有基线继续有效，候选及未验证项保留 |
 
+## 产品代码
+
+- [T-012 登录页与访问控制](../TASKS.md#t-012未登录时只显示登录表单) 已合入本地产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 的 `main`，提交 `d42f04f16ecabb3e8bc06a2a260571379013224e`。网页负责人 `developer-web`，路径 `web/`。服务端负责人 `developer-server`，路径 `services/main.cpp`、`services/api/auth.cpp` 与 `tests/`。未推送。
+
 ## 正文元信息样式（不是真实成果）
 
 ```text
