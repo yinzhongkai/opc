@@ -3,5 +3,5 @@ workspace:
   driver: git
   repository: git@github.com:yinzhongkai/rbww-system.git
   branch: main
-  revision: d42f04f16ecabb3e8bc06a2a260571379013224e
+  revision: 1d77b729f43dbb365b6370a5e5f85ce26d93e81f
   checkout: ../rbww-system

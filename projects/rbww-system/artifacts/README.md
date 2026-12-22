@@ -6,8 +6,11 @@
 |---|---|---|---|---|---|---|
 | A-001 | [真实报价场景需求说明](A-001-real-quotation-requirements.md) | `product-manager` | T-001 | 0.6 | draft | D-001（MVP 范围）、D-002（效率目标）、D-003（计费方式） |
 | A-002 | [MVP 架构候选方案与验证计划](A-002-mvp-architecture-candidate.md) | `architect` | T-002 | 0.3 | approved | [D-009](../DECISIONS.md)（批准内容提交 `dbd8216d17938a9d65b83d6e72b3e6be09896c7d`）；D-004 至 D-008 既有基线继续有效，候选及未验证项保留 |
+| A-003 | [第一阶段系统测试用例与首轮报告](A-003-phase-one-system-tests.md) · [缺陷清单](A-003-phase-one-system-tests.md#缺陷清单) | `tester` | [T-021](../TASKS.md#t-021第一阶段系统测试与缺陷回归) | 0.1 | in_review | 待核对。WSL Ubuntu 22.04，`git@github.com:yinzhongkai/rbww-system.git` 的 `web/`、`services/`、`db/`、`tests/`，main 提交 `1d77b729f43dbb365b6370a5e5f85ce26d93e81f` |
 
 ## 产品代码
+
+- [T-013 至 T-020 成员管理、个人中心和有效日期](../TASKS.md#t-013-至-t-020-合入记录) 已合入产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 的 `main`，本轮最终提交 `1d77b729f43dbb365b6370a5e5f85ce26d93e81f`。网页由 `developer-web` 负责 `web/` 及网页单测，服务端由 `developer-server` 负责 `services/`、`db/` 和集成测试。首轮验证及待修复项见 [A-003](A-003-phase-one-system-tests.md)。
 
 - [T-012 登录页与访问控制](../TASKS.md#t-012未登录时只显示登录表单) 已合入本地产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 的 `main`，提交 `d42f04f16ecabb3e8bc06a2a260571379013224e`。网页负责人 `developer-web`，路径 `web/`。服务端负责人 `developer-server`，路径 `services/main.cpp`、`services/api/auth.cpp` 与 `tests/`。未推送。
 
