@@ -551,6 +551,25 @@
 - 依赖与下一位行动人：当前轮完成合并、验证和清理后，服务端先交付接口和合成样例，网页按实际版本接入。各接收方按用户授权登记本人实现工作，执行前复核最新基线。
 - 更新日期：2026-12-22。
 
+## T-025：接续 T-023 拆分账号页面的服务端模块并联调
+
+- 负责人：`developer-server`。
+- 状态：in_review。
+- 授权来源与日期：2026-12-22 用户在侧聊确认登录、个人中心和管理员后台拆分方案，经原会话转达，网页研发完成后由 Linux 服务端研发在同一轮接续。
+- 变更类型：feature，T-023 同轮结构调整。优先级未设定。
+- OPC 开发分支：`feature/rbww-system/t-023-account-pages`，目标 `project/rbww-system` 当前为 `67b38886b4f681d144fc89c1c03730ba6d553a77`，合入前再核。保留 `2efcead` 和 `d551971`。
+- 成果物仓库及开发分支：`git@github.com:yinzhongkai/rbww-system.git` 的 `feature/t-023-account-pages`，目标 `main` 基线 `f7083fc22db6a47ac071354c9e4ad5fddfaf1cd4`。合入后的最终提交待定。
+- 输入与依赖：[T-023](#t-023按功能拆分登录个人中心和管理员后台网页) 网页提交 `623c714ccb82fe0f4c5ed0698288347f02715704`，D-010 至 D-015、T-012 至 T-022。T-024 和 H-007、H-008 留待本轮收尾后处理。
+- 目标与范围：按 `auth`、`account`、`admin` 分离页面、路由和业务处理，复用鉴权及公共逻辑，接入新静态资源，保留旧个人操作及后台入口。保留报价页权限、会话、激活、有效期和操作事件，不改网页和数据库。
+- 完成条件与确认方式：构建和隔离回归通过，实际 Drogon 服务与本轮网页联调，覆盖匿名、普通成员、管理员、异常会话、新旧地址及审计，交回版本、结果与未覆盖项供用户确认。
+- 进展：在网页提交上复现匿名访问 `/account.html` 返回登录模板、`/admin.html` 及新资源返回 404、原 `auth-http` 因登录页不含 `account.js` 失败。已在产品分支提交 `b5f655a4145dcb1d57cfcbf0f1c905f37275b005`，父提交为上述网页版本。
+- 模块及兼容：`services/api/auth.cpp` 保留登录、首次改密、登出、会话和 `/auth/me`。新增 `account.h/.cpp`、`admin.h/.cpp`，分别注册个人中心及管理后台并处理业务。通过 `auth_internal.h` 复用鉴权、事务和事件，沿用 `accounts.cpp` 账号校验与存储。更新 API 构建、`services/main.cpp` 资源白名单、头像地址和 README。登录页公开，个人中心和报价页需登录，`/admin.html` 和 `/admin/` 均限管理员。新旧 `/account/` 和 `/auth/` 前缀下的 POST 资料、头像、正常改密及 GET 头像共用处理，头像按返回的 `/account/avatar?v=…` 读取。
+- 构建与回归：WSL Ubuntu 22.04 独立目录执行 `cmake -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON`、`cmake --build "$build" -j 5`。每轮全新临时 PostgreSQL 通过 `db/bootstrap/init_database.sh` 和 `PGUSER=rbww_migrate db/migrate.sh` 迁移至 010，按 README 初始化合成管理员，运行角色启动独立回环端口，设置 `RBWW_TEST_POSTGRES_DSN`、`RBWW_TEST_AUTH_POSTGRES_DSN`、`RBWW_TEST_AUTH_HTTP_ORIGIN`。最终连续三个新库执行 `ctest --test-dir "$build" --output-on-failure` 均为 7/7，无跳过。含 `postgres-client` 和 `auth-http`，覆盖角色、页面和静态文件、失效会话、新旧个人接口、越权、同源校验、期限、首次激活、请求 ID 关联、写入回滚和批量清理。Node.js 24 直接运行 `node tests/unit/account_web_test.cjs` 通过 35/35。
+- 实际联调：使用无头 Edge 159 两个隔离会话，1366×850 管理员与 360×730 普通成员访问实际 Drogon 和 PostgreSQL，接口未模拟。两次均通过匿名跳转、两角色登录分流、开户、首次改密前禁止报价、激活、本人资料回读、头像保存与恢复、报价访问、改密撤销会话、跨标签退出、管理员旧入口和本人页、成员编辑、启禁、取消删除、删除及清理。14 个静态资源加载成功，无脚本及 CSP 错误。复核开户、激活、资料、头像修改及恢复、改密、编辑、禁用、启用、删除和清理成功事件各 1 条，另有 4 条访问拒绝。
+- 异常与限制：回归曾出现待激活成员顺序断言失败，用逆序时间复现了邮箱回读用例依赖首行的问题。`tests/integration/auth_http_test.cpp` 改按数据库创建时刻与 ID 核对顺序，独立校验状态并按成员定位邮箱。一次性测试库分别构造创建时间逆序、相同，两轮 CTest 均 7/7。另一次普通环境运行遇到登录 401，随后连续三轮未重现。后续监测到 WSL 时钟回拨约 2.9 秒，独立样例将生效点设在 3 秒后，验证生效前 401、生效后 200。原异常原因尚未证实，未放宽鉴权或调整系统时钟。未使用试用服务或真实数据，未做正式部署验证。自建临时资源已回收。
+- 合并与清理状态：保留两库开发分支待验收，不合并、不推送、不部署。
+- 阻塞与下一位行动人：开发与自测已交回，待用户验收。更新日期为 2026-12-22。
+
 ## 记录样式（不是真实任务）
 
 ```text
