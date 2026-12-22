@@ -30,4 +30,6 @@ knowledge: [three-dimensional-asset-validation]
 
 采用 Blender 时，可通过项目补充技能加载 [Blender 建模分阶段评估](../knowledge/blender-modeling-assessment.md)。
 
+涉及分件装配时，可补充 [Blender 角色组件与并行制作](../knowledge/blender-character-component-workflow.md)，复核接口兼容性、动作与装配回归证据。
+
 身份与技能加载遵循 [会话协议](../SESSION_PROTOCOL.md)，评审和交付责任遵循 [项目运行协议](../PROJECT_PROTOCOL.md)。

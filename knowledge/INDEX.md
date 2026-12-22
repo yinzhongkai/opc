@@ -17,6 +17,7 @@
 | [ai-comic-visual-storytelling](ai-comic-visual-storytelling.md) | AI 漫剧分镜与视觉叙事 |
 | [backend-development](backend-development.md) | 后端开发 |
 | [blender-modeling-assessment](blender-modeling-assessment.md) | Blender 建模分阶段评估 |
+| [blender-character-component-workflow](blender-character-component-workflow.md) | Blender 角色组件与并行制作 |
 | [asset-and-contract-risk-analysis](asset-and-contract-risk-analysis.md) | 投资资产与合约风险分析 |
 | [audio-dsp-rhythm-engineering](audio-dsp-rhythm-engineering.md) | 音频 DSP 与节奏工程 |
 | [book-planning](book-planning.md) | 图书定位与章节规划 |
