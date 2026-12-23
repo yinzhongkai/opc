@@ -7,6 +7,7 @@
 | A-001 | [真实报价场景需求说明](A-001-real-quotation-requirements.md) | `product-manager` | T-001 | 0.6 | draft | D-001（MVP 范围）、D-002（效率目标）、D-003（计费方式） |
 | A-002 | [MVP 架构候选方案与验证计划](A-002-mvp-architecture-candidate.md) | `architect` | T-002 | 0.3 | approved | [D-009](../DECISIONS.md)（批准内容提交 `dbd8216d17938a9d65b83d6e72b3e6be09896c7d`）；D-004 至 D-008 既有基线继续有效，候选及未验证项保留 |
 | A-003 | [第一阶段系统测试用例与复测报告](A-003-phase-one-system-tests.md) · [缺陷清单](A-003-phase-one-system-tests.md#缺陷清单) · [F-01 复测](A-003-phase-one-system-tests.md#f-01-复测证据) | `tester` | [T-021](../TASKS.md#t-021第一阶段系统测试与缺陷回归)、[T-022](../TASKS.md#t-022修复成员必填资料的空白校验) | 0.2 | in_review | 待核对。WSL Ubuntu 22.04，`git@github.com:yinzhongkai/rbww-system.git` 的 `web/`、`services/`、`db/`、`tests/`，首轮 main `1d77b729f43dbb365b6370a5e5f85ce26d93e81f`，第二轮 `bugfix/t-022-member-whitespace` 提交 `f7083fc22db6a47ac071354c9e4ad5fddfaf1cd4` |
+| A-004 | [账号页面拆分独立复测报告](A-004-account-pages-retest.md) · [登录截图](A-004-account-pages-retest.md#密码图标) · [登录 401 专项](A-004-account-pages-retest.md#登录-401-专项) | `tester` | [T-026](../TASKS.md#t-026账号页面拆分独立复测) | 0.1 | in_review | 已核对，见 [H-009](../HANDOFFS.md#h-009账号页面拆分独立复测)。WSL Ubuntu 22.04，`git@github.com:yinzhongkai/rbww-system.git` 的 `web/`、`services/`、`db/`、`tests/`，`feature/t-023-account-pages` 已快进合入本地 `main`，提交 `39117f3ef054b6790004c1852c4813b924ea6afd` |
 
 ## 产品代码
 
