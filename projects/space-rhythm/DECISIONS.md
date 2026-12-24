@@ -1,5 +1,13 @@
 # 项目决定
 
+## D-024：新工程默认安装 GoogleTest
+- 状态：confirmed
+- 提出者与确认人：本会话用户，项目默认最终确认人。
+- 确认来源与日期：2026-12-24，用户在项目经理会话确定默认安装 GoogleTest，不在 CMakeLists.txt 中增加开关。
+- 范围与影响：新工程根目录的 `vcpkg.json` 直接将 `gtest` 列入依赖。沿用现有版本基线。关闭 `BUILD_TESTING` 时仍安装 GoogleTest，跳过测试目标。常规配置无需指定 `GTest_DIR`。
+- 关联与替代关系：补充 D-003。保留 [T-051](TASKS.md) 之前使用独立安装的验证记录。[A-040](artifacts/A-040-code-style.md) 0.4 的手动配置说明待 [H-026](HANDOFFS.md) 同步。
+- 记录人及更新日期：project-manager，2026-12-24。
+
 ## D-019：项目文本统一使用 UTF-8 和 Unix LF
 - 状态：confirmed
 - 提出者与确认人：本会话用户，项目默认最终确认人。

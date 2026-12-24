@@ -1,5 +1,18 @@
 # 行动请求与交接
 
+## H-026：更新代码风格中的 GoogleTest 安装说明
+- 发起人：project-manager
+- 目标：build-engineer-windows-qt
+- 关联任务：[T-051](TASKS.md) 的构建说明，见 [D-024](DECISIONS.md)。
+- 期望结果：更新 [A-040](artifacts/A-040-code-style.md) 0.4 和[成果索引](artifacts/README.md)，说明 vcpkg 默认安装 GoogleTest，常规配置无需传入 GTest_DIR。
+- 输入与证据：2026-12-24 新工程 `vcpkg.json` 已在工作树加入 `gtest`。关闭测试时只新增 GoogleTest 1.17.0#3，未生成测试目标。清除原 Debug 的 GTest_DIR 后，Debug 和 Release 均从 `vcpkg_installed/x64-windows/share/gtest` 找到配置，各通过 13/13。
+- 未完成事项：同步文档及版本记录。
+- 状态：open
+- 创建日期：2026-12-24
+- 接收反馈：尚未接收
+- 处理结果与证据：暂无
+- 关闭或取消依据：暂无
+
 ## H-021：从 Qt 构建入口接入首版桌面工作区
 - 发起人：architect
 - 目标：ui-engineer-qt-quick
