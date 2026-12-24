@@ -24,6 +24,7 @@ status: active
 
 - 每级缩进使用一个 Tab。函数声明和定义的签名及参数列表各自保持单行。
 - 函数定义的左花括号另起一行，左右花括号各占一行，与函数签名对齐。构造函数如有成员初始化列表，在列表结束后换行。析构函数、内联函数、空函数及 `TEST`、`TEST_F` 等测试体也遵循这一格式。
+- 源文件、头文件和测试代码中禁止使用匿名命名空间（`namespace { ... }`）。仅供当前源文件使用的非成员辅助函数用 `static` 定义。内部类型按使用范围放在函数、类或具名命名空间中。
 - 函数调用、赋值和简单条件表达式尽量写在一行。复杂表达式按可读性折行。
 - `if`、`else if`、`else`、`for` 和 `while` 的左花括号放在语句行末。条件折行时，左花括号紧跟结束条件的右括号。分支衔接写作 `} else if (...) {` 和 `} else {`。
 - 异常处理写作 `try {` 和 `} catch (...) {`，每个 `catch` 接在上一块的右花括号后。
@@ -39,7 +40,7 @@ status: active
 
 #include "core/item.h"
 
-const Item* itemAt(const std::vector<Item>& items, std::size_t index)
+static const Item* itemAt(const std::vector<Item>& items, std::size_t index)
 {
 	if (index >= items.size()) {
 		return nullptr;
