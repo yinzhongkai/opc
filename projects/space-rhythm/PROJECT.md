@@ -15,6 +15,12 @@
 
 默认规则可能与现有模块的命名或缩进惯例冲突，优先遵循项目已确认的规范、仓库格式化配置和模块既有风格。两项补丁均与源提交等价，框架校验和 60 项测试通过。升级到包含这些补丁的正式版本时，按补丁等价性去重。
 
+2026-12-25，按用户要求同步本地 `opc-v0.0.9-dev` 的共享规范（源提交 `8626215c0cd906597fc2dcd0cffcfea0b8719d6b`，项目提交 `5a0bd50`）。文本编码与换行沿用 [D-019](DECISIONS.md)，C++ 函数体和头文件格式见 [D-025](DECISIONS.md) 及 [A-040](artifacts/A-040-code-style.md) 0.5。框架基线保持不变。
+
+2026-12-25，按 [D-027](DECISIONS.md) 同步本地 `opc-v0.0.9-dev` 的 C++ 命名空间规则（源提交 `8da48faa224ebdc95540e973cee966366ebc90ad`，项目提交 `73b58ed`），见 [A-040](artifacts/A-040-code-style.md) 0.7。
+
+本次同步让框架示例与项目的 C++ 规范保持一致。迁移旧代码时，文件内辅助函数可能与同名声明冲突，按 D-027 检查作用域。两项补丁均与框架源提交等价，框架校验和 60 项回归测试通过。后续升级时按补丁等价性去重。
+
 ## 框架升级历史
 
 - 历史框架基线：`v0.0.4`（提交 `464ca52aafc6c73ff780a7120acd3bf63c9d31dd`）。采用独立多仓库及 SSH 工作区声明、新增共享角色/技能和快进合并流程；后续 feature/bugfix 使用 `--ff-only`，框架发布保留 `--no-ff`，项目框架升级继续使用 rebase。TEAM 版本 3、WORKSPACE 版本 1 及底层 `knowledge` 字段不变。
@@ -33,6 +39,7 @@
 
 - 新工程的[代码风格](artifacts/A-040-code-style.md)由 OPC 维护。文件格式按 [D-019](DECISIONS.md) 执行。新工程和本项目资料的所有文本文件统一使用 UTF-8（无 BOM）编码和 Unix LF（`\n`）换行。
 - [T-048、T-051](TASKS.md) 的新工程按 [D-022、D-023、D-024](DECISIONS.md) 使用 vcpkg 构建 FFmpeg 和 Qt 6.12.1，默认安装 GoogleTest。D-020 的预编译包方案已由 D-022 取代。原工程的 [WORKSPACE.yaml](WORKSPACE.yaml) 基线保持不变。
+- 新工程业务模块按 [D-026](DECISIONS.md) 显式构建为动态库。只有头文件或尚无实现的模块使用 `INTERFACE`，加入实现时改为 `SHARED`。
 - 目标：面向需要快速制作卡点内容的桌面音视频创作者，交付 Windows x64 独立桌面应用；一期以“视频到可编辑节奏音轨”为差异化主流程，以“音频到少量视觉模板”为配套流程，共用可编辑节奏事件时间线。依据 [D-001](DECISIONS.md) 与已批准的 [A-002 0.2](artifacts/A-002-audio-visual-rhythm-product-brief.md)。
 - 范围：一期覆盖素材导入、分析、事件编辑与锁定、试听、项目保存/恢复、预览及安全导出；界面使用 Qt Quick/QML，算法核心使用 C/C++，目标平台与构建基线按 D-002～D-008 执行。
 - 工程位置：按 [D-017](DECISIONS.md)，唯一产品工程根为独立仓库 `git@github.com:yinzhongkai/space-rhythm.git`，当前内容基线为 `58144c0`；本机建议按 [WORKSPACE.yaml](WORKSPACE.yaml) 检出到 OPC 同级 `../space-rhythm`。CMake/preset/vcpkg 入口以及 `cmake/`、`src/`、`tests/`、`tooling/` 和工程 `docs/` 均在该仓库根；历史工作流保存在 `.github/disabled-workflows/`，GitHub Actions 继续停用。项目管理资料、成果和验证证据留在 OPC 的 `projects/space-rhythm/`。
