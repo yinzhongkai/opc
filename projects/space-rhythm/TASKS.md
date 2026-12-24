@@ -33,6 +33,27 @@
 - 更新日期：2026-12-25。
 - 2026-12-25 协调补记（project-manager）：用户已授权按功能提交。Qt 部署与 C4702 设置已提交至本地开发分支，Debug、Release 构建、安装、QML 静态检查和各 13 项测试均通过。尚未合入 develop。
 
+## T-050：Qt Quick 工作区异步显示媒体信息
+- 负责人：ui-engineer-qt-quick
+- 状态：blocked
+- 授权来源与日期：2026-12-23 用户在架构师会话授权启动并行开发，经 [H-025](HANDOFFS.md) 接收。
+- 变更类型：feature，与 T-048、T-049 同轮分目录并行，使用新库独立输出 out/ui-h025。
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，目标 `project/space-rhythm`。
+- OPC 合入前目标提交：开工时本地目标为 `716188a367a4118b09d06574400cc66bca7f3989`，合入前另行复核。
+- 成果物仓库及开发分支：新库 `D:\space-rhythm` 的 `feature/t-046-cmake-presets`，起点及本地 develop、origin/develop 均为 `fa242e809b51c44d6d7fd88510582c5412d89692`，保留旧工程 WORKSPACE 声明。
+- 成果物仓库合入后的最终提交：尚未合入。
+- 目标与范围：在 app/viewmodels、app/qml、app/CMakeLists.txt、tests/ui 接入后台 MediaSource::open、五项媒体信息、状态与取消。保留界面和文件选择流程，不接入播放或修改媒体与构建依赖实现。
+- 输入与依赖：H-021、H-024、H-025、T-048、T-049、D-002、D-006、D-018～D-020、[A-040](artifacts/A-040-code-style.md)。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人验证选择与取消、异步换片乱序、未知值、无音轨、损坏与无视频、特殊字符路径、侧栏及焦点，并用真实媒体联调，记录构建测试结果和限制。
+- 进展与证据：`app/viewmodels/media_info_view_model.cpp`（SHA-256 `7c5ea2df7f72f958ac22d16e264d397eece5206a237e8919adc672249fbb0826`）由 QtConcurrent 调用真实 MediaSource::open，QFutureWatcher 在主线程更新五项字段。取消或换片请求停止并断开旧结果，取消选文件保留原状态。已更新 app/qml、app/CMakeLists.txt 和 tests/ui，未改根构建或媒体模块。
+- 隔离联调：`out/ui-h025/import-local-sdk.cmake` 仅供本机验证，经 CMAKE_PROJECT_space-rhythm_INCLUDE 引入 T-048 的候选 FFmpeg 9.1，使用 T-049 的真实模块、三份样本及本机 GTest 1.17.0。Qt 6.12.1 Debug、Release 分别在 `out/ui-h025/local-{debug,release}/build` 完成构建、qmllint 和 CTest，各 13/13 通过（媒体 11、UI 2）。两套独立安装均在仅系统 PATH 下启动、加载各自目录 DLL 并正常退出。Qt 头文件有 C4702 提示。
+- 界面回归：Qt Quick 选择器、Ctrl+O、焦点、侧栏换边、紧凑窗口、换片与取消、无音轨、无视频、损坏文件、中文目录及含空格、#、% 的英文文件名通过。注入测试覆盖未知值、超时、旧请求晚返回及析构取消。独立 UI 两种配置各连跑三轮通过，Release 另测 150% 缩放。截图见 `out/ui-h025/{tracks,silent,error}.png`。未手测 Windows 原生选择器，未接播放。
+- 合并与清理状态：未合并或清理。
+- 阻塞与下一位行动人：UI 实现与真实样本隔离联调已完成。T-048、T-049 因运行库约束暂停，根工程尚未提供正式 FFmpeg 目标。待用户确认 [D-021](DECISIONS.md) 或构建工程师取得匹配 SDK 并接入后，由本人用正式配置复验。
+- 更新日期：2026-12-23。
+- 2026-12-25 协调补记（project-manager）：T-048 已提供正式依赖。异步视图模型和工作区接入已分别提交，Debug、Release 各通过 2 项 UI 测试。待媒体负责人复核。
+
 ## T-049：实现新工程首期媒体信息解析
 - 负责人：multimedia-engineer-ffmpeg
 - 状态：blocked
