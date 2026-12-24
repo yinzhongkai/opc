@@ -1,5 +1,52 @@
 # 项目决定
 
+## D-024：新工程默认安装 GoogleTest
+- 状态：confirmed
+- 提出者与确认人：本会话用户，项目默认最终确认人。
+- 确认来源与日期：2026-12-24，用户在项目经理会话确定默认安装 GoogleTest，不在 CMakeLists.txt 中增加开关。
+- 范围与影响：新工程根目录的 `vcpkg.json` 直接将 `gtest` 列入依赖。沿用现有版本基线。关闭 `BUILD_TESTING` 时仍安装 GoogleTest，跳过测试目标。常规配置无需指定 `GTest_DIR`。
+- 关联与替代关系：补充 D-003。保留 [T-051](TASKS.md) 之前使用独立安装的验证记录。[A-040](artifacts/A-040-code-style.md) 0.4 的手动配置说明待 [H-026](HANDOFFS.md) 同步。
+- 记录人及更新日期：project-manager，2026-12-24。
+
+## D-023：新工程由 vcpkg 构建 Qt 6.12.1
+- 状态：confirmed
+- 提出者与确认人：本会话用户，项目默认最终确认人。
+- 确认来源与日期：2026-12-23 用户在构建工程师会话要求“按ffmpeg的逻辑把qt6.12.1也使用vcpkg构建下”。
+- 结果与范围：在新工程 D:\space-rhythm 由 vcpkg manifest 构建动态 Qt 6.12.1，使用与 FFmpeg 相同的 MSVC 2022 x64 工具链、动态 CRT、下载缓存和安装根目录。保留历史 Qt 包供回退，第三方文件不入 Git。
+- 替代关系：替代 D-018 的 Qt 获取方式，更新 D-003、D-022 中新工程 Qt 不由 vcpkg 管理的说明。保留 D-006、D-007、D-019 及 D-022 的 FFmpeg 配置，旧工程不变。
+- 关联与记录：[T-051](TASKS.md)，build-engineer-windows-qt，2026-12-23。
+
+## D-022：新工程以 vcpkg 构建 FFmpeg
+- 状态：confirmed
+- 提出者与确认人：本会话用户，项目默认最终确认人。
+- 确认来源与日期：2026-12-23，用户在构建工程师会话明确要求保留原有 thirdparty，直接使用 vcpkg 在项目根 vcpkg_installed 目录重建 FFmpeg。
+- 范围与影响：新工程 D:\space-rhythm 使用 vcpkg manifest，按 D-006 统一 MSVC v143 x64 和动态 CRT。Debug、Release 共享 Git 忽略的 `vcpkg_installed/`。本项确认时 Qt 按 D-018 在 `thirdparty/qt/` 使用官方预编译包，后续 Qt 改按 D-023 执行。旧库及其基线保持原状。
+- 替代关系：替代 D-020 的 FFmpeg 预编译包方案，恢复 D-003 的 vcpkg 路径。D-021 的候选例外未批准且不再需要。具体构建版本与自查见 [T-048](TASKS.md)，沿用 [H-023](HANDOFFS.md) 的库接口和验证要求。
+- 记录人及日期：build-engineer-windows-qt，2026-12-23。
+
+## D-021：新工程 FFmpeg 9.1 DLL 的运行库边界
+- 状态：superseded
+- 提出者：build-engineer-windows-qt
+- 原定确认人：项目默认最终确认人（用户）。
+- 问题与来源：2026-12-23 实施 [T-048](TASKS.md) 和 [H-023](HANDOFFS.md) 时发现，候选 [System233 9.1](https://github.com/System233/ffmpeg-msvc-prebuilt/releases/tag/ffmpeg-9.1-261201) 为 MSVC x64 的动态库，内部使用 /MT 和 /MTd。D-006 要求同一进程的原生依赖使用一致的 CRT 模型。D-020 仅改变获取方式。
+- 提议及影响：仅允许本批次 FFmpeg 动态库（含 swresample）内部静态链接 CRT。应用、Qt、媒体模块保持原有 /MD、/MDd 和 v143。仅通过 C API 交互，FFmpeg 分配的对象和缓冲区始终由对应 FFmpeg API 释放，不能跨模块传递 CRT 文件对象或跨堆释放。参见 [Microsoft 的 DLL 边界说明](https://learn.microsoft.com/en-us/cpp/c-runtime-library/potential-errors-passing-crt-objects-across-dll-boundaries)。
+- 替代方案：保留 D-006，继续要求同一批次的动态 CRT 预编译 SDK 和配套运行库。核验过的 FreeSWITCH 7.1.5 需要额外加载旧版 OpenH264，未采用。
+- 适用范围与关联：仅 T-048 和使用此 SDK 的新工程模块，关联 D-006、D-020、H-023、H-024。不涉及原库、发布或其他依赖。
+- 确认结果：未批准，2026-12-23 起按 D-022 保留 D-006 的原有要求。
+- 记录人及日期：build-engineer-windows-qt，2026-12-23。
+
+## D-020：新工程由 CMake 管理 FFmpeg 预编译开发包
+- 状态：superseded
+- 提出者：architect
+- 确认人：本会话用户，项目默认最终确认人。
+- 问题：新工程接入 FFmpeg 库时，使用 vcpkg manifest 还是沿用 Qt 的 CMake 下载方式？
+- 确认来源与日期：2026-12-22，用户在媒体信息解析架构讨论中明确答复“直接类似 DownloadQt.cmake 的方式管理 FFmpeg即可”。
+- 结果：参照 [D-018](DECISIONS.md) 和新工程的 `cmake/DownloadQt.cmake`，由 CMake 按固定版本下载 FFmpeg 预编译开发包，校验 SHA-256，解压并复用本地缓存。依赖文件放在 Git 忽略的 `thirdparty/` 下。
+- 适用范围与影响：仅适用于 `D:\space-rhythm` 新工程中的 FFmpeg。保留 FFmpeg 库 API 和 D-006 的工具链约束。具体版本、下载来源和包内容尚待接入时核实。
+- 关联任务与成果：参考 [T-047](TASKS.md) 的 Qt 下载脚本，项目说明同步见 [H-022](HANDOFFS.md)。本次只记录选型，未变更构建代码。
+- 替代关系：2026-12-23 由 D-022 替代。原决定在新工程中仅 D-003 关于 FFmpeg 由 vcpkg 管理的部分被本决定替代。其他依赖和原工程复现方式保持不变。
+- 记录人及更新日期：architect，2026-12-22。
+
 ## D-019：项目文本统一使用 UTF-8 和 Unix LF
 - 状态：confirmed
 - 提出者与确认人：本会话用户，项目默认最终确认人。
@@ -11,13 +58,13 @@
 - 记录人及更新日期：project-manager，2026-12-21。
 
 ## D-018：新工程使用 CMake 下载 Qt 6.12.1 预编译 SDK
-- 状态：confirmed
+- 状态：superseded
 - 提出者与确认人：本会话用户，项目默认最终确认人。
 - 问题：新工程的 Qt 版本、来源、本地依赖目录和版本控制边界。
 - 确认来源与日期：2026-12-20，用户在构建工程师会话指定 Qt 6.12.1，明确使用预编译文件、由 CMake 下载，目录最终拼写为 `thirdparty`，下载的依赖不提交 Git。
 - 结果：新工程使用 Windows x64、MSVC 2022 和动态 Qt 6.12.1。CMake 获取所需预编译包并复用工程根 `thirdparty/`，Git 忽略该目录。保留 D-006 的 ABI 约束和 D-007 的许可证及动态链接要求。
 - 适用范围与影响：用户指定的 `D:\space-rhythm` 新工程及 [T-047](TASKS.md)。版本与下载规则随工程管理，下载包、解压文件和本机缓存不入 Git。原工程复现和历史验收证据不追溯变更，旧 SDK 的验证结果不直接沿用。
-- 替代关系：在新工程中替代 D-005、D-008，沿用 Windows x64 架构与可追溯要求。其他依赖的选型、版本和许可证要求不变。
+- 替代关系：2026-12-23 起由 D-023 替代，历史上在新工程中替代 D-005、D-008，沿用 Windows x64 架构与可追溯要求。其他依赖的选型、版本和许可证要求不变。
 - 记录人及更新日期：build-engineer-windows-qt，2026-12-20。
 
 ## D-017：将产品源码迁入独立 Git 仓库
@@ -193,6 +240,7 @@
 
 ## D-003：第一阶段其余技术栈基线
 - 状态：confirmed
+- 局部更新：2026-12-22，新工程 FFmpeg 的获取方式按 D-020 执行。2026-12-23 起 D-022 恢复 vcpkg 方案，D-023 将新工程 Qt 也交由 vcpkg 构建，其余条款保留。
 - 提出者：architect
 - 问题与候选方案：在 D-002 已确认 Qt Quick/QML 与 C/C++ 后，需要选择构建、媒体、视觉分析、音频处理、渲染、并发隔离、持久化、测试和依赖管理方案。候选可以依赖 Qt Multimedia/单体进程/多种高级框架，也可以采用直接 FFmpeg 媒体管线、轻量 C/C++ 算法核心和独立 worker。详细比较及版本/许可证条件见 A-005 0.4。
 - 确认人：PROJECT 默认最终确认人，即提出建项请求的本会话用户。

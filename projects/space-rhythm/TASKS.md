@@ -1,5 +1,66 @@
 # 项目任务
 
+## T-051：新工程通过 vcpkg 构建并接入 Qt 6.12.1
+- 负责人：build-engineer-windows-qt
+- 状态：completed
+- 2026-12-25 追加重开：用户要求将 QML 生成文件的 C4702 屏蔽、构建后部署和安装时部署移入 cmake/Qt.cmake。沿用当前分支和产品 6070be1686dbdffb9bea9bf5bb2d830649d2ab3a 工作树，保留已有业务和格式改动，复验两套配置。
+- 2026-12-25 重开依据：用户要求按方案三仅在 Qt 生成的 QML 缓存 C++ 文件上屏蔽 MSVC C4702，重新编译并检查剩余警告。沿用现有开发分支，产品基于 6070be1686dbdffb9bea9bf5bb2d830649d2ab3a 的当前工作树，保留媒体和 UI 改动。
+- 再次重开依据：2026-12-23 用户指出 Qt.cmake 仍未按 FFmpeg.cmake 的逻辑实现。沿用前次授权和分支，集中依赖查找和导入目标，保留应用专属的 QML 扫描与部署。
+- 重开依据：2026-12-23 用户在原会话要求将 Qt 版本和查找路径移入 cmake/Qt.cmake，根目录改用 include 引入。沿用当前分支和已有改动，按 T-051 增量验证。
+- 授权来源与日期：2026-12-23 用户在构建工程师会话直接要求按 FFmpeg 方式使用 vcpkg 构建 Qt 6.12.1，见 [D-023](DECISIONS.md)。
+- 变更类型：feature，沿用 T-046、T-048 本轮构建配置分支，保留已授权并行工作的媒体和 UI 改动。
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，起点 0d54d8e9371449133c367f9c5ac6315270b7cc2f，目标 `project/space-rhythm`。
+- OPC 合入前目标提交：本地目标及本地跟踪引用均为 716188a367a4118b09d06574400cc66bca7f3989，合入前另行复核。
+- 成果物仓库及开发分支：新工程 D:\space-rhythm 的 `feature/t-046-cmake-presets`，起点为 FFmpeg 构建提交 82a72f27ea4eb922436be88b914a029ac2a8801a。目标 develop 和本地 origin/develop 均为 fa242e809b51c44d6d7fd88510582c5412d89692，保留 WORKSPACE 旧工程声明。
+- 成果物仓库合入后的最终提交：尚未合入。
+- 目标与范围：用 vcpkg 替换 Qt SDK 预编译下载，保留 Qt 6.12.1、FFmpeg 8.1.2 和本地旧缓存，复用根 vcpkg_installed，避免更改 UI、媒体功能及旧工程。
+- 输入与依赖：T-048、D-006、D-007、D-019、D-022、D-023、[A-040](artifacts/A-040-code-style.md) 和当前 QML 组件、测试与部署要求。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人核对来源、版本、动态链接与运行库，验证 Debug 和 Release 预设构建、测试、增量配置、安装和 QML 程序运行，区分测试依赖和未验证项。
+- 实现：保留原 vcpkg 基线、FFmpeg 8.1.2#3 和旧 Qt 缓存。vcpkg.json 指定 qtbase 6.12.1#1、qtdeclarative 6.12.1 及同版依赖。根 CMakeLists.txt 改从 vcpkg_installed/x64-windows 查找 Qt，删除 cmake/DownloadQt.cmake。CMakePresets.json 将 vcpkg 编译目录缩短为 out/vcpkg，处理 Windows 下 260 字符的 moc 路径。cmake/QtRuntime.cmake 配置构建目录和许可证，app/CMakeLists.txt 仅更新部署相关段落，以 windeployqt 按 app/qml 扫描构建和安装所需模块，修复 Debug 插件后缀缺失。未更改媒体和 UI 业务逻辑。[A-040](artifacts/A-040-code-style.md) 更新为草稿 0.2。
+- 构建证据：VS 2022 MSVC 19.44 x64，CMake 3.31.6-msvc6，Ninja。根 SDK 采用保留既有 GoogleTest 的本地清单，vcpkg 从源码构建 Qt 并复用 FFmpeg。Qt Base 和 Declarative 源包 SHA-256 分别为 cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53 和 91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc。dumpbin 核对应用、Qt Core/QML/Quick、avformat 使用动态 CRT，Debug 为 /MDd，Release 为 /MD。
+- 自查：日志根目录为新工程 out/build/vcpkg-t051/。主 SDK 的 app-verify/ 与另行使用原始项目清单安装至空目录的 manifest/ 均通过两套预设重复配置、构建、安装和 CTest，各 13/13 通过（媒体 11、UI 2）。独立验证从二进制缓存恢复 Qt，重建 FFmpeg，重复配置无重编。使用单独安装的 GoogleTest 1.17.0，实际 GTest_DIR 为 out/build/ffmpeg-check/gtest/lib/cmake/GTest。关闭测试也单独构建了 Release 应用。清理后主 SDK 再次增量构建无工作，测试仍各 13/13。
+- 运行验证：app-verify/final/ 两套安装各核对 35 个 Qt DLL、51 个插件和 4 个 FFmpeg DLL，与 SDK 哈希一致。仅系统 PATH、Windows 平台插件和软件渲染下，构建与安装的 Debug、Release 均成功启动，分别核验 31 个模块路径。证据见 app-*.modules、app-*.stderr、manifest/*.log。未验证硬件渲染、其他机器和发布许可。Qt 头文件仍有 MSVC C4702 提示。
+- 追加修订：2026-12-23 用户要求参照 FFmpeg.cmake 将 QtRuntime.cmake 一并移入 Qt.cmake。根文件在子目录前按字母顺序引入 FFmpeg.cmake 和 Qt.cmake，移除独立运行时脚本。Qt.cmake 统一管理版本、SDK 路径、运行配置与许可证。A-040 草稿更新到 0.3。
+- 修订验证：在 out/build/vcpkg-t051/ 使用已有 SDK 和独立 GoogleTest 按 debug、release 两套预设重新配置、增量构建和安装，CTest 各 13/13，核对 Qt Quick 插件及三份许可证。首次关闭测试时发现 CMake 会在判断条件前先解析目标路径，改用 tests/ui 的实际构建目录和 TARGET_EXISTS 条件后，关闭测试的 Release 应用也通过构建。另在空目录重新生成两套应用和测试的 qt6.conf，均与原配置哈希一致。日志见 qt-include-*.log。未重编第三方库，未提交或合并。
+- 集中查找：2026-12-23 按用户反馈将应用及测试的 Qt 组件查找合并至 cmake/Qt.cmake。根 CMake 提前引入 CTest，Qt.cmake 按 BUILD_TESTING 追加 QuickTest、Test，使用 Qt 已提供的导入目标，按 Qt6::Core 对应配置生成测试运行路径。应用保留目标相关的 QML 部署，其他成员的业务代码和原有两份暂存内容保持不变。同步 A-040 草稿 0.4。
+- 集中查找验证：复用已安装的 vcpkg SDK 和独立 GoogleTest，Debug、Release 增量和全新构建、安装、测试均通过，每套 13/13。两套安装各核对 35 个 Qt DLL 和 51 个插件，均匹配 SDK。关闭测试的 Release 增量构建通过，全新配置未引入 Qt Test、QuickTest 或 GTest。三次全新配置的跟踪日志各有一次 Qt 组件查找。见 out/build/vcpkg-t051/qt-package-*.trace、qt-package-*.log。仍有 Qt 头文件 C4702 提示，本次未重新运行 GUI 启动检查。
+- 警告处理与验证：2026-12-25 在 app/CMakeLists.txt 的 qt_add_qml_module 之后，仅为 MSVC 编译 .rcc/qmlcache/ 下的 *_qml.cpp 追加 /wd4702。使用系统 PowerShell 7.6.11 匹配原 vcpkg 缓存，恢复 26 个软件包。Debug、Release 均重新配置并以 --clean-first 完整重编，配置与构建各 0 条警告，CTest 各 13/13 通过。两份 compile_commands.json 各 24 条命令均保留 /W4，仅 7 个 QML 生成文件带 /wd4702，手写代码与 qmlcache_loader.cpp 不受影响。日志见新工程 out/c4702-check/。本轮未重新验证安装及 GUI 启动。
+- 应用配置整理：2026-12-25 将 MSVC C4702 文件级设置、构建后 windeployqt 和安装部署脚本放入 cmake/Qt.cmake 的 configure_qt_app(target qml_dir)。应用 qt6.conf 随传入目标生成。app/CMakeLists.txt 在安装可执行文件的规则之后传入目标和 QML 源目录，保留应用源码、链接和安装路径定义。
+- 整理后验证：Debug、Release 预设重新配置、完整重编、安装均无警告，CTest 各 13/13 通过，二次构建均无需重编。两份 compile_commands.json 与整理前的各自文件逐字节一致，各 24 条命令保留 /W4，仅 7 条 QML 生成命令带 /wd4702。独立空目录安装各含 35 个 Qt 库和 51 个插件。仅系统 PATH、Windows 平台插件和软件渲染下，两套构建与安装的程序均启动成功，每次核对 27 个本地 DLL 加载路径，标准错误均为空。日志见 out/qt-app-check/。未验证硬件渲染或其他机器。
+- 合并与清理状态：Qt 接入已提交 a111e61，GoogleTest 清单已提交 6070be1。本轮 C4702 和 Qt 配置整理未暂存、未提交，保留开发分支和其他成员改动，未合并。此前已清理临时编译目录、失败的验证输出和隔离安装副本，保留主 SDK、下载缓存、有效构建和日志。
+- 阻塞与下一位行动人：无阻塞。两套预设均从 vcpkg_installed/x64-windows/share/gtest 查找 GoogleTest，无需另行指定 GTest_DIR。后续由用户决定提交。
+- 更新日期：2026-12-25。
+- 2026-12-25 协调补记（project-manager）：用户已授权按功能提交。Qt 部署与 C4702 设置已提交至本地开发分支，Debug、Release 构建、安装、QML 静态检查和各 13 项测试均通过。尚未合入 develop。
+
+## T-048：新工程使用 vcpkg 构建和接入 FFmpeg
+- 负责人：build-engineer-windows-qt
+- 状态：completed
+- 授权来源与日期：2026-12-22 用户在架构师会话确认 [D-020](DECISIONS.md) 并指定由现有 Windows/Qt 构建工程师实施，2026-12-23 经 [H-023](HANDOFFS.md) 接收。编号依任务台账顺序，与历史 UI 分支名称区分。
+- 变更类型：feature，沿用 T-046、T-047 同轮构建配置工作。
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，目标 `project/space-rhythm`。接收时 HEAD 为 `0d54d8e9371449133c367f9c5ac6315270b7cc2f`，保留架构师交接与决定记录。
+- OPC 合入前目标提交：开工时目标与本地跟踪引用均为 `716188a367a4118b09d06574400cc66bca7f3989`，合入前另行核对。
+- 成果物仓库及开发分支：指定的新库 `D:\space-rhythm` 从干净的 `develop` 建立本地 `feature/t-046-cmake-presets`。目标 develop 与本地 origin/develop 均为 `fa242e809b51c44d6d7fd88510582c5412d89692`。保留旧工程 WORKSPACE 声明。
+- 成果物仓库合入后的最终提交：尚未合入。
+- 目标与范围：2026-12-23 用户在本会话确认 [D-022](DECISIONS.md)，改用 vcpkg 在根 vcpkg_installed 目录构建 Windows x64 的 FFmpeg 动态库，提供 avformat、avcodec、avutil 导入目标和运行时部署。保留 module-media 接口边界，不接入媒体业务或 UI。
+- 输入与依赖：H-023、D-003、D-006、D-018～D-022、[A-040](artifacts/A-040-code-style.md) 及新库 DownloadQt.cmake。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人自查版本和工具链、许可证与依赖、SHA-256、首次获取与重复配置、双配置编译测试、版本 API 链接运行和安装后 DLL 加载路径。
+- 验证来源：[System233 FFmpeg 9.1](https://github.com/System233/ffmpeg-msvc-prebuilt/releases/tag/ffmpeg-9.1-261201)，批次 261201 的 x64 Windows Shared LGPL，Binary SHA-256 `903710d3498e9058e4d9d1f7faf46d4a9ac053233e103fe0f8545c9654504a88`，Debug SHA-256 `99de912d6d43f0ccb9bd4ec8cdd210490f4d1ceadcd60b135372824a946e9991`。与 GitHub Release 摘要一致。直链初次中断，使用系统既有网络设置取得 Binary，Debug 使用范围续传后完整校验。
+- 候选 ABI：VS 2022 x64，MSVC 19.44.35230.0，工具集 14.44.35207，SDK 10.0.26100.0，CMake/CTest 3.31.6-msvc6，Ninja 1.12.1。DLL 为 x64，链接器 14.44，FFmpeg 配置为 msvc、shared、/MT 和 /MTd。三库返回 LGPL version 3 or later，无 enable-gpl 或 enable-nonfree。安装副本带 LICENSE.txt、copyright 和 sbom.spdx.json，未做发布许可审查。
+- 隔离验证：在新库 out/build/ffmpeg-check/candidate9 验证 DownloadFFmpeg.cmake，校验归档后按需解压，断网修复损坏的调试导入库、重复配置与增量构建通过。三库版本 avformat 63.16.100、avcodec 63.24.100、avutil 61.19.100 与头文件一致。使用系统 PATH 在构建及安装目录核对三库和 swresample-7.dll 的实际加载路径与哈希。
+- 联调证据：在 out/build/ffmpeg-check/integration 的 fa242e8 副本使用同一 Qt 6.12.1 缓存和候选脚本。两套预设配置、构建、安装和现有 ui-workspace 各通过 1/1。加入 T-049 媒体模块快照（media_probe.cpp SHA-256 `fd6e056efef90fab299d8df283130fd9c1785ba336efcdf299a56b69761c8b45`）后复验通过。独立测试程序使用安装目录的 module-media.dll 和英文样本 tracks.mp4、silent.mp4，Debug、Release 各通过 64 次打开、读取和释放。未覆盖全部媒体路径或其他机器。
+- 追加自查：加入 T-049、T-050 当前媒体和 UI 测试快照，使用本机 T-049 构建的 GoogleTest 1.17.0 副本。隔离 Debug、Release 各 11/11 通过（媒体 9、UI 2），安装目录四个 FFmpeg DLL 与对应 SDK 哈希一致，三库调用通过。Qt 头文件有 MSVC C4702 提示。两个 ZIP 已按 SHA-256 核验并缓存到 thirdparty/ffmpeg/downloads，均被 Git 忽略。
+- 已搁置的历史候选补丁（未应用）：`out/build/ffmpeg-check/ffmpeg-9.1.patch`（SHA-256 `2e4650755359770ce0edaac527e246deeaede8c0f75e94f0ae2f01307d56d4a7`），仅含根 CMakeLists.txt 和 cmake/DownloadFFmpeg.cmake，git apply --check 通过。
+- 合并与清理状态：未合并或清理分支。
+- 正式接入（D-022）：在当前产品工作树新增 vcpkg.json 和 cmake/FFmpeg.cmake，更新根 CMakeLists.txt、CMakePresets.json 和 .gitignore。保留 Qt 6.12.1 原设置。使用 VS 2022 开发者环境的 VCPKG_ROOT 和 x64-windows，清单固定微软基线 9e593bb18ea69cc5095e012465dcd675a822ed0d。开启测试时随清单安装已有测试依赖 GoogleTest 1.17.0#3。
+- 构建证据：首次安装关闭二进制缓存，vcpkg 2025-11-19 从 FFmpeg n8.1.2 源码构建 8.1.2#3，约 12 分钟。源码归档 SHA-256 `9fd092511605bbebafe095ea6d38d9e40f34d12f7386e1258372df8be0576eb7`，包 ABI `37771528ed677d6f6b9b3b80880b0113e93984a0e90067fe94b8484ea2fada2a`，构建日志 `out/build/vcpkg-t048/install.log`。新安装位于 vcpkg_installed/x64-windows。原 9.1 候选 ZIP 曾随目录改名移动，自动审批拒绝将 vcpkg_installed 下的 FFmpeg 目录迁回。最终复查 vcpkg_installed 下没有该旧目录，两个旧 ZIP 的完整副本仍位于 out/build/ffmpeg-check/candidate9/thirdparty/ffmpeg/downloads，SHA-256 与上文一致，未用于本次构建。Qt 已还原至 thirdparty/qt，下载脚本哈希与基线一致，两处缓存均被 Git 忽略。
+- 编译检查：VS 2022 MSVC 19.44 x64，avcodec、avformat、avutil、swresample、swscale 的 Debug 和 Release DLL 均经 dumpbin 核对动态 CRT，分别为 /MDd 和 /MD。独立 MSVC 程序核对三库头文件与运行时版本 avformat 62.12.102、avcodec 62.28.102、avutil 60.26.102，库自报 LGPL version 3 or later，未启用 GPL 或 nonfree。无需 D-021 例外，未做发布许可审批。
+- 工程自查：在真实工作树使用 debug、release 预设并将输出隔离到 `out/build/vcpkg-t048/verify`，各配置两次、构建、安装成功，未重编 FFmpeg。CTest 各 13/13（媒体 11、UI 2），日志位于 `verify/build/<preset>/Testing/Temporary/LastTest.log`。构建、安装目录各含四个实际运行库，逐个匹配对应配置 DLL 哈希并在系统 PATH 下核对加载路径，安装含许可证。Qt 头仍有 C4702 警告。未测试其他机器或发布包。
+- 2026-12-23 用户要求将下载缓存放到新工程根目录下。CMakePresets.json 在 debug 配置预设设置 `VCPKG_DOWNLOADS` 为 `vcpkg_installed/downloads`，release 继承。根 CMakeLists.txt 在 project() 调用 vcpkg 前创建目录。首次配置自动建目录，vcpkg 获取了 7-Zip 等工具。保留用户原缓存，补齐 37 个缺少的文件，核对 40 个缓存文件 SHA-256 一致。两套预设重复配置均未再次下载或重编 FFmpeg，隔离构建和 CTest 各 13/13 通过。Qt 头文件仍有 C4702 提示。日志在 `out/build/vcpkg-t048/cache-verify/`，Git 忽略下载缓存。
+- 阻塞与下一位行动人：本项无阻塞。H-023 保留给发起人确认关闭，T-049 和 T-050 可按各自范围复验。
+- 更新日期：2026-12-23。
+
 ## T-047：为新工程接入分层 CMake 构建
 - 负责人：build-engineer-windows-qt
 - 状态：completed
