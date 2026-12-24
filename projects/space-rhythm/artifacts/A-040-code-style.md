@@ -3,12 +3,12 @@
 - 项目：space-rhythm
 - 成果 ID：A-040
 - 负责人：build-engineer-windows-qt
-- 关联任务：[T-047](../TASKS.md)
-- 版本：0.1
-- 更新日期：2026-12-21
+- 关联任务：[T-047、T-051](../TASKS.md)
+- 版本：0.8
+- 更新日期：2026-12-25
 - 状态：draft
-- 来源及输入版本：T-047 新工程代码风格原稿、[D-018、D-019](../DECISIONS.md) 及用户指定的文档存放位置。
-- 版本记录：2026-12-21，project-manager 将原稿移入 OPC，保留示例和格式约定。
+- 来源及输入版本：T-047 新工程代码风格原稿、[D-019、D-022、D-023、D-024、D-025、D-026、D-027](../DECISIONS.md) 及用户指定的文档存放位置。
+- 版本记录：2026-12-21，project-manager 将原稿移入 OPC，保留示例和格式约定。2026-12-23，按 T-051 更新 Qt 与 FFmpeg 的依赖和部署示例。2026-12-23，0.3 合并 Qt 路径和运行配置。2026-12-23，0.4 将应用和测试的 Qt 组件查找统一放入 Qt.cmake。2026-12-25，0.5 补充 C++ 函数体换行规则和头文件分组示例。2026-12-25，0.6 明确业务模块统一构建为动态库。2026-12-25，0.7 禁止使用匿名命名空间，补充文件内辅助函数的写法。2026-12-25，0.8 按 D-024 更正 GoogleTest 安装说明，区分占位目录和已有测试源文件的模块。
 
 本页适用于太空律动新工程。下文的文件和目录路径均相对于产品仓库根目录。
 修改已有文件时保留周围代码的排版，只整理本次改动涉及的内容。
@@ -38,16 +38,19 @@
 
 ### 根工程与子目录
 
-根目录的 `CMakeLists.txt` 统一设置工具链检查、语言标准、编译选项和内部库开关。
-先引入依赖脚本，再按字母顺序接入同一组子目录。带条件的测试入口单独放在最后。
+根目录的 `CMakeLists.txt` 统一设置工具链检查、语言标准和编译选项。
+先初始化 CTest 和安装目录，再引入依赖脚本，按字母顺序接入同一组子目录。带条件的测试入口单独放在业务子目录之后。Qt 的运行路径由 `cmake/Qt.cmake` 在生成阶段配置。
 
 ```cmake
-include("${PROJECT_SOURCE_DIR}/cmake/DownloadQt.cmake")
+include(CTest)
+include(GNUInstallDirs)
+
+include("${PROJECT_SOURCE_DIR}/cmake/FFmpeg.cmake")
+include("${PROJECT_SOURCE_DIR}/cmake/Qt.cmake")
 
 add_subdirectory(app)
 add_subdirectory(modules)
 
-include(CTest)
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
@@ -70,11 +73,12 @@ add_library(${target} INTERFACE)
 target_include_directories(${target} INTERFACE "${PROJECT_SOURCE_DIR}/include")
 ```
 
-加入实现后，在 `add_library` 中列出源文件，把公共头文件目录的作用域改为 `PUBLIC`。
-需要跟随 `BUILD_SHARED_LIBS` 的内部库省略 `STATIC` 和 `SHARED`。默认生成动态库。
+业务模块加入实现后，使用 `add_library(${target} SHARED …)` 显式构建动态库，逐项列出源文件，把公共头文件目录的作用域改为 `PUBLIC`。
+各模块直接配置 DLL 导出宏，并通过 `install(TARGETS ${target} RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")` 安装运行库。
+根工程和预设不提供业务模块的静态库开关。测试辅助库可按需使用 `STATIC`。
 
-每个有 C++ 用例的模块在 `tests/<module>/CMakeLists.txt` 单独定义一个 GoogleTest 程序。
-缺少测试源文件时先 `return()`，有用例时才查找 GTest。用模块名前缀和标签区分用例。
+采用 GoogleTest 的模块在 `tests/<module>/CMakeLists.txt` 中定义测试程序，用模块名前缀和标签区分用例。
+下面的 `core` 目录尚无测试源文件，先用 `return()` 跳过。已有测试源文件的模块（如 `media`）直接查找 GTest 并创建目标。
 
 ```cmake
 set(target tests-core)
@@ -95,26 +99,38 @@ target_link_libraries(${target} PRIVATE
 gtest_discover_tests(${target} TEST_PREFIX "core-" PROPERTIES LABELS core)
 ```
 
-### Qt 依赖
+### Qt 与 FFmpeg 依赖
 
-`cmake/DownloadQt.cmake` 集中维护 Qt 版本、下载地址和 SHA-256。
-当前使用 Qt 6.12.1 的 Windows x64 预编译包。依赖缓存放在 `thirdparty/`，不提交 Git。
-各目录只查找自己使用的组件，复用 `${qt_version}`。
+根目录的 `vcpkg.json` 固定依赖基线和 Qt 6.12.1 的端口版本。两个预设共用 `x64-windows` 和工程根目录的 `vcpkg_installed/`。
+源码和工具缓存在 `vcpkg_installed/downloads/`，编译中间文件放在较短的 `out/vcpkg/`，避免 Windows 上 Qt 插件生成路径过长。上述目录不提交 Git。
+Qt 和 FFmpeg 的 Release 动态库位于 `x64-windows/bin/`，Debug 动态库位于 `x64-windows/debug/bin/`，两者使用对应配置的动态 CRT。
+
+从旧 Qt SDK 迁移时，先用 `cmake --fresh --preset debug` 或 `cmake --fresh --preset release` 清除旧的 CMake 包路径缓存。
+`vcpkg.json` 默认安装 GoogleTest，常规配置无需指定 `GTest_DIR`。传入 `-DBUILD_TESTING=OFF` 会跳过测试目标，vcpkg 仍安装 GoogleTest。
+
+`cmake/FFmpeg.cmake` 与 `cmake/Qt.cmake` 各自查找依赖、提供导入目标并安装对应许可证。应用、模块和测试直接链接所需目标。
+vcpkg 的 FindFFMPEG 提供各配置的库路径，FFmpeg.cmake 据此定义 `FFmpeg::` 目标。Qt 自带 `Qt6::` 目标，已包含 Debug、Release 的导入库和 DLL 路径。
+
+`cmake/Qt.cmake` 在根目录查找一次应用和测试所需的 Qt 组件。先引入 CTest，确保读取 `BUILD_TESTING` 时已有默认值。
 
 ```cmake
-# app/CMakeLists.txt
-find_package(Qt6 ${qt_version} EXACT QUIET REQUIRED COMPONENTS Core Gui Qml Quick)
+set(qt_root "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
+set(Qt6_DIR "${qt_root}/share/Qt6")
 
-# tests/ui/CMakeLists.txt
-find_package(Qt6 ${qt_version} EXACT QUIET REQUIRED COMPONENTS QuickTest)
+set(qt_components Concurrent Core Gui Qml Quick)
+if(BUILD_TESTING)
+    list(APPEND qt_components QuickTest Test)
+endif()
+find_package(Qt6 6.12.1 EXACT CONFIG QUIET REQUIRED COMPONENTS ${qt_components})
 ```
 
-`EXACT` 精确匹配版本，`QUIET` 减少查找过程中的普通提示，包括缺少可选 Vulkan 头文件的提示。
-`REQUIRED` 保证缺失必需组件时配置失败。UI 测试在 `tests/ui/CMakeLists.txt` 单独使用 Qt Quick Test。
+`EXACT` 精确匹配版本，`CONFIG` 加载 Qt 的 CMake 包配置，`QUIET` 减少可选依赖的提示，`REQUIRED` 保证缺失必需组件时配置失败。
+`Qt.cmake` 为应用生成 `qt6.conf`。仅在存在 `tests-ui` 目标时，才按 `Qt6::Core` 的实际 DLL 位置为测试生成独立配置。
+`app/CMakeLists.txt` 在应用目录调用 `qt_standard_project_setup`，构建和安装时用 `windeployqt` 扫描 `app/qml/`，部署运行时加载的 QML 模块和插件。
 
 ## CMake 预设与 JSON
 
-- `CMakePresets.json` 使用 2 个空格缩进。对象和数组展开为多行，每个字段或数组元素单独一行。
+- `CMakePresets.json` 和 `vcpkg.json` 使用 2 个空格缩进。对象和数组展开为多行，每个字段或数组元素单独一行。
 - 配置、构建、测试共用 `debug` 和 `release` 两个名称。`release` 继承 `debug`，只写有差异的字段。
 - 共享预设使用 Ninja 和工程相对路径。输出按 `${presetName}` 隔离在 `out/` 下。构建预设用 `TERM=dumb` 逐行显示进度。
 - 本机工具路径通过开发环境或 `CMakeUserPresets.json` 提供。个人预设和 `out/` 均不提交 Git。
@@ -134,7 +150,30 @@ find_package(Qt6 ${qt_version} EXACT QUIET REQUIRED COMPONENTS QuickTest)
 ## C++ 默认写法
 
 - 每级缩进一个 Tab。函数声明和定义的签名及参数列表各自保持单行。简单调用、赋值和条件尽量写在一行，复杂表达式按可读性折行。
-- 系统、标准库和第三方头文件用 `<...>`，项目头文件用 `"..."`。两组之间空一行，组内按头文件路径的字母顺序排列。
+- 函数定义的左花括号另起一行，左右花括号各占一行，与函数签名对齐。构造函数如有成员初始化列表，在列表结束后换行。析构函数、内联函数、空函数及 `TEST`、`TEST_F` 等测试体也遵循这一格式。
+- 源文件、头文件和测试代码中禁止使用匿名命名空间（`namespace { ... }`）。仅供当前源文件使用的非成员辅助函数用 `static` 定义。内部类型按使用范围放在函数、类或具名命名空间中。
+- 系统、标准库和第三方头文件统一用 `<...>`，放在第一组。项目头文件用 `"..."`，放在第二组。组内按头文件路径的字母顺序连续排列，两组之间空一行。
+- 需要 C 链接的第三方头文件保留 `extern "C"` 包裹，按头文件路径排入第一组。依赖类定义的生成文件（如 Qt 的 `.moc`）在对应定义之后引入。
 - 条件和循环的左花括号放在语句行末。多行条件的左花括号跟在右括号后。分支和异常处理写作 `} else if (...) {`、`} else {`、`try {` 和 `} catch (...) {`。
 - 裸指针和智能指针统一用 `pointer == nullptr` 判空。优先写显式类型，成员变量用 `apiKey`、`model` 这样的名称，末尾不加下划线。
 - 回调用独立命名函数。函数体内直接传参或赋给局部变量的 lambda 也提取为命名函数。
+
+```cpp
+#include <cstddef>
+#include <vector>
+
+#include "core/item.h"
+
+static const Item* itemAt(const std::vector<Item>& items, std::size_t index)
+{
+	if (index >= items.size()) {
+		return nullptr;
+	}
+
+	return &items[index];
+}
+
+void reset()
+{
+}
+```
