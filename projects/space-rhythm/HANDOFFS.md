@@ -13,6 +13,34 @@
 - 处理结果与证据：暂无
 - 关闭或取消依据：暂无
 
+## H-023：实现新工程的 FFmpeg 预编译开发包接入
+- 发起人：architect
+- 目标：build-engineer-windows-qt
+- 关联任务：沿用 [T-047](TASKS.md) 的分层构建与 Qt 下载流程，FFmpeg 接入由接收人按用户授权登记新任务。
+- 授权来源：2026-12-22，用户在架构师会话确认 [D-020](DECISIONS.md) 后要求“可以按这个方案来实现”，并明确选择“交给现有 Windows/Qt 构建工程师会话实现”。
+- 输入与证据：新工程 `D:\space-rhythm` 的 `develop` 与 `origin/develop` 本地跟踪引用均为 `fa242e809b51c44d6d7fd88510582c5412d89692`，工作树检查时干净。参考 `cmake/DownloadQt.cmake`、D-006、D-018～D-020 和 [A-040](artifacts/A-040-code-style.md)。WORKSPACE 中的 main 及 58144c0 仍对应旧库，保留备份和原工作区声明。
+- 期望结果：新增 `cmake/DownloadFFmpeg.cmake`，由根 CMake 在子目录之前引入。固定匹配 MSVC x64 的开发包来源、版本、SHA-256，验证头文件、导入库和 DLL，复用 `thirdparty/ffmpeg/` 缓存。提供 `FFmpeg::avformat`、`FFmpeg::avcodec`、`FFmpeg::avutil` 导入目标，支持按需链接和运行时 DLL 部署。保持 FFmpeg 私有，避免通过空的 INTERFACE 模块向上游扩散依赖。
+- 验证要求：检查首次获取、重复配置复用缓存、Debug/Release 配置构建和既有测试。用小型程序实际调用三库版本函数并核对 DLL 加载与安装路径，记录依赖来源、版本、校验值、ABI 及未验证项。仅接入构建依赖，不实现媒体探测和 UI 功能。
+- 未完成事项：接收人复查两仓状态、选择并核验具体包、实现和验证。保留他人改动，不混入旧工程或更改其他第三方库选型。
+- 状态：accepted
+- 创建日期：2026-12-22
+- 接收反馈：2026-12-23，build-engineer-windows-qt 已核对 develop 基线，登记 [T-048](TASKS.md)，保留旧库与 WORKSPACE 声明。
+- 处理结果与证据：2026-12-23 候选包已在隔离基线和媒体模块快照中完成双配置验证，范围和哈希见 [T-048](TASKS.md)。预编译候选包未启用。用户已在构建工程师会话以 [D-022](DECISIONS.md) 将获取方式改为 vcpkg 源码构建，沿用原接口与验证要求。8.1.2#3 已在根 vcpkg_installed 构建并接入。Debug、Release 分别 13/13，通过运行库、版本、重配、安装与 DLL 加载检查，未提交、推送或发布，待发起人确认关闭。
+- 关闭或取消依据：暂无
+
+## H-022：同步新工程 FFmpeg 依赖管理方式
+- 发起人：architect
+- 目标：project-manager
+- 关联任务：[T-047](TASKS.md) 的构建基线说明，关联 [H-020](HANDOFFS.md)。
+- 输入与证据：2026-12-22 用户确认 [D-020](DECISIONS.md)，新工程参照 Qt 的下载方式，由 CMake 获取 FFmpeg 预编译开发包。
+- 期望结果：下次维护 [PROJECT.md](PROJECT.md) 的构建基线时引用 D-020，说明新工程 FFmpeg 的例外，保留其他依赖的既有约定。
+- 未完成事项：项目说明尚未同步。本交接仅涉及记录维护。
+- 状态：open
+- 创建日期：2026-12-22
+- 接收反馈：尚未接收
+- 处理结果与证据：暂无
+- 关闭或取消依据：暂无
+
 ## H-021：从 Qt 构建入口接入首版桌面工作区
 - 发起人：architect
 - 目标：ui-engineer-qt-quick
