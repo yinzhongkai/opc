@@ -13,6 +13,36 @@
 - 处理结果与证据：暂无
 - 关闭或取消依据：暂无
 
+## H-025：把媒体探测结果接入现有 Qt Quick 工作区
+- 发起人：architect
+- 目标：ui-engineer-qt-quick
+- 关联任务：承接 H-021，依赖 H-024 公共接口和 [T-048](TASKS.md) 构建目标。接收人按用户授权登记 UI 接入任务。
+- 授权来源及版本：用户 2026-12-23 明确要求“你这样直接安排对应的成员开始开发吧”，随后指示“没有，你直接发吧，允许并行执行”。本次允许与 T-048 及另一交接并行。以新库 `D:\space-rhythm` 的 develop `fa242e809b51c44d6d7fd88510582c5412d89692` 为共同起点，保留原工程 WORKSPACE 及备份。遵循 [D-020](DECISIONS.md) 和 [A-040](artifacts/A-040-code-style.md)。
+- 期望结果：在 app/viewmodels、app/qml、app/CMakeLists.txt 和 tests/ui 范围接入 MediaInfoViewModel。确认本地文件后后台调用 H-024 接口，主线程刷新现有分辨率、帧率、时长、视频编码、音频编码及状态。无音轨显示“无音轨”，未知值保留占位符，损坏或无有效视频时显示原因。取消选择保留原状态，换片清理旧数据，取消旧请求并丢弃过期结果。
+- 输入与验证：按 H-024 约定先开发界面和可替换的探测调用，测试可注入结果。保留原有文件选择、侧栏和焦点测试，覆盖 A/B 倒序返回、失败、无音轨和含特殊字符路径。用真实媒体联调后再报告端到端通过。
+- 未完成事项：仅改 UI 范围。隔离构建输出，不切换共享工作树分支，不覆盖构建和媒体改动，区分独立验证和依赖未就绪的联调。
+- 状态：accepted
+- 创建日期：2026-12-23
+- 接收反馈：2026-12-23，ui-engineer-qt-quick 已核对 develop fa242e8，接收工作区异步探测、五项媒体信息、取消及失败状态和 UI 测试。按本次并行授权使用独立输出 out/ui-h025，保留共享分支及其他成员改动。已登记 [T-050](TASKS.md)，使用 T-049 的公共接口。
+- 处理结果与证据：2026-12-23，T-050 已实现后台探测、五项字段、取消与错误反馈。使用 T-048 候选 SDK 和 T-049 真实模块隔离验证，Debug、Release 各 13/13 通过，安装程序启动正常。详见 [T-050](TASKS.md) 和新库 `out/ui-h025/tracks.png`。根工程正式构建待 T-048 解决 [D-021](DECISIONS.md) 的运行库差异后复验，未关闭交接。
+- 关闭或取消依据：暂无
+
+## H-024：开发新工程首期媒体信息解析
+- 发起人：architect
+- 目标：multimedia-engineer-ffmpeg
+- 关联任务：对接 [T-048](TASKS.md) 和 H-023 的 FFmpeg 目标，为 H-025 提供接口。接收人按用户授权登记媒体解析任务。
+- 授权来源及版本：用户 2026-12-23 明确要求“你这样直接安排对应的成员开始开发吧”，随后指示“没有，你直接发吧，允许并行执行”。本次允许与 T-048 及另一交接并行。以新库 `D:\space-rhythm` 的 develop `fa242e809b51c44d6d7fd88510582c5412d89692` 为共同起点，保留原工程 WORKSPACE 及备份。遵循 [D-020](DECISIONS.md) 和 [A-040](artifacts/A-040-code-style.md)。
+- 期望结果：新工程的 module-media 提供纯 C++20 的 MediaInfo、MediaProbe::probe(path) 和 MediaSource::open(path)/info()。探测逻辑共用，普通导入只探测一次。MediaSource 持有路径和只读元数据，不长期持有解码器或共享读指针。公共头放 include/media/，私有实现放 modules/media/，FFmpeg 细节收在模块内部。支持动态库导出，沿用 BUILD_SHARED_LIBS。
+- 接口与行为：解析本地文件的容器、可选时长（纳秒）、音视频流列表及索引、编码、宽高、有理数平均帧率、时间基、旋转和默认流标记。默认视频排除封面，优先默认流再按索引选取。无音轨视频可正常打开，区分无音轨和编码未知。提供错误、超时和取消反馈。只读探测，不为展示基本信息先对整文件计算指纹。
+- 验证与边界：在 tests/media/tests_media.cpp 增加针对性测试，覆盖有声和无音轨视频、损坏文件、中文或特殊字符路径，检查多流和未知字段。用实际样本验证，记录 debug、release 构建测试结果及未覆盖项。先交付媒体层及可供 UI 消费的示例，本期不开发解码播放、MediaSession、时间轴或剪辑。
+- 公共接口：两端约定 `"media/media_source.h"`，`media::MediaSource::open(path, std::stop_token)` 接收本地 std::filesystem::path，C++20 建议返回 `std::variant<std::shared_ptr<const MediaSource>, ProbeError>`。只读 `info()` 返回 MediaInfo，含可选 durationNs、videoStreams、audioStreams。主视频和音轨可由 `primaryVideo()`、`primaryAudio()` 返回对应流的 const 指针，缺失返回 nullptr。视频 width、height、可选 frameRate（numerator/denominator），音视频 codec 用 UTF-8。媒体工程师优先提供公共头，具体签名以该头为准，UI 不复制业务类型。
+- 未完成事项：仅改 include/media、modules/media、tests/media。构建工程师维护根 CMake、依赖获取与部署。隔离构建输出，不切换共享工作树分支，不覆盖他人改动，记录实际验证范围。
+- 状态：accepted
+- 创建日期：2026-12-23
+- 接收反馈：2026-12-23，multimedia-engineer-ffmpeg 已核对新工程 develop 基线，登记 [T-049](TASKS.md)，接收媒体解析与测试范围。
+- 处理结果与证据：2026-12-23，媒体代码、H-025 调用示例和样本已交付，见 [T-049](TASKS.md)。FFmpeg 9.1 与 7.1.5 两套候选分别在隔离目录完成 Debug、Release 动态模块与 UI 13/13、静态模块媒体 11/11。保留 accepted，正式根工程复验待 T-048 解除运行库阻塞。
+- 关闭或取消依据：暂无
+
 ## H-023：实现新工程的 FFmpeg 预编译开发包接入
 - 发起人：architect
 - 目标：build-engineer-windows-qt
