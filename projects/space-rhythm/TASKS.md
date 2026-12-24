@@ -33,6 +33,29 @@
 - 更新日期：2026-12-25。
 - 2026-12-25 协调补记（project-manager）：用户已授权按功能提交。Qt 部署与 C4702 设置已提交至本地开发分支，Debug、Release 构建、安装、QML 静态检查和各 13 项测试均通过。尚未合入 develop。
 
+## T-049：实现新工程首期媒体信息解析
+- 负责人：multimedia-engineer-ffmpeg
+- 状态：blocked
+- 授权来源与日期：2026-12-23 用户经架构师会话授权启动开发并允许并行执行，按 [H-024](HANDOFFS.md) 接收。
+- 变更类型：feature，同轮与 T-048、H-025 分目录并行。
+- OPC 开发分支：`feature/space-rhythm/t-046-cmake-presets`，目标 `project/space-rhythm`。
+- OPC 合入前目标提交：接收时本地目标与本地跟踪引用均为 `716188a367a4118b09d06574400cc66bca7f3989`，合入前另行核对。
+- 成果物仓库及开发分支：新库 `D:\space-rhythm` 的 `feature/t-046-cmake-presets`，起点与 develop、origin/develop 均为 `fa242e809b51c44d6d7fd88510582c5412d89692`，保留旧库 WORKSPACE 声明。
+- 成果物仓库合入后的最终提交：尚未合入。
+- 目标与范围：仅在 include/media、modules/media、tests/media 实现 C++20 本地文件只读探测、一次打开及元数据选择，提供取消、超时和结构化错误，供 H-025 消费。不实现播放或剪辑。
+- 输入与依赖：H-024、H-025、T-048 的 FFmpeg 三库目标、D-006、D-018～D-020、[A-040](artifacts/A-040-code-style.md)。
+- 优先级：未设定。
+- 完成条件与确认方式：负责人自查公共接口与动态库边界，实际样本覆盖有声、无音轨、多流、封面、未知值、异常和特殊路径，记录 Debug、Release 构建及测试结果和缺口。
+- 进展与证据：公共接口见新库 `include/media/media_source.h`。H-025 后台可直接调用 `media::MediaSource::open(path, stop)`，成功后通过 `source->info().primaryVideo()`、`primaryAudio()` 读取快照，失败读取 `media::ProbeError::code`。真实样本见 `tests/media/fixtures/{silent.mp4,tracks.mp4,cover.m4a}`。本机测试配置可传 `-DGTest_DIR=D:/space-rhythm/out/media-t049/gtest/lib/cmake/GTest`，已分别安装 1.17.0 的 Debug 与 Release。
+- 实现：`modules/media/media_probe.cpp` 通过自定义 AVIO 从本地文件按需读取，限制累计读取 32 MiB、128 路流、默认 10 秒协作超时，支持 stop_token。仅 FFmpeg C API 接触库对象并配对释放。原始文件不改写、不预先计算哈希。主视频排除封面，默认流优先，同级取最小索引。探测允许纯音频，视频导入缺视频返回 NoVideo。探测实现 SHA-256 为 `83edb1ddc1152c2b0032052fa99139d5f3b0c83b82596a4a8a235becb1b5b5fa`，测试 `tests/media/tests_media.cpp` 为 `4f41305df692f868a347b2b64c0173a587932fc0c077c297333ce4748ccb55e2`。
+- 样本与回归：以 PyAV 17.0.1 离线生成纯色 MPEG-4、静音 AAC、PNG 封面微型文件，仅测试消耗样本，应用和测试代码均为 C++20。实测有声、多流、默认音轨编码未知、无音轨、30000/1001 帧率、90° 旋转、纳秒时长、时间基、中文和特殊字符、文件释放、空文件、截断、预取消、零超时及越过 48 MiB 填充区定位。加强播放列表测试后曾发现嵌套解析器可打开其他文件，已用空协议白名单限制，原用例复跑通过。
+- 隔离验证：VS 2022 MSVC 19.44 x64、Qt 6.12.1、GoogleTest 1.17.0（源包 SHA-256 `65fab701d9829d38cb77c14acdc431d2108bfdbf8979e40eb8ae567edf10b27c`）。在 `out/media-t049` 通过 `CMAKE_PROJECT_INCLUDE` 临时引入 T-048 候选脚本副本（ff9.cmake）或 7.1.5 候选目标（ffmpeg-pilot.cmake），分别覆盖构建、产物与安装目录。预设 debug、release 下 FFmpeg 9.1 和 7.1.5 各自动态构建均通过 13/13（媒体 11、UI 离屏与 ViewModel 2），`BUILD_SHARED_LIBS=OFF` 各自通过媒体 11/11。9.1 动态模块两配置同进程各重复 20 轮 11/11 通过。dumpbin 确认媒体 DLL 导入三库，动态版测试未直接导入 FFmpeg。Qt 头有 C4702 提示。
+- 复验入口：隔离目录以 `out/media-t049/candidate9-debug` 和 `candidate9-release` 为例，运行 `ctest --test-dir out/media-t049/candidate9-debug/build --output-on-failure`，对应日志在各自的 `build/Testing/Temporary/LastTest.log` 和 `repeat-media.log`。未测阻塞系统调用的硬中断、完整格式矩阵或生产部署。
+- 合并与清理状态：仅工作树交付，未提交、合并或清理。
+- 阻塞与下一位行动人：媒体实现及隔离联调已完成。T-048 尚未在根工程提供三库目标，待用户确认 [D-021](DECISIONS.md) 或构建工程师取得符合 D-006 的开发包并接入后，本人用正式目标复验。未选定或部署候选依赖。
+- 更新日期：2026-12-23。
+- 2026-12-25 协调补记（project-manager）：T-048 已按 D-022 提供正式 FFmpeg 目标，D-021 的例外已无须确认。媒体动态库和测试已分别提交，Debug、Release 各通过 11 项媒体测试。待 UI 负责人复核。
+
 ## T-048：新工程使用 vcpkg 构建和接入 FFmpeg
 - 负责人：build-engineer-windows-qt
 - 状态：completed
