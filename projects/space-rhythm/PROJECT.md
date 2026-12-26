@@ -38,11 +38,11 @@
 ## 目标与约束
 
 - 新工程的[代码风格](artifacts/A-040-code-style.md)由 OPC 维护。文件格式按 [D-019](DECISIONS.md) 执行。新工程和本项目资料的所有文本文件统一使用 UTF-8（无 BOM）编码和 Unix LF（`\n`）换行。
-- [T-048、T-051](TASKS.md) 的新工程按 [D-022、D-023、D-024](DECISIONS.md) 使用 vcpkg 构建 FFmpeg 和 Qt 6.12.1，默认安装 GoogleTest。D-020 的预编译包方案已由 D-022 取代。原工程的 [WORKSPACE.yaml](WORKSPACE.yaml) 基线保持不变。
+- [T-048、T-051](TASKS.md) 的新工程按 [D-022、D-023、D-024](DECISIONS.md) 使用 vcpkg 构建 FFmpeg 和 Qt 6.12.1，默认安装 GoogleTest。D-020 的预编译包方案已由 D-022 取代。
 - 新工程业务模块按 [D-026](DECISIONS.md) 显式构建为动态库。只有头文件或尚无实现的模块使用 `INTERFACE`，加入实现时改为 `SHARED`。
 - 目标：面向需要快速制作卡点内容的桌面音视频创作者，交付 Windows x64 独立桌面应用；一期以“视频到可编辑节奏音轨”为差异化主流程，以“音频到少量视觉模板”为配套流程，共用可编辑节奏事件时间线。依据 [D-001](DECISIONS.md) 与已批准的 [A-002 0.2](artifacts/A-002-audio-visual-rhythm-product-brief.md)。
 - 范围：一期覆盖素材导入、分析、事件编辑与锁定、试听、项目保存/恢复、预览及安全导出；界面使用 Qt Quick/QML，算法核心使用 C/C++，目标平台与构建基线按 D-002～D-008 执行。
-- 工程位置：按 [D-017](DECISIONS.md)，唯一产品工程根为独立仓库 `git@github.com:yinzhongkai/space-rhythm.git`，当前内容基线为 `58144c0`；本机建议按 [WORKSPACE.yaml](WORKSPACE.yaml) 检出到 OPC 同级 `../space-rhythm`。CMake/preset/vcpkg 入口以及 `cmake/`、`src/`、`tests/`、`tooling/` 和工程 `docs/` 均在该仓库根；历史工作流保存在 `.github/disabled-workflows/`，GitHub Actions 继续停用。项目管理资料、成果和验证证据留在 OPC 的 `projects/space-rhythm/`。
+- 工程位置：产品仓库 `git@github.com:yinzhongkai/space-rhythm.git` 的开发分支为 `develop`，本机检出到 OPC 同级 `../space-rhythm`。精确版本见 [WORKSPACE.yaml](WORKSPACE.yaml)。[D-017](DECISIONS.md) 中的 `main` 和 `58144c0` 对应原工程。原工程工作流保存在该版本的 `.github/disabled-workflows/`，GitHub Actions 继续停用。项目管理资料、成果和验证证据留在 OPC 的 `projects/space-rhythm/`。
 - 交付边界：按 [D-012/D-013](DECISIONS.md)，一期 Windows 交付仅限用户本人在当前 `TIGER` 及其自有电脑上使用的 `unsigned-engineering` 个人工程包，不公开分发、不交付第三方，也不承诺 SAC/WDAC 兼容。用户已自行关闭当前 `TIGER` 的 SAC，并将该主机指定为本阶段验证环境；这是个人设备安全取舍，不是软件建立了可信发布链，其他安全设置不随之放宽。
 - 非目标：一期不生成完整歌曲，不纳入 VST3、Blender/GPLA、专业合成器、复杂效果器、现场演出集成、Linux 适配或默认深度学习模型。
 - 交付物与验收要求：当前成果均以 `artifacts/` 索引和任务证据为准。按 D-015，T-029 已取消且不再是当前个人试用交付前置，产品效果、自然度、真实 VFR 和正式产品性能保持延期未评估；T-022 已完成端到端工程功能、故障恢复及可执行 G0～G4 证据，其中只有 G2 为工程范围通过，其余未确认或延期部分不得写成通过。个人未签名 Windows 交付的 T-036～T-038 均已完成，结论仅为 `pass(personal-unsigned,current-TIGER,SAC-off)`。任务完成不自动代表产品效果批准、公开分发或生产发布批准。

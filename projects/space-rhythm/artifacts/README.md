@@ -2,6 +2,8 @@
 
 每位成果负责人维护自己的条目，协调记录维护人检查索引一致性。元信息与批准规则见根 [项目运行协议](../../../PROJECT_PROTOCOL.md)。
 
+[T-046 至 T-051](../TASKS.md) 的产品源码位于 `git@github.com:yinzhongkai/space-rhythm.git` 根目录，分支为 `develop`，锁定提交 `5f6a357213cd2227e27207a70c588584f47c8955`。本地路径见 [WORKSPACE.yaml](../WORKSPACE.yaml)。
+
 | 成果 ID | 名称与正文链接 | 负责人 | 关联任务 | 版本 | 状态 | 批准决定 |
 |---|---|---|---|---|---|---|
 | A-001 | [package 安装包静态分析报告](A-001-package-static-analysis.md) | developer-reverse | T-001 | 0.1 | draft | 尚无 |
