@@ -12,6 +12,8 @@
 
 ## 产品代码
 
+- [T-032 服务端 DEB 打包与安装规则](../TASKS.md#2026-12-26-临时分支与代码阅读顺序) 供代码查阅，尚未合入主线。负责人 `build-engineer`，源码位于 `tiger:/home/oops/workspace/rbww-system`，产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 的 `feature/t-032-deb-packaging` 分支。固定版本 [`19c2bc0066211ef23e3954f766e5880f548d5e42`](https://github.com/yinzhongkai/rbww-system/tree/19c2bc0066211ef23e3954f766e5880f548d5e42)，入口为 `CMakePresets.json`、`CMakeLists.txt`、`packaging/build-deb.py` 和 `packaging/DEB.cmake`。
+
 - [T-022 成员必填资料空白校验](../TASKS.md#t-022修复成员必填资料的空白校验) 已合入产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 的 `main`，最终提交 `f7083fc22db6a47ac071354c9e4ad5fddfaf1cd4`。负责人 `developer-server`，路径 `services/api/accounts.cpp`、`tests/integration/auth_http_test.cpp`。验证见 [A-003 第二轮独立复测](A-003-phase-one-system-tests.md#第二轮独立复测)。
 
 - [T-013 至 T-020 成员管理、个人中心和有效日期](../TASKS.md#t-013-至-t-020-合入记录) 已合入产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 的 `main`，本轮最终提交 `1d77b729f43dbb365b6370a5e5f85ce26d93e81f`。网页由 `developer-web` 负责 `web/` 及网页单测，服务端由 `developer-server` 负责 `services/`、`db/` 和集成测试。首轮验证及待修复项见 [A-003](A-003-phase-one-system-tests.md)。

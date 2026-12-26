@@ -807,6 +807,58 @@ Debug 暂存安装通过。CTest 首次运行 6 项通过，3 项等待专用测
 - **未测范围**。两个标签对应相同代码，未验证跨结构或跨业务逻辑升级。未在无源码客体升级，未测兼容降级、卸载重装、安装故障重试、跨日调度、真实 HTTPS 站点、浏览器 OPFS 草稿与换号、整单交互试算、外部真实行情和含行情的恢复。无待排查的必测项失败。按用户调整后的范围交项目经理核对，用户最终确认。
 - 远端复核从 `tiger` 只读查询，OPC 项目主线为 `34fedac`，产品主线为 `c3dd474`。两库任务分支保留在本地，未推送、合入或清理，未在产品原仓库打标签。合入前目标提交和产品合入后最终提交待项目经理核实。
 
+### 2026-12-26 用户要求调整预设和模块安装职责
+
+- 用户要求参照 `D:\space-rhythm` 的预设增加 Release，并由各模块决定安装位置。产品任务分支当前 HEAD 为 `c3dd474`，前轮打包内容在工作区，`services/main.cpp` 原有暂存保持不变。本次修订留在产品工作区供核对，未在原仓库提交、打标或推送。
+- Debug、Release 同时提供 configure、build、test 预设。构建、可执行文件、库和本地安装分别进入 `out/{build,bin,lib,install}/<preset>/`。在根目录对每个预设运行 `cmake --preset <preset>`、`cmake --build --preset <preset> --target install`、`ctest --preset <preset>`。服务、数据库、网页、示例配置与部署文件由 `services/`、`db/`、`web/`、`config/`、`deploy/` 内的 CMakeLists.txt 分别安装，`packaging/` 保留 DEB 构建、CPack 参数、维护脚本及打包说明。
+- 两套本地安装清单一致，各 52 个文件。用各自安装后的服务、迁移脚本与独立的临时合成库验证，Debug 和 Release 均为 9/9 通过。见产品目录 `out/checks/ctest-{debug,release}-full.log`。复现脚本为 `out/checks/test-presets.sh`，要求专用 PostgreSQL 16 工具和新建的私有临时目录，未提供测试库的普通 CTest 会跳过 3 项。
+- 在 `out/checks/source` 临时克隆核对 25 个变更文件，副本快照 `83c597c61360e6c02a370da3292360d127d9ad3a`，仅该副本打测试标签 `v1.0.3`。生成 `out/checks/source/out/deb/rbww-system-1.0.3.deb`，amd64，SHA-256 `3a2677bf6ed6fe91cef25d8be9d4454385ef1f28c3e7714940d2fb1dde87fdfe`。包内 /usr 相比本地安装清单仅增加 manifest.json。已解包校验，未实装或重复升级。
+- 开始调整前原 `out/t032/` 路径已不存在，前轮该目录下的包、测试库和日志路径仅为历史记录。宿主机仍安装 1.0.2，18132 健康检查返回 200，旧测试库套接字 `/run/rbww-t032:55432` 无响应，本轮未操作该库或重启服务。待核对本次修订及后续版本安排。
+- 用户随后明确选用 `bin/rbww-system`，与构建目标同名。按该指示调整 A-005 第 3 节原建议的程序位置，`services/CMakeLists.txt` 改为直接安装可执行目标，systemd 与管理员初始化命令使用 `/usr/bin/rbww-system`，数据库脚本位置不变。两种预设重新安装后各 52 个文件，路径变更仅涉及主程序，使用新路径和临时合成库复跑 CTest 均为 9/9 通过。
+- 在临时副本 `out/checks/bin-layout/source` 以 `v1.0.4` 验证，副本提交 `903201fe48943dd1f7d72b88ad4d0d97b34dcc80`，`out/deb/rbww-system-1.0.4.deb` 的 SHA-256 为 `3f537917492b9a791b8a3caf949364f447a3c9243333e84b075898a96b7114e8`。解包确认执行文件、单元及文档一致，无旧执行路径。未替换宿主机软件包，产品原仓库暂存区保持不变。
+
+### 2026-12-26 产品 README 清理与安装目录配置
+
+- 按用户确认的 [D-020](DECISIONS.md#d-020产品仓库与安装包不保留项目自有-readme) 清除产品仓库 7 份 README 及测试目录内 18 份副本。同步移除 `deploy/CMakeLists.txt` 中的 README 安装项，更新 `contracts/quotation/materials.md` 的两处引用，保留 `copyright` 和 SQLite 相关第三方声明。OPC 公共规则已在本地集成分支验证并由本项目[提前采用](PROJECT.md#框架升级记录)，两端结构与链接校验通过，单元测试各 60 项通过。
+- 用户建议加入 `GNUInstallDirs`。顶层在 `include(CTest)` 后加载该模块，`services/CMakeLists.txt` 自行用 `${CMAKE_INSTALL_BINDIR}` 安装可执行目标。Debug、Release 均安装 51 个文件，默认仍为 `bin/rbww-system`。独立构建指定 `-DCMAKE_INSTALL_BINDIR=tools` 后仅主程序移至 `tools/rbww-system`，清单见 `out/checks/gnu-install/{debug,release,custom}.files`。DEB 采用默认路径，未变更系统单元。
+- 测试副本 `tiger:/home/oops/workspace/rbww-system/out/checks/no-readme/source` 的提交为 `03e713e97e6fd02cd2ab17275a3af75abd7a3577`，只在该副本打测试标签并执行 `python3 packaging/build-deb.py v1.0.5`。产物 `out/deb/rbww-system-1.0.5.deb`，amd64，SHA-256 `9a759a47cd9344f1d9e4d6e9ae8e56662a7da980dcbf0597633929e023a66a2d`。校验和、解包清单和 `ExecStart=/usr/bin/rbww-system` 校验通过。包内比本地安装多一份 `manifest.json`，无 README。未实装或重复升级，宿主机仍运行 1.0.2。产品原仓库修改留在工作区，保留用户暂存内容。
+- 使用独立合成库运行 `ctest --preset debug` 和 `ctest --preset release`，两套均为 8/9，唯一未通过项为 `auth-http`，均在 60 秒超时。保留标准结果 `out/checks/gnu-install/ctest-{debug,release}-standard.log`。在临时测试清单中仅将该项限时调整至 180 秒进行诊断，Debug 用时 122.95 秒、Release 用时 124.52 秒，均通过，见同目录 `diag-{debug,release}.log`。当时有其他并行编译，尚未确认超时根因。项目测试限时仍为 60 秒，待低负载时按原条件复核。
+
+### 2026-12-26 其余模块采用 GNUInstallDirs
+
+- 按用户要求，`build-engineer` 在 `tiger:/home/oops/workspace/rbww-system` 调整四份模块 CMakeLists.txt。数据库和 systemd 单元使用 `CMAKE_INSTALL_LIBDIR`，网页与版本清单使用 `CMAKE_INSTALL_DATADIR`，示例配置和版权声明使用 `CMAKE_INSTALL_DOCDIR`。保留 `services` 的 `CMAKE_INSTALL_BINDIR` 和各模块的安装职责。
+- 对 Debug、Release 分别执行 `cmake --preset <preset>`、`cmake --build --preset <preset>` 和 `cmake --install out/build/<preset> --prefix "$PWD/out/checks/gnu-modules/<preset>"`。全新目录的 51 个文件与此前默认安装的路径和内容一致。使用各自安装的程序和独立合成库复验，两套 CTest 均 9/9 通过。低负载时 `auth-http` 分别耗时 11.32 和 11.45 秒，保持原 60 秒限制。记录见 `out/checks/gnu-modules/ctest-{debug,release}-full.log`。
+- 在独立构建中指定 `-DCMAKE_INSTALL_BINDIR=tools -DCMAKE_INSTALL_LIBDIR=private/lib -DCMAKE_INSTALL_DATADIR=resources -DCMAKE_INSTALL_DOCDIR=manuals/quote`，用临时 `manifest.json` 验证版本清单的安装路径。52 个文件都安装到了指定位置，见 `out/checks/gnu-modules/custom.files`。自定义目录只验证安装位置。systemd 和 DEB 维护脚本仍按标准包的 `/usr` 目录运行。
+- 仅在 `out/checks/gnu-modules/source` 副本提交 `308523f6e21b47d37820c1629b84cc30706b66dc` 并打测试标签，执行 `python3 packaging/build-deb.py v1.0.6`。副本内 `out/deb/rbww-system-1.0.6.deb` 为 amd64，SHA-256 为 `3d254580561d0e5bb1b533fa6583f1ccc8d8ea182691597f6e8e5f0ee21361e4`。解包核对 52 个文件路径与 1.0.5 一致，除版本清单外内容相同，`postinst` 相同。未实装或升级，宿主机保持运行 1.0.2，产品原仓库暂存区未变。
+
+### 2026-12-26 systemd 与 DEB 维护脚本跟随安装目录
+
+- 按用户要求，`build-engineer` 在 `tiger:/home/oops/workspace/rbww-system` 的 `cmake/InstallPaths.cmake` 中按实际安装前缀解析 GNUInstallDirs。各模块在安装时用 `configure_file(... @ONLY)` 生成服务单元、备份示例及 `postinst`、`postrm`。程序、脚本、网页、文档、配置、备份分别使用 BINDIR、LIBDIR、DATADIR、DOCDIR、SYSCONFDIR、LOCALSTATEDIR。旧 PostgreSQL 备份单元仅生成示例。保留系统自身的 `/run/systemd/system` 检测，`prerm` 无产品路径。
+- Debug、Release 本地安装各 51 个文件，`systemd-analyze verify` 通过。使用临时合成库跑两套 CTest 均 9/9，日志见 `out/checks/gnu-paths/ctest-{debug,release}-full.log`。另测带空格的 `cmake --install --prefix` 及 `DESTDIR`，暂存根未进入配置。两套预设的 `out/install/<preset>` 已更新。
+- 仅在 `out/checks/gnu-paths/source` 副本提交 `080d72e275a5a25e7ed4313683e8e83d09cc3904` 并打测试标签，执行 `python3 packaging/build-deb.py v1.0.7`。副本内 `out/deb/rbww-system-1.0.7.deb` 为 amd64，SHA-256 `a4764515fef9f390f98688eb4576817584fa2bc9eca7c2620d96988da91291f9`。52 个安装路径与 1.0.6 一致，程序在 `/usr/bin`，配置和备份分别为 `/etc/rbww-system` 与 `/var/backups/rbww-system`。
+- 独立 CPack 路径测试指定 `CPACK_PACKAGING_INSTALL_PREFIX=/srv/quotation`，将上述六个目录依次设为 `tools`、`private/lib`、`resources`、`manuals/quote`、`settings`、`state`。两份解包结果的服务、备份配置及维护脚本路径核对通过。脚本通过 `sh -n`、权限及模拟 configure、remove、purge 检查。未在系统实装、升级或启用自定义单元，宿主机仍运行 1.0.2。原产品仓库暂存区不变。
+
+### 2026-12-26 精简安装配置与目录占位文件
+
+- 用户要求移除单独的 `cmake/InstallPaths.cmake`，清理多余的占位文件。`build-engineer` 在 `tiger:/home/oops/workspace/rbww-system` 将安装时解析前缀和模板的共用逻辑放入顶层 `CMakeLists.txt`，保留模块安装职责及现有子目录顺序。删除 `config`、`contracts`、`db/migrations`、`deploy/nginx`、`services/worker/analysis`、`tests/integration` 内 6 个空 `.gitkeep`。保留 `services/api/controllers`、`services/common/domain` 和 `services/common/llm/kimi` 三个空目录的占位文件。
+- Debug、Release 的安装清单均为 51 个文件，CTest 均 9/9 通过，详见 `out/checks/inline-install/ctest-{debug,release}-full.log`。已验证 `DESTDIR`、含空格的 `--prefix`、六个自定义 GNUInstallDirs 目录和 systemd 单元。自定义 CPack 的文件及维护脚本与上次测试一致。
+- 在 `out/checks/inline-install/source` 副本提交 `06a6e6d6afe7c618723de1cecde3775c4e028ed5` 并打测试标签，执行 `python3 packaging/build-deb.py v1.0.8`。副本内 `out/deb/rbww-system-1.0.8.deb` 为 amd64，SHA-256 `38b39ac21c36ccb164cdd69cf6e6b09214a68cf3a81f3764926215c786170df9`。与 1.0.7 比较，52 个安装路径一致，除版本清单外文件内容及维护脚本一致。产品仓库暂存区未变，未实装或升级，宿主机仍运行 1.0.2。
+
+### 2026-12-26 临时分支与代码阅读顺序
+
+用户在项目经理会话要求整理两个仓库的修改并推送临时分支，供后续阅读。授权仅覆盖本轮的 OPC `feature/rbww-system/t-032-deb-packaging` 和产品 `feature/t-032-deb-packaging`。保留两库主线、工作区基线和正式标签，任务继续待验收。
+
+产品仓库 [本轮完整差异](https://github.com/yinzhongkai/rbww-system/compare/c3dd47414406170becaa928ff846ee5649c843aa...19c2bc0066211ef23e3954f766e5880f548d5e42) 按以下顺序拆分。
+
+| 提交 | 阅读入口 | 关注点 |
+| --- | --- | --- |
+| [898aa1e](https://github.com/yinzhongkai/rbww-system/commit/898aa1e4ce47f1960f1477cc238acfb60ca6cc34) | [services/main.cpp](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/services/main.cpp) | systemd 提供运行目录时，上传文件写到哪里 |
+| [47947c0](https://github.com/yinzhongkai/rbww-system/commit/47947c07cc7c4b30dfb1d6c7fd4acf120ed6399d) | [CMakePresets.json](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/CMakePresets.json) → [CMakeLists.txt](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/CMakeLists.txt) → [deploy/CMakeLists.txt](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/deploy/CMakeLists.txt) | Debug 与 Release 的目录，模块安装规则和按安装前缀生成的服务单元 |
+| [7e21be5](https://github.com/yinzhongkai/rbww-system/commit/7e21be54efb4a9e550aa8b3ba31a52eafe5d1f07) | [packaging/build-deb.py](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/packaging/build-deb.py) → [packaging/DEB.cmake](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/packaging/DEB.cmake) → [postinst.in](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/packaging/postinst.in) | 从标签校验、生成清单和打包，到安装时保留主机配置 |
+| [19c2bc0](https://github.com/yinzhongkai/rbww-system/commit/19c2bc0066211ef23e3954f766e5880f548d5e42) | [材料价格说明](https://github.com/yinzhongkai/rbww-system/blob/19c2bc0066211ef23e3954f766e5880f548d5e42/contracts/quotation/materials.md) 和 [D-020](DECISIONS.md#d-020产品仓库与安装包不保留项目自有-readme) | 清理项目自有 README 和多余占位文件，保留第三方声明 |
+
+项目经理已核对产品远端临时分支。产品提交 `19c2bc0066211ef23e3954f766e5880f548d5e42` 与上文测试副本 `06a6e6d` 的 Git 文件树均为 `a136641696ce598c1063ab2573cf5f67ce18db97`。本次检查了 CMake 预设、打包脚本语法、SQLite 文件校验值和 Git 差异。测试包和 CTest 结果沿用上文的原始记录。本次未重新打包、实装或升级。
+
 ## 记录样式（不是真实任务）
 
 ```text
