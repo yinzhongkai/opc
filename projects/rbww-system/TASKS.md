@@ -745,6 +745,67 @@
 - 本次交付与验证：2026-12-26 已更新 [A-005 部署与目录设计 0.2](artifacts/A-005-deployment-layout.md)（draft）及成果索引。已核对 `v1.0.1` 到 `rbww-system-v1.0.1.deb` 和包内版本 `1.0.1` 的映射、Ubuntu 24.04 安装目录、升级与兼容降级，框架、本地链接和差异检查通过。示例标签未创建，实际构建和安装验证待产品打包实施。
 - 再次重开与交付：2026-12-26 用户要求去掉 deb 版本号前的 `v`，见 [D-018](DECISIONS.md#d-018服务端-deb-文件名和包内版本统一使用数字版本)。已在原分支更新 [A-005 0.3](artifacts/A-005-deployment-layout.md)（draft）及索引。标签 `v1.0.1` 对应 `rbww-system-1.0.1.deb`，文件名与包内版本共用 `1.0.1`。同步修订 CPack 参数及首装、升级、回退示例。本次仅修订设计。
 - 批准与后续：2026-12-26 用户按 [D-019](DECISIONS.md#d-019批准-a-005-03-并安排-deb-打包验证) 批准 A-005 0.3（`a4d4045cd039cb440a512333a7c27e0cd8ad35dd`）。设计任务保持 completed。已登记 [H-010](HANDOFFS.md#h-010安排构建工程师实现-deb-打包并验证安装与升级)，由 `project-manager` 安排 `build-engineer` 实现 deb 打包并在 Ubuntu 24.04 实测首装与升级。设计分支待合入、验证和清理，实施任务与结果另行记录。
+- 2026-12-26 分支收尾。项目经理核实合入前本地及远端目标均为 `34fedac79916d6845e2cd56b1619436e4b35ed80`。获批正文与 `a4d4045` 一致，仅更新批准信息。4 个设计与交接提交快进合入本地 `project/rbww-system` 至 `fea2937b1e0a07bc9041355660e6e1317ff05a9c`，两边文件树相同，无新增合并提交。差异检查及合入前后 804 处本地链接与配置校验通过。已安全清理本地设计分支，远端无同名分支，未推送。实施见 [T-032](#t-032服务端-deb-打包及-ubuntu-2404-首装与升级验证)。
+
+## T-032：服务端 DEB 打包及 Ubuntu 24.04 首装与升级验证
+
+- 负责人：`build-engineer`。状态：in_review。优先级未设定。变更类型为 feature。
+- 2026-12-26 用户批准 [D-019](DECISIONS.md#d-019批准-a-005-03-并安排-deb-打包验证)，要求项目经理安排构建工程师打包并实测。项目经理接收 [H-010](HANDOFFS.md#h-010安排构建工程师实现-deb-打包并验证安装与升级)，用户同日在项目经理会话直接授权登记后通知构建工程师执行。交付与接收见 [H-011](HANDOFFS.md#h-011实施-t-032-并交回首装与升级证据)。
+- 输入为 [A-005 0.3](artifacts/A-005-deployment-layout.md)（获批内容 `a4d4045cd039cb440a512333a7c27e0cd8ad35dd`）、[D-018](DECISIONS.md#d-018服务端-deb-文件名和包内版本统一使用数字版本)、T-009 数据库维护流程及 [产品基线](WORKSPACE.yaml)。用隔离测试标签验证版本映射，不创建正式发布标签，不推送、不部署到生产环境。
+- OPC 分支 `feature/rbww-system/t-032-deb-packaging` 从本地 `project/rbww-system` 的 `fea2937b1e0a07bc9041355660e6e1317ff05a9c` 建立，合入前复核目标提交。已确认本地主线仅比远端多 T-031 的 4 个提交。
+- 产品仓库 `git@github.com:yinzhongkai/rbww-system.git` 位于 `tiger:/home/oops/workspace/rbww-system`。已从 `main` 建立 `feature/t-032-deb-packaging`，起点 `c3dd47414406170becaa928ff846ee5649c843aa` 与远端主线、工作区版本一致。Windows 默认路径 `../rbww-system` 在本机不存在。两库任务分支尚未合入或清理，产品合入后最终提交待定。
+- 构建工程师提供可复现的 CMake 安装规则、CPack DEB 构建入口和操作说明。按 A-005 核对标签指向、工作树、包名、架构、依赖、清单、权限和服务生命周期。示例标签 `v1.0.1` 对应 `rbww-system-1.0.1.deb` 和包内版本 `1.0.1`。将服务、网页与 SQLite WASM、运行必需资源、数据库初始化与迁移及备份恢复脚本、systemd 单元和示例配置一并交付。包中不得含真实凭据。注意 `services/main.cpp` 使用相对网页路径，核实安装后脱离源码和开发 SDK 可运行。
+- 首装时，在干净且没有产品源码的独立 Ubuntu 24.04 环境用 APT 实装低版本包，核对 dpkg 版本、文件及依赖。保留迁移完成前停服的证据。配置独立 PostgreSQL，初始化并迁移到包清单指定的版本，建立合成账号，启用 systemd 服务。核实运行身份、服务状态、`/healthz` 与 `/login.html` 返回 200，页面内容及所需静态资源可用。
+- 升级前记录自定义配置和合成数据的校验依据，在同一环境停服并用旧版脚本备份、校验归档。用 APT 原地升级到严格更高的第二个版本。确认配置未被覆盖、合成数据仍在、服务未提前拉起，执行新版迁移并核对迁移记录，再启动服务复验健康、登录页和账号可用性。若两版迁移目标相同，记录幂等复跑结果，明确未覆盖的跨结构升级。
+- 交付时列明两个包的路径、测试标签、各自来源完整提交、版本、架构与 SHA-256，构建与安装环境、可复现命令、脱敏日志、首装和升级前后对照结果。按 A-005 第 5 节区分实测、失败、受阻和未测范围。由项目经理核对交付与证据，用户最终确认。以下首项为任务登记时的环境记录，实测范围按后续用户指示调整。
+- 2026-12-26 已核对 `tiger` 为 Ubuntu 24.04.4 amd64，具备 CMake、CPack、dpkg-shlibdeps、APT 与 systemd。该机有源码及演示服务。尚未确认可直接使用的独立验收实例，未在 PATH 找到 Docker、Podman、systemd-nspawn 或 QEMU。下一位为 `build-engineer`，先核实可用隔离方案并推进打包。仅在隔离环境实装，避免触碰现有服务、试用库和真实配置。若需额外资源，记录具体缺口及已完成工作交项目经理协调。
+
+### 2026-12-26 构建与复现
+
+- `build-engineer` 已接收 H-011。开工时两库工作树干净，OPC 本地主线领先跟踪引用 4 个提交，任务分支在该主线上增加登记提交 `672589d`。产品任务分支、`main` 和 `origin/main` 跟踪引用均为 `c3dd474`。
+- 产品提交 `d10ca02db82b5c99c1c189f66517fdce721cae8c`，见产品仓库 `packaging/README.md`、`packaging/Install.cmake`、`packaging/build-deb.py` 及同目录单元、示例、维护脚本和许可说明。服务以安装目录为工作目录，临时上传使用 systemd 运行目录。两版均来自该提交，标签只在隔离克隆创建，均为测试包。
+- 构建环境为 `tiger` Ubuntu 24.04.4 amd64、GCC 13.3、CMake/CPack 3.28.3、Ninja 1.11.1、Drogon 1.9.14 SDK。用 Git 归档隔离输入，校验原生架构及 ELF，按提交时间生成清单和 DEB，核对 dpkg-shlibdeps 与控制字段。缺参、错误格式、无对应标签、标签指向父提交和未跟踪文件五项均被拒绝。第二个独立克隆重建 1.0.1 后 `cmp` 完全相同。
+- 包目录为 `tiger:/home/oops/workspace/rbww-system/out/t032/source/out/deb/`，同目录有各包的 `.sha256` 文件。以下路径相对该目录。
+
+| 测试标签 | 文件 | Version | Architecture | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `v1.0.1` | `rbww-system-1.0.1.deb` | 1.0.1 | amd64 | `4fb23f28fc459db6652804573ed875db8c85a319f9666f02a2babebe9ad6b6af` |
+| `v1.0.2` | `rbww-system-1.0.2.deb` | 1.0.2 | amd64 | `26c33c9e8c8fe83119dc6945e53ecf7b1d930f11eef2cf911181d8621ef9cb9c` |
+
+在产品仓库根目录执行。复现使用新的空目录，只在该副本打测试标签。
+
+```bash
+cmake --preset debug
+DESTDIR="$PWD/out/t032/stage" cmake --build --preset debug --target install
+ctest --test-dir build/debug --output-on-failure
+git clone --no-local --no-tags --single-branch -b feature/t-032-deb-packaging . out/t032/replay
+cd out/t032/replay
+git checkout --detach d10ca02db82b5c99c1c189f66517fdce721cae8c
+git tag v1.0.1
+git tag v1.0.2
+python3 packaging/build-deb.py v1.0.1
+python3 packaging/build-deb.py v1.0.2
+cd out/deb
+sha256sum -c *.sha256
+for f in *.deb; do dpkg-deb -f "$f" Package Version Architecture Depends; done
+```
+
+Debug 暂存安装通过。CTest 首次运行 6 项通过，3 项等待专用测试库，后续全量结果见下节。构建记录见产品目录 `out/t032/` 下的 `debug.log`、`ctest.log`、`gates.log`、`source-v1.0.*.log`、`rebuild.log` 和 `*.deb.files`。
+
+### 2026-12-26 首装、升级和恢复
+
+- **实测范围变更**。执行期间用户在构建工程师会话明确“就在ssh tiger这个服务器上测试就可以”“不用隔离环境”。据此后续在有产品源码和 SDK 的 `tiger` 宿主机上直接实装。另用 `127.0.0.1:18132` 和合成库，未复用演示实例的端口、配置或数据库。
+- 变更前已在无源码、无 SDK 的 Ubuntu 24.04.5 amd64 QEMU 客体完成 1.0.1 APT 首装和迁移，PID 1 为 systemd。服务以低权限运行，登录、页面、22 个资源及版本查询通过。额外目录探测漏传 `version` 返回 400，脚本在升级前中止。用户变更范围后关闭客体并清理临时磁盘及密钥。该环境仅证明首装和运行，日志为 `out/t032/evidence/02-install-upgrade.log`。在宿主机补测带版本的目录请求和缺参拒绝。
+- 宿主机为 Ubuntu 24.04.4 amd64、systemd 255，首装前无同名包、配置、单元或系统账号。APT 命令在包目录执行 `sudo apt-get --no-install-recommends --no-remove install ./rbww-system-1.0.1.deb`，只新增产品和 postgresql-client、postgresql-client-common、postgresql-client-16。PostgreSQL 16.16 服务端从 Ubuntu 包解到测试目录，使用专用数据目录，关闭 TCP，套接字 `/run/rbww-t032`，端口号 55432。账号按 peer 映射，分别使用 rbww_runtime、rbww_migrate 和只读 rbww_archive。
+- 先用安装目录的 `db/bootstrap/init_database.sh`、`db/migrate.sh` 初始化 `rbww_t032`，核对 001 至 011 文件名和 SHA-256，通过标准输入初始化合成管理员。两版 `dpkg -V`、`dpkg --audit`、`apt-get check`、`ldd` 和 SQLite 文件摘要通过。目录 /etc/rbww-system 为 root 0700，两个配置文件为 root 0600，归档目录为 rbww-backup 0700。维护脚本可执行，包内无真实配置或凭据。
+- 停止测试服务，执行 `sudo systemctl start rbww-backup.service`。旧包 1.0.1 的备份位于 `/var/backups/rbww-system/t032/rbww-20261226T115737Z-Rph3a7sh`。归档 SHA-256 为 `0c62c2ae24b69f4eba3807863585451ec727d04b7ace9f0377d02505867f5378`，`sha256sum -c SHA256SUMS` 和 `pg_restore --list` 通过。
+- 再执行 `sudo apt-get --no-install-recommends --no-remove install ./rbww-system-1.0.2.deb`，APT 仅升级这一包。首装和升级后、迁移前均为服务与定时器 inactive/disabled。两版迁移目标均为 011，新版重跑后 11 行迁移记录含时间戳的摘要不变。自定义 app.env、backup.env 和合成账号的摘要在升级前后逐项相同。
+- 两版均执行 `sudo systemctl enable --now rbww-system.service`。主进程为 `rbww-system` 用户，工作目录 `/usr/share/rbww-system`。环回 HTTP 的 `/healthz`、`/login.html`、登录、本人查询及管理员访问三个受保护页面均为 200。匿名访问账号页跳转登录，匿名行情返回 401。逐字节比对 22 个资源通过，Worker 响应头符合预期，WASM 为 application/wasm。版本查询、带版本的目录摘要、计价签名头和登录后行情通过，目录缺参按预期返回 400。
+- 用安装的 `db/backup/restore.sh` 将旧归档恢复到新空库 `rbww_t032_restore`，合成账号与全部迁移记录相符，2 条操作事件、0 条旧会话、0 条行情快照，运行角色可读行情且无更新权限。补建专用测试库，以 1.0.2 的已安装程序在 18133 运行认证测试，CTest **9/9 通过**，含 postgres-client、auth-http 和模拟行情源的 material-store。
+- 复核命令和脱敏日志在 `tiger:/home/oops/workspace/rbww-system/out/t032/host/`，查看 `01-first`、`02-init`、`03-backup`、`04-upgrade`、`05-restore`、`06-ctest` 和 `07-finish` 对应的 .sh、.log 及 `common.sh`、`db.sh`、`webtest.py`。仅限本次专用路径和新建测试库，首装脚本含现场防冲突检查。不要转发数据库目录、合成凭据或归档。
+- 结束时保留 1.0.2、三个客户端依赖、配置、受限测试数据及归档。已停用新服务和备份定时器，停止专用 PostgreSQL，18132、18133 均已释放。演示进程 PID 601832 仍在 18081，`/healthz` 返回 200。认证用例覆盖普通成员访问账号页返回 403。
+- **未测范围**。两个标签对应相同代码，未验证跨结构或跨业务逻辑升级。未在无源码客体升级，未测兼容降级、卸载重装、安装故障重试、跨日调度、真实 HTTPS 站点、浏览器 OPFS 草稿与换号、整单交互试算、外部真实行情和含行情的恢复。无待排查的必测项失败。按用户调整后的范围交项目经理核对，用户最终确认。
+- 远端复核从 `tiger` 只读查询，OPC 项目主线为 `34fedac`，产品主线为 `c3dd474`。两库任务分支保留在本地，未推送、合入或清理，未在产品原仓库打标签。合入前目标提交和产品合入后最终提交待项目经理核实。
 
 ## 记录样式（不是真实任务）
 
