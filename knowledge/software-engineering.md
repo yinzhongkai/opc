@@ -59,7 +59,7 @@ void reset()
 - 顶层 `CMakeLists.txt` 声明项目和全局构建设置，通过 `add_subdirectory()` 接入模块。各模块目录维护本模块的构建目标、源文件、头文件搜索路径和链接依赖。顶层初始化 CTest，启用 `BUILD_TESTING` 时接入 `tests/`，由测试目录定义并注册测试。
 - 当前模块用 `set(target <目标名>)` 指定目标名，创建目标、设置属性、添加源文件、链接依赖和注册测试时统一引用 `${target}`。链接其他模块时使用其实际目标名。
 - 按目标名、依赖查找、目标定义、目标配置、子目录接入的顺序分组，各组之间空一行。多项头文件搜索路径每行一项。上级已查找到的依赖可直接使用其导入目标。
-- 项目自有的 CMake 项目名、构建目标名和 CTest 测试名使用小写字母和短横线，例如 `sample-app`、`sample-core` 和 `core-smoke-test`。更名时同步更新 CMake 引用和 README 命令。
+- 项目自有的 CMake 项目名、构建目标名和 CTest 测试名使用小写字母和短横线，例如 `sample-app`、`sample-core` 和 `core-smoke-test`。更名时同步更新 CMake 引用、脚本和相关文档中的命令。
 - 在 `CMakePresets.json` 管理构建环境和输出格式。使用 Ninja 并需要逐行输出进度时，在 `debug` 构建预设的 `environment` 中将 `TERM` 设为 `dumb`。
 
 ### HTML、CSS 和 JavaScript
@@ -71,6 +71,8 @@ void reset()
 - 以 Prettier 3.6.2 为格式复现基准，在默认格式选项的基础上指定 `--tab-width 2 --end-of-line lf --single-quote`。格式化范围限于本次改动涉及的网页文件。
 
 ## 验证方法
+
+按根 [AGENTS.md](../AGENTS.md) 的产品仓库规则检查各级目录及安装包中的 README。清理时同步核对链接、构建脚本、安装清单和测试，保留必要的第三方声明。
 
 按变更风险选择检查：局部逻辑用单元测试，边界协作用集成验证，关键用户路径用合适的实际运行检查。测试验证行为与边界，不只镜像实现。修复缺陷时，在有价值的情况下保留可复现该问题的回归检查。
 
