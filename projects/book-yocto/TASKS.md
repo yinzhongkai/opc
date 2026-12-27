@@ -2360,7 +2360,7 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 ## T-020：第 7 章《集成 U-Boot》配套工程、实测与审校
 
 - 负责人：project-manager，负责组织开发、实测与审校并汇总结果。专业分工见下文，writer 根据配套工程实测统一修订，用户负责最终通读确认。
-- 状态：in_review。`ARCH_TIGER` 已同步到 U-Boot 源码、配套补丁和书稿，启动复验通过。用户审校已确认，见 [D-025](DECISIONS.md#d-025第-7-章用户审校确认)。待专业复核及发行核验。
+- 状态：in_review。原第 7 章经 [D-025](DECISIONS.md#d-025第-7-章用户审校确认) 确认。按 [D-029](DECISIONS.md#d-029第-7-章提前采用统一的内存描述) 更新 U-Boot 内存描述，独立构建与启动实测通过，修订稿待用户继续通读及专业复核、发行核验。
 - 授权来源与日期：2026-12-12，用户先要求“先安排各个成员开始审校第7章的内容吧”，随后明确“把第7章的代码啥的，也需要要开发测试下”。
 - 变更类型：feature（从首轮静态审校扩展到配套工程、实测与正文修订）。
 - OPC 开发分支：`feature/book-yocto/t-020-chapter7-review` → `project/book-yocto`。
@@ -2376,7 +2376,25 @@ QEMU=/home/oops/workspace/build-t019-qemu/tmp/work/x86_64-linux/qemu-helper-nati
 - 合并与清理状态：书稿与配套工程均已快进合入 `main`。2026-12-16 核对虎机本地 `chapter7` 的标签对象为 `8e62c8f3b7c35c7a19b40260871784b34e615489`，远程未查到该标签。公开取件和空缓存首建留待发行核验。
 - 合入验证：工程按 U-Boot 板级支持和 TF-A 加载 BL33 整理为 `dd133fe`、`f8c3362`。第 7 章工程文件树与审校时一致。合入后用标准 `runqemu` 复验，BL2 将 BL33 装至 `0x48000000`，BL31 完成交接，串口四条命令执行正常。
 - 阻塞与下一位行动人：项目经理跟踪当前版本的专业复核与发行核验。后续章节涉及的旧回指按相应章节修订安排处理。
-- 更新日期：2026-12-16。
+- 更新日期：2026-12-26。
+
+### 第 7 章同步 U-Boot 预留内存（2026-12-26）
+
+- project-manager，2026-12-26。按 [D-029](DECISIONS.md#d-029第-7-章提前采用统一的内存描述) 调整第 7、8 章衔接，属 T-021 的上游修订。使用已核对的 OPC `feature/book-yocto/t-021-chapter8-review` 与成果物 `feature/t-021-chapter8-review` 工作树，分支和版本见 T-021、D-028。输入书稿分别为 `603a9e244f486acb12bd24eb2fb57cf6bde7948b`、`018dfe08589bcfc1f3fffa13a543ff06ff59af2b`。
+- PM 已核实虎机本地 `chapter7@f8c3362` 只有前两份 U-Boot 补丁。修订版工程以该阶段加当前 U-Boot 追加文件与第三份补丁为准，和当前工作树的 U-Boot 一致。原标签与 D-025 仅对应旧版。保留用户工作树，不切换、覆盖或重打标签。
+- yocto-engineer 在虎机构建区准备保留可复查的第 7 章独立工程快照，不带第 8 章内核及 QEMU 新增内容。核对配方、补丁、正式构建和标准 runqemu 启动，验证新 BL33、控制树、可用内存、重定位和串口命令，以及书稿引用的装载与交接证据。实验记录在虎机原地保存，保护 D-028 工作区及产物。
+- 实测核对通过后，writer 同步两章。第 7 章从配套文件、U-Boot 配置、内存描述、板级初始化到串口观察均匹配新代码。第 8 章精简重复内容，更新相对第 7 章的增量与交接说明。保留已有通读修订。修订完成后交用户继续通读，本次不启动下一轮评审。
+
+#### 第 7 章独立配套工程复验
+
+- project-manager，2026-12-26，已核对 yocto-engineer 的独立构建与标准 runqemu 复验记录，通过后交 writer。实验根目录 `tiger:/home/oops/workspace/build/t020-d029-1226/`。修订版配套工程为其中的 `meta-tiger/`，`candidate.tar` 的 SHA-256 为 `5a6e795b51b1fc90ba94f63bb8df3fbf9a6b4e5e404d4f1e440e397a4a72a1b1`。相对第 6 章新增五个文件、修改一个文件；到第 8 章再新增四个、修改两个，U-Boot 不再变化。三份板级补丁中最后一份与 D-028 相同。
+- 工程沿用 Poky `77d1feb`、meta-arm `0a4b911`，独立配置、离线缓存，未登记 devtool 或 EXTERNALSRC。第一次构建缺少 uninative 缓存而中止，第二次在隔离目录使用已核对的宿主加载器。BitBake 2.8.1 的 1504 项任务全部成功，1442 项无需重跑。QEMU 8.2.7 只含第 7 章需要的两份 tiger 补丁。U-Boot 2024.01、TF-A 2.10.4 均实际编译，BL1、BL2、BL31、BL33、FIP 和第 8 章逐字节一致。首次公网下载、公开版本未验。
+- 核验证据在 `records/`。原稿四条命令见 `lesson.txt`，含控制树的串口见 `normal.txt`。另见 `REPLAY.txt`、`final/build.log`、`trace.gdb.log`、`bytes.log`、`mmu.log`。BL33 180120 字节（`0x2bf98`），装载前同等范围全零，装载后与部署文件一致；FIP 230074 字节，控制树 656 字节，地址 `0x7fb9db40`，分配空间 `0x2a0`。U-Boot 的 1008 MiB 从 `0x41000000` 开始，页表未映射低端预留区。提示符命令及默认启动结果符合预期。三次启动退出正常，原工程、Git 和第 8 章部署保持不变。
+
+#### 第 7、8 章衔接修订
+
+- project-manager，2026-12-26。复验通过后，writer 以本轮两个输入稿为基础完成第 7 章工作树 blob `dbf833cb4ed8811f6ad0f429fb98c205b903dbc1` 和第 8 章 `c9fc8d3c9d421b9d6cf0dfd333e9cefc8830bea6`。第 7 章 §7.1.2 以追加文件中的第三份补丁识别修订版，§7.3 讲解控制树、预留区、实际可用范围计算与内存回写，§7.4 和 §7.5 更新 BL33、控制树大小和重定位示例。第 8 章从修订后的第 7 章接续，沿用 U-Boot 和 TF-A，说明 Linux 侧的预留和交接。
+- PM 核对两版书稿和工程差异、关键数字与交叉引用，保留先前的 GIC 说明和 §8.3.6 删节。尚未提交或发布，两章当前稿均待通读。实际采用的原标签加两处增量及快照见上，下一轮审校另行安排。
 
 ### 第 7 章 §7.5 和 §7.6 通读修订（2026-12-16）
 
@@ -2704,20 +2722,288 @@ runqemu /home/oops/workspace/build/tmp/deploy/images/tiger-aarch64/tfa-image-tig
 
 ## T-021：第 8 章《集成 Linux Kernel》通读稿
 
-- 负责人：project-manager 协调，yocto-engineer 核对实验，writer 修订原稿。
-- 状态：in_review。§8.1.1 已精简，独立配方和官方 Linux 6.6 的实测已写入通读稿。
+- 负责人：project-manager 协调，architect 核对接口，qemu-engineer 负责模型，yocto-engineer 负责集成和实验，writer 修订原稿，reviewer 独立审校。
+- 状态：completed。已按 [D-026](DECISIONS.md#d-026第-8-章接通-gic-和架构定时器) 和 [D-027](DECISIONS.md#d-027第-8-章用-reserved-memory-保留-tf-a-内存) 接通 GIC、架构定时器并为 TF-A 保留内存。按 [D-028](DECISIONS.md#d-028第-8-章统一-u-boot-和-linux-的内存描述) 统一两份设备树的内存描述。按 D-029 衔接修订后的第 7 章。第 8 章通读稿按 [D-030](DECISIONS.md#d-030第-8-章本轮审校通过第-9-章暂缓) 通过本轮用户审校。定稿与发布另行跟踪。
 - 授权来源与日期：2026-12-14 用户确认第 7 章整体结构可用，细节仍在通读，要求先按同样的章节结构和风格更新第 8 章。此项不代表第 7 章定稿。
 - 目标与范围：承接第 7 章的 U-Boot 提示符，依次组织准备工程、配套增量、配置与设备树、内核交接、构建与核验、小结。核对 `virtual/kernel`、`Image`、Linux DTB、模块和可观察的启动阶段，清除旧仓库与占位输出。串口和构建按已验证的范围写明。
 - 输入与依赖：第 7 章工作树 blob `335be330fdb5cf27fca4e40efcc94cb9a359e5b7`、第 8 章旧稿 `9d97fb18a2a2528d727d654ef06c63b2a5eb8661`、[T-020](#t-020第-7-章集成-u-boot配套工程实测与审校)、[D-010、D-013、D-017、D-018、D-023](DECISIONS.md)、A-002 §5、A-003 第 8 章与 X-1、A-004 v0.5、A-005 v0.2。
-- 范围与分支：本轮为第 7 章通读期间相邻章节的书稿预修，沿用当前 OPC `feature/book-yocto/t-020-chapter7-review`、书稿和配套工程的 `feature/t-020-chapter7-review`，不另起一轮功能开发。OPC 目标 `project/book-yocto@0cb0e18227140226b6dde653837e3a3dc756785b`，书稿目标 `main@1e9d98d4617f049470cc5fb6b22659588639f822`。配套工程目标为 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。2026-12-16 按用户要求与第 7 章分开提交并快进合并，`yocto/debug.log` 未纳入提交。
+- 前期修订范围与分支：本章最初为第 7 章通读期间相邻章节的书稿预修，沿用当时的 OPC `feature/book-yocto/t-020-chapter7-review`、书稿和配套工程的 `feature/t-020-chapter7-review`，不另起一轮功能开发。OPC 目标 `project/book-yocto@0cb0e18227140226b6dde653837e3a3dc756785b`，书稿目标 `main@1e9d98d4617f049470cc5fb6b22659588639f822`。配套工程目标为 `main@75875ec9c4c9cbfc49f56f5e831e543aa27a479f`。2026-12-16 按用户要求与第 7 章分开提交并快进合并，`yocto/debug.log` 未纳入提交。
 - 优先级：按本次通读意见先行修稿。
 - 完成条件与确认方式：交付六节可通读正文，核对前后衔接、可运行命令、输出证据、代码块和节号。未覆盖项如实记录。正式配套交付、真实环境复核及用户确认另按定稿要求跟踪。
-- 进展：已按 [D-024](DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66) 加入独立配方和板级文件，通读稿待用户审校。
+- 进展：已按 [D-024](DECISIONS.md#d-024第-8-章用独立配方构建官方-linux-66) 加入独立配方和板级文件。当前书稿和 12 月 16 日合入版本的区别见[首轮统一修订与复核](#第-8-章首轮统一修订与复核2026-12-17)。
 - 成果物仓库合入后的最终提交：书稿 `D:/book-yocto` 的 `main@beab19cf7c19823e1c0500893898ff6cf37c0df0`，工程 `tiger:/home/oops/workspace/meta-tiger` 的 `main@e056d4b039c1ffb43f636168dec682e7a4ca0323`。2026-12-16 已核对两者的本地和远程分支，均与 [WORKSPACE.yaml](WORKSPACE.yaml) 一致。
 - 合入验证：第 8 章内核增量独立于 `chapter7`。整理后文件树与原版本一致。四份补丁在临时副本重放后 17 个文件逐字节一致。离线运行 `bitbake` 核对 `tfa-image` 和 `linux-tiger`，1720 项任务均无需重跑。BL1、FIP、U-Boot、内核和设备树五个部署文件的摘要与实验记录一致。
-- 成果与验证证据：[第 8 章通读稿与实验记录](artifacts/README.md#第-8-章书稿与内核实验)。在 `/home/oops/workspace/build` 构建 `linux-tiger`，生成 `Image`、`tiger.dtb` 和 `loop.ko` 的 RPM。第 7 章固件经 `booti` 进入 Linux 6.6.0，停在架构定时器初始化。12 月 14 日的隔离实验仅保留为历史证据。
-- 阻塞与下一位行动人：项目经理跟踪专业复核及用户通读。需复核中断控制器、架构定时器及后续启动范围。冷下载、模块实际加载和根文件系统挂载未验证。第 9、10、11、14、15 章旧引用留各章修订时处理。
-- 更新日期：2026-12-16。
+- 前期证据：[第 8 章通读稿与实验记录](artifacts/README.md#第-8-章书稿与内核实验)。12 月 15 日的架构定时器故障和 12 月 14 日的隔离实验只作历史记录。
+- 当前稿：`11931fe`，上游为[第 7 章修订版](#第-7-章同步-u-boot-预留内存2026-12-26) `dbf833c`。本轮两处意见已处理。第 9 章等用户明确通知再启动。后续各章的旧引用留各章修订时处理。
+- 更新日期：2026-12-27。
+
+### 第 8 章整理 QEMU 设备初始化和镜像头示例（2026-12-27）
+
+- 用户要求将 CPU、UART 等设备的创建过程封装成函数，并对齐 §8.4.2 中 `Image` 头的行尾注释。沿用 T-021 现有分支和 D-026 的接线，保留 D-027 至 D-029 的内存布局。
+- qemu-engineer 在持久源码 `8a83fcc` 上整理 `hw/arm/tiger.c`，保留 `tiger_create_gic()`，把 CPU 和 PL011 的创建分别提取成函数。同步更新配套工程的 QEMU `0003`，重放三份补丁并做模型回归。
+- yocto-engineer 接手新补丁，经正式配方构建，用标准 `runqemu` 核对串口、定时器中断和 Linux 启动位置。writer 根据通过验证的版本同步 §8.3.5，§8.4.2 仅调整空白。项目经理串行协调并复核版本和结果。
+- 用户确认条件：以上两处修改完成后，第 8 章本轮审校通过。按用户随后指示，第 9 章暂不启动，等用户明确通知。
+- 已核实 qemu-engineer 的持久源码提交 `0ce02cfc0fe0b347ddf1844bddba091b0c036ab6` 和配套工程累计补丁 `recipes-devtools/qemu/files/0003-arm-tiger-wire-gicv2-and-timers.patch`，SHA-256 `5faa648649b7dfacaf6381d259a6149d5eef1dbbdce4a8223f5c459ccd033ee1`。从 `567c58e` 顺序重放三份补丁后文件逐字节相符。重构前后固件串口一致，冷启动及复位共 10 次中断、8 项异常输入均通过，见 `tiger:/home/oops/workspace/build/t021-init.Kb6GZd/` 中的 `comparison.log` 和 `replay.log`。
+- yocto-engineer 正式增量构建与系统回归通过。已核对 `tiger:/home/oops/workspace/build/t021-init-system-1227/` 中的 `build.log`、`log/versions.log`、`log/verification.log`、串口和跟踪记录。1851 项任务全部成功，1830 项无需重跑。标准 `runqemu` 启动的 QEMU SHA-256 为 `210dfd3eb05d5007fc39f518480e85b040847467c69d3c5fc3858bc9d158b9fa`。五次启动正常退出，物理定时器中断 61/61 和 62/62，释放的 235792 页无一与 TF-A 预留区重叠，普通串口接管后到达预期的 VFS 停止点。§8.4.2 的镜像头字段未变。
+- writer 完成 §8.3.5 和 §8.4.2 的修订，工作树 blob 由 `c9fc8d3c9d421b9d6cf0dfd333e9cefc8830bea6` 更新为 `11931febadb8b52b2af68b6e5c753fe45dec8991`。project-manager 已比对新旧正文。三次调用与 `hw/arm/tiger.c` 一致，GIC 的 12 条说明保留。10 行汇编的指令、操作数和注释分别从第 5、13、33 列起，原注释与指令未变。其余小节无改动。
+- 通读稿完成，用户确认条件已满足。此轮仅在 QEMU 持久源码追加本地提交，三处项目仓库保留在原分支，未合入或发布。后续定稿需另行核验公开取件和空缓存首建。第 9 章未启动。
+
+### 第 8 章统一两份设备树的内存描述（2026-12-26）
+
+- project-manager，2026-12-26。按 [D-028](DECISIONS.md#d-028第-8-章统一-u-boot-和-linux-的内存描述) 接续本轮工作，沿用 D-027 同一分支与在途版本。已复核工程 `feature/t-021-chapter8-review@f8c3362`、`main@e056d4b` 和上次三份文件摘要，`sources/u-boot` 为 `devtool@9b3865d` 加既有改动，Linux 源码已有 D-027 改动。书稿当前实际工作树 blob `3612bc15f51aa08a14c382bb5157c7141a0ffe59` 与上次索引有差异，保留用户最新通读修改，禁止整章回退。
+- yocto-engineer 仅在第 8 章现有工程内同步修改 `sources/u-boot` 和 `meta-tiger` 补丁，使控制树和 Linux 树对 1 GiB 物理内存及 TF-A 的 16 MiB 区域描述一致。实际启动时从控制树取得预留区并排除，核对 DRAM、bank、MMU、重定位、LMB、Linux 入口及低端保护。保持第 7 章历史、既有 Linux 预留机制、非任务文件不变，不提交、不推送。
+- 原构建目录正式 BitBake 构建及标准 runqemu 验证。核对 FIP、BL33、控制 DTB 与工作 FDT，证明两棵树均为全 DDR 加预留区，U-Boot 和 Linux 的分配不会覆盖 BL31。复核普通串口、GIC 和定时器、VFS 停止点。证据存虎机新目录，保留之前各轮证据，仅记录所需摘要和教学示例。
+- 工程通过并由 PM 核对后，writer 仅更新当前第 8 章，替换两棵树起点不同的旧说明，交代控制树与可用内存的区别。更新相关代码、地址、尺寸、命令、示例与小结，保留此前无关修改。
+
+#### 控制设备树验证和通读要求
+
+- project-manager 核对 yocto-engineer 实施和验证结果，2026-12-26。工程通过。U-Boot `arch/arm/dts/tiger.dts` 与 `board/emulation/tiger/tiger.c` 改动整合进原第 8 章 `0003-arm-tiger-preserve-linux-memory-node.patch`，SHA-256 `2a5cad9d54651c2cf91c5e522a54f08a2973865c6eda794970a88544ccf43461`。保留关闭内存回写的配置。前两份补丁和 Linux 工程未改。BitBake 1851 项全部成功，其中 1832 项无需重跑。
+- 两份设备树均声明 1 GiB 及相同的 TF-A 预留区。U-Boot 从控制树校验范围，设置 gd，沿用默认的 `dram_init_banksize()`。重定位前后 DRAM bank 都从 `0x41000000` 开始，容量 1008 MiB。EL2 页表 505 个有效叶描述符均未映射预留区，LMB 记录低端预留。10 组异常配置均在重定位前停止。Linux 入口 FDT 和 D-027 逐字节相同，释放的 235792 页与保留区重叠 0 页，物理定时器中断 37/37、35/35，普通串口正常，到达预期的 VFS 停止点。
+- 实测记录在 `tiger:/home/oops/workspace/build/t021-control-1226/log/`。PM 就地核对工程、`mmu-check.log`、`pages-check.log`、`check-irq.log`、`edges.log`、`normal.serial.log` 与 `final.entry.dtb`，校验清单通过。FIP 230074 字节，BL33 为 180120 字节，区间上界 `0x4802bf98`。控制树位于 `0x7fb9db40`，文件与头部长度 `0x290`（656 字节），`bdinfo` 的 `fdt_size` 为对齐后的 `0x2a0`（672 字节）。Linux DTB 仍为 1336 字节。
+- 用户在工程验证期间提出去掉 §8.3.6。writer 在本轮统一删除独立小节及其交叉引用，§8.5.2 仅按本次真实执行的任务说明构建，保留此前配置列表与 GIC 说明。
+
+#### 控制树更新与小节精简
+
+- project-manager，2026-12-26。工程实测通过后，writer 更新工作树书稿至 `018dfe08589bcfc1f3fffa13a543ff06ff59af2b`。§8.3.4 用同一段 DTS 说明两个内存节点及 U-Boot 可用范围计算，§8.5.6 分别查看控制树和工作树，§8.4～§8.6 同步 FIP、BL33、控制树及教学示例。删除 §8.3.6 及原回指，§8.5.2 对应本次 U-Boot 与 TF-A 构建日志。
+- 作者自查标题、章节引用、代码块、命令、输出及之前的通读意见。PM 核对当前工作树版本、内存与镜像地址、旧数值和删节引用。未改第 7 章或已发布标签，不改变通读状态。
+
+### 第 8 章按代码顺序说明 GIC 初始化（2026-12-26）
+
+- project-manager，2026-12-26。按用户确认的文字，writer 将 §8.3.5 首个 `tiger_create_gic()` 代码块后的三条说明改为十二条，逐项说明设备创建、属性设置、初始化、寄存器映射与中断接线。已核对其余内容与 `5f2a3f6` 一致，当前书稿工作树 blob `1b18b4ef4e1ed63477cfbe10e8a3e07da36a9715`。
+
+### 第 8 章为 TF-A 保留内存（2026-12-26）
+
+- project-manager，2026-12-26。按 [D-027](DECISIONS.md#d-027第-8-章用-reserved-memory-保留-tf-a-内存) 接续本章。OPC `feature/book-yocto/t-021-chapter8-review` 与目标 `project/book-yocto` 同为 `0acd82e`，书稿 `feature/t-021-chapter8-review` 与 main 同为 `beab19c`，书稿工作树 blob `6ac72f5a9eb75844764e8abaa65e600b257fe56d`。工程通过实测前不改书稿。
+- 版本核对。PM 已确认 `tiger:/home/oops/workspace/meta-tiger` 当前同名成果物分支 HEAD 为 `f8c3362`，main 和 github/main 均为锁定的 `e056d4b`。现有工作树含 main 的机型、配方、defconfig 和已验证的第 8 章三处变化，三份变更摘要匹配 12 月 22 日归档。按现有工作树接续这轮修改，保留分支、索引、用户文件及同任务未提交修改，不更改历史。正式合入前需另行对齐分支。独立 Linux 源码为 `85fa6f8a`，U-Boot 的 devtool 源码有第 7 章既有修改。
+- yocto-engineer 负责在原目录更新 `sources/linux-tiger` 和 `meta-tiger` 中的 DTS 补丁，按需同步 U-Boot 源码及板级配置补丁。沿用 `/home/oops/workspace/build`、官方 Linux 6.6、BitBake、标准 `runqemu`，验证配方实际构建，无外部源码替代。保留其他源码和旧证据，不提交、推送或合入。
+- 验证要求。核对两棵源码和部署文件，检查 U-Boot 的内存修正开关及实际影响；核查 `bdinfo`、工作 FDT、内核入口收到的最终 FDT、内核识别的 16 MiB 保留区及未被纳入普通可分配内存的证据。保留 BL31、U-Boot、GIC、定时器、普通串口和缺根文件系统时的 VFS 停止点。保存本次命令、日志、文件版本、DTB 长度、地址、内存和示例结果等可复查的证据，交 PM 核对。
+- writer 在 PM 核对实测通过后，更新 §8.3.4 及所有受影响的工程说明、内存图、构建核对、串口输出、示例和小结。核对前后章节和实验结果，保留其他通读意见。PM 维护记录和索引。
+
+#### 工程验证与交稿依据
+
+- project-manager 核对 yocto-engineer 实施与实测结果，2026-12-26。工程通过，交 writer 修稿。已更新 `sources/linux-tiger`、`sources/u-boot` 的板级文件及 `meta-tiger` 工作树。Linux 设备树补丁 SHA-256 为 `1275a79873225d97101383d20b814ec5809c480854a695ef22f6fef2004cde66`，U-Boot 追加文件为 `b9a8c5db954de8e2de9e5d5810ba66082041345d025fa1666c54c8a062496021`，新增 `0003-arm-tiger-preserve-linux-memory-node.patch` 为 `85e81a835649623e46211ca9b882f51d85d6286455813bd5eaf19f40bdb2eee1`。补丁重放与持久源码、正式构建树一致。BitBake 2.8.1 共 1851 项全部成功，1804 项无需重跑，无有效 EXTERNALSRC。BL2、BL31 和 U-Boot 控制设备树保持原样，FIP 229746 字节，其中 BL33 与部署文件一致，179792 字节。
+- 对照。原 U-Boot 在 `booti` 后把 Linux 的内存节点改成从 `0x41000000` 开始的 1008 MiB。仅在 tiger_defconfig 禁用 `CONFIG_ARCH_FIXUP_FDT_MEMORY` 后，`bdinfo` 仍为 1008 MiB。Linux 入口 `0x42000000` 处从 X0 指向的 `0x7fb95000` 读回最终 FDT，确认 1 GiB 与 16 MiB 保留区均在。部署 DTB 1336 字节（`0x538`，SHA-256 `732733f44012c89dbbf3f57d36529b0770653f3b3efcd924672ddb14be6fc642`），搬移缓冲区 `0x3538` 字节，末字节 `0x7fb98537`，入口 FDT 总长 4096 字节。
+- 验证。PM 已复核 `log/before.entry.dts`、`final.entry.dts`、`final.gdb.log`、`normal.serial.log`、`pages-check.log` 与启动、IRQ 记录。低 16 MiB 的 memblock 标志为 0x4，其余 1008 MiB 为 0。启动时实际交给页分配器的 252 批共 235792 页，最低地址 `0x41000000`，与预留区重叠 0 页。串口 `943168K/1048576K`。两轮物理定时器中断 176/176、89/89。普通串口接管，六次新固件启动均到达本章预期的 VFS 缺少根文件系统停止点。未验证用户空间。
+- 实验目录 `tiger:/home/oops/workspace/build/t021-reserved-1226/`，原始结果在 `log/`，归档 `t021-chapter8-reserved-memory-raw-20261226.tar.gz` 的 SHA-256 为 `1b974c2e368dcc95c7b92e8f827e4d706f5aa5f383131417e11d650f67f27cd4`。自动审批未授权把完整日志归档复制到 OPC，原地保存并复核。书稿只取教学所需示例。
+
+#### 通读稿更新
+
+- project-manager，2026-12-26。上述验证通过后，writer 更新第 8 章至工作树 blob `5f2a3f657d656ff6ba1ec71f523f8ee2036a02ba`。§8.1.2 列出相对第 7 章的八个工程文件，§8.3.4 说明完整 DDR、预留区、BL31 常驻和虎板禁用内存回写的依据，§8.4～§8.6 更新重新打包的 FIP、设备树搬移、内核交接和启动示例。
+- 作者核对了 76 行 DTS、22 个 Bash 代码块、12 条 U-Boot 命令与实测记录。PM 复核版本、内存和地址表、控制设备树、内核日志、首批页帧、启动终点和工作树差异。保留用户通读状态。书稿、配套工程和本轮 OPC 记录均未提交、未推送。未作公开版本取件或全新构建目录的独立复现。
+
+### 第 8 章通读时改写 §8.3.4 开头（2026-12-26）
+
+- project-manager，2026-12-26。按用户两次通读意见，writer 从第 7 章的控制设备树引出 Linux 所需的中断控制器类型和接线，并分段说明 DTB 部署与交接。已核对此节开头以外的内容不变，当前书稿工作树 blob `6ac72f5a9eb75844764e8abaa65e600b257fe56d`。
+
+### 第 8 章通读时精简 §8.3.3（2026-12-26）
+
+- project-manager，2026-12-26。按用户意见，writer 删去 §8.3.3 末尾重复说明部署文件名为 `tiger.dtb` 的一句。已核对其余内容逐字节不变，当前书稿工作树 blob `ad526551f50c356038a2e7197e763a2a1bf7bc8a`。
+
+### 第 8 章 Linux 持久源码（2026-12-26）
+
+- project-manager，2026-12-26。用户要求将内核源码也放入 `sources`。沿用 D-013、D-024、D-026 及第 7 章持久源码的方式，由 yocto-engineer 在 `tiger:/home/oops/workspace/sources/linux-tiger` 单独保存可编辑的官方 Linux 6.6 和第 8 章设备树改动，与 `build/tmp/work-shared/tiger-aarch64/kernel-source` 核对。保留已有内容，不启用外部源码覆盖，不改变构建、配套仓库、书稿或其他源码目录。
+- PM 核对时目标目录尚不存在。工程 `feature/t-021-chapter8-review` 的实际 HEAD 为 `f8c33620276366db018e0e69cc383b613e10bb25`，`main` 仍为 `e056d4b039c1ffb43f636168dec682e7a4ca0323`。当前 `recipes-kernel/linux/` 未跟踪，已逐项核对工作树配方及 defconfig 与 main 一致，DTS 补丁的 SHA-256 为 `2b93910467c7856256dfdc65224c142053389503888ee8e76bc18ccf2eeb0d4b`，与 12 月 22 日实验归档一致。仅从已核实的本机缓存和补丁导出，保留现有分支与工作树，后续工程操作前另核对版本差异。
+- 已完成。yocto-engineer 在指定目录建立独立本地 Git 仓库，`feature/t-021-chapter8-review` 的两次提交依次为官方 Linux 6.6 发布包 `8ada130ddc55bfa178335faccdce3ec3d7cc316b` 和 tiger 板级补丁 `85fa6f8a394b12dbaa9e8642433cfa918ab23551`。核对原版 81,766 个条目与归档一致，打补丁后 81,768 个文件和符号链接与构建源码内容一致，未共用硬链接。构建树独有 11 个补丁管理及版本文件。
+- PM 复核上述提交、工作树干净、无远端、补丁可反向检查，`arch/arm64/boot/dts/Makefile`、`tiger/Makefile` 和 `tiger/tiger.dts` 与构建树逐字节相同。未启用 `EXTERNALSRC`，未重新构建，未更改 `meta-tiger` 或书稿。
+
+### 第 8 章通读时对齐配置项与说明（2026-12-26）
+
+- project-manager，2026-12-26。按用户两次通读意见，writer 先将 §8.3.2 的说明改为 9 条（`d22be9d`），再将 §8.3.1 的说明改为 11 条。已逐项核对配置名、取值与顺序，代码块和其余正文不变。当前书稿工作树 blob `53538573d3a1c971b4a004c14a0e7803a0854629`。
+
+### 第 8 章通读时精简模块说明（2026-12-26）
+
+- project-manager，2026-12-26。按用户要求，writer 删除 §8.3.1 对内核模块和 `.ko` 文件的解释句，保留加载和卸载配置项的作用。已核对其余正文逐字节不变，书稿工作树 blob `072212a70922aea5ee5c33b2a018226d98ab4c04`。
+
+### 第 8 章通读时调整 §8.3.1（2026-12-24）
+
+- project-manager，2026-12-24。按用户意见，writer 将串口选 `y` 和回环块设备选 `m` 的原因分别移至对应配置项上方的注释，删除原段落。已核对 11 条配置和其余正文均未变，配套工程未改。书稿工作树 blob `2ee4bcee6a1c232aaf24cb6b02918c68203da8be`。
+
+### 第 8 章通读时精简 §8.2（2026-12-24）
+
+- project-manager，2026-12-24。按用户要求，writer 在 `23b87be` 上删除 §8.2.1 延后查询的提示句，再将 §8.2.3 的摘要核对和下载提示改为 `sha256sum` 命令上方的两行 Bash 注释。已核对两次修改均仅涉及指定内容，命令和示例输出不变。当前书稿工作树 blob `e1716147929c578895d1d4ca9facce9ece267a0c`。
+
+### 第 8 章通读时精简 §8.1.2（2026-12-24）
+
+- project-manager，2026-12-24。用户要求删除 §8.1.2 末尾从“在主机上核对这六条路径。”至“再回来看 Linux 源码和生成的配置。”整段。writer 在 `92f4b97641090b93141e1a5117903c115b09ba34` 上仅做这处删节，保留文件树和三条说明，检查后文无变量依赖，直接衔接 §8.2。沿用本任务分支和原实验记录。
+- writer，2026-12-24。仅删去原稿第 45～68 行，保留目录树和三条说明，直接衔接 §8.2。后文无相应变量依赖，其余正文逐字节一致，`git diff --check` 通过。新工作树 blob `23b87beff076c80304903b3722b12d3b39607933`。
+
+### 第 8 章接通 GIC 和架构定时器（2026-12-22）
+
+- 授权及分支。用户要求直接补齐 GIC 和 timer，消除原故障并在本章说明。继续本轮 OPC `feature/book-yocto/t-021-chapter8-review`（目标 `project/book-yocto@0acd82e`）。成果物均为 `feature/t-021-chapter8-review`。书稿 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md` 基于 `main@beab19c`，当前工作树 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`。配套工程 `tiger:/home/oops/workspace/meta-tiger` 由项目经理从干净的 `main@e056d4b039c1ffb43f636168dec682e7a4ca0323` 建立同名成果物分支。项目锁定版本与本地目标分支和跟踪引用一致。保留同任务在途变更、用户文件和 `yocto/debug.log`。
+- 实施。按 D-013、D-015、D-023、D-024、D-026 串行在虎机实际开发验证，使用 `/home/oops/workspace/build` 和已有源码。architect 先依据 A-005 §3、§4 和锁定源码核对单核 GIC、计时器接口及验证方法。qemu-engineer 核对并在 `/home/oops/workspace/sources/qemu-system-native` 开发，保留历史，新增独立模型补丁交付到 `meta-tiger`。yocto-engineer 核对接口、登记补丁、补齐 Linux DTS 和必要配置，按需处理固件集成，去掉开发态覆盖后正式构建。模型问题退给原作者。
+- 验收。标准 `runqemu`，沿用 BL1 → BL2 → BL31 → U-Boot → `booti` → Linux，保留第 7 章功能。验证 Linux 正确识别 GIC、架构定时器并通过时间初始化，另取真实中断投递与处理证据，记录后续实际停止点，保留命令、源码与产物版本、串口及复验证据。禁止用绕过故障、模拟日志或仅检查驱动配置代替运行验证。单核范围，不展开 NAND、多核或完整用户空间。
+- 书稿与评审。功能通过后 writer 按 D-017、D-018 修订第 8 章，在 §8.3 说明接线及设备树，§8.5.8 用正常启动和验证替换故障分析。同步核准取件、构建、示例、交叉引用与小结。原稿的入口、文件数、长度、地址和输出仅可按新证据保留。以作者交稿的同一新版本，由 architect 核对中断及启动链，reviewer 独立审校改动与证据，任何修订须待同轮意见收齐。
+- 每人按顺序在本节末尾、首轮统一修订标题之前追加本人署名记录，注明日期、依据、准确版本、范围、结果、未覆盖项和下一步。每次交接由项目经理核对，所有成员依次执行。工程和书稿均不合入、不发布。
+
+#### architect 接口核对
+
+- `book-yocto / architect`，2026-12-22。按 D-026、A-005 v0.2 §3～§4 只读核对`tiger` 的 `meta-tiger@e056d4b039c1ffb43f636168dec682e7a4ca0323`、QEMU 8.2.7 `9dc70a6e842049361fb0bd0c0e37a59fad497b5d`、TF-A 2.10.4、Linux 6.6.0。可交接，未改工程或书稿，未构建或实测。
+- **交 qemu-engineer**。TIGER 在 Kconfig 选 `ARM_GIC`，保留单核 A53、EL3/EL2 和 24 MHz CNTFRQ。`TYPE_ARM_GIC` 取 `revision=2, num-cpu=1, num-irq=64`（含内部 32）。MMIO 0/1 与 Linux `reg` 依次为 GICD `0x08000000/0x1000`、GICC `0x08010000/0x2000`（含 DIR），输出 0/1 接 CPU0 IRQ/FIQ。见 `hw/intc/arm_gic_common.c:gic_init_irqs_and_mmio`、`hw/arm/virt.c:812–846`。
+- 按 `arm,armv8-timer` 顺序列 `GTIMER_* → INTID / GIC 输入 / DTS`，`SEC → 29 / 61 / <1 13 0x104>`、`PHYS → 30 / 62 / <1 14 0x104>`、`VIRT → 27 / 59 / <1 11 0x104>`、`HYP → 26 / 58 / <1 10 0x104>`。本配置 PPI 输入为 `32 + INTID`，CPU0 高电平。PL011 `0x09000000` 合并输出 0 接输入 0（SPI0、INTID 32、`<0 0 4>`）。
+- GIC 的 `has-security-extensions`、`has-virtualization-extensions` 均建议关闭，Linux 启用复位 Group 0 走 IRQ，无安全隔离。保留 BL31 → 非安全 EL2h，预计无需改 TF-A。若开启安全扩展，现有 BL31 未配置非安全 Group 1，须补安全侧分组、使能和路由。见 `arm_gic.c:gic_cpu_ns_access`、`bl31/bl31_setup.c:65–120`。
+- **交 yocto-engineer**。Linux `tiger.dts` 根设 `interrupt-parent = <&gic>`，`arm,cortex-a15-gic` 声明 `interrupt-controller`、`#interrupt-cells = <3>`、`#address-cells = <0>`。按上述接线，timer 读 CNTFRQ，保留 UART 两个时钟引用。现有 `.config` 已开 GIC、架构定时器和 PL011 控制台。标准 `runqemu` 回归至 `=>` 和 `booti 42000000 - 46000000`，保留 earlycon，用 `console=ttyAMA0,115200` 替换 `keep_bootcon`，核对控制台接管、GIC、24 MHz、通过 `time_init` 后的实际停点。
+- **真实中断**。若 EL2 入核、EL1 运行且 EL2 可用，按 `el2_setup.h:51–56`、`arm_arch_timer.c:1377–1388` 预计选 PHYS（INTID 30）。同批产物复跑，用 `-trace` 记录 `arm_gt_update_irq`、`gic_set_irq`、`gic_update_set_irq`、`gic_acknowledge_irq`、`gic_cpu_write`，用 `-d exec,nochain -dfilter` 按本次 `System.map` 限定 `arch_timer_handler_phys` 或 `arch_timer_handler_virt` 和 `tick_handle_periodic`。至少两轮对上置位与撤销、CPU0 IRQ、实际 INTID 应答、处理及 tick 回调、EOIR（分离模式另核 DIR，EOIR 可早于处理）。频率日志单独不足。
+
+#### qemu-engineer 模型交付与验证
+
+- `book-yocto / qemu-engineer`，2026-12-22，按 D-015、D-026 及本轮架构交接完成模型验证。虎机 `/home/oops/workspace/sources/qemu-system-native` 的 QEMU 8.2.7 从 `9dc70a6e842049361fb0bd0c0e37a59fad497b5d` 新建 `feature/t-021-chapter8-review`，本地提交 `8a83fcc527cd37d2247332202d41152cc241541a`，工作树干净。同名分支的 `meta-tiger@e056d4b039c1ffb43f636168dec682e7a4ca0323` 仅新增未提交的 `recipes-devtools/qemu/files/0003-arm-tiger-wire-gicv2-and-timers.patch`，SHA-256 `661a4f4b3e6533ade3d32cc71b5d7cce17139c129f34e59acf9bf9dd2aac5153`。
+- **接线**。Kconfig 选择 `ARM_GIC`，单核 GICv2 共 64 个 INTID，关闭 GIC 安全和虚拟化扩展，IRQ/FIQ 接 CPU0。实查 GICD `0x08000000/0x1000`、GICC `0x08010000/0x2000`。按上表，SEC、PHYS、VIRT、HYP 分别接 INTID 29、30、27、26，PL011 合并输出接 SPI0（INTID 32）。保留 24 MHz CNTFRQ、UART 时钟和地址。
+- **补丁与实测**。证据在 `tiger:/home/oops/workspace/build/t021-gic.DbZwxA/`。首次误选已含 Tiger 的基线，改用首次引入前的 `567c58eece70b92056342c4eda5ff7f1072a6a4b`。依次应用 0001、0002 后三文件与旧配方展开树一致，再应用 0003 后与本次源码逐字节一致（`replay.log`）。用现有构建的编译及链接参数在独立目录重编板型并重链（`cc.cmd`、`link.cmd`）。EL3 测试固件 `irq.S` 冷启动和 QMP `system_reset` 后均通过，四路定时器及 UART TX 共 10 次中断逐次核对置位、CPU0 IRQ 异常、IAR 应答、撤销和 EOIR（`irq.trace`、`check-trace.log`）。同一验证版用已部署 BL1 和 FIP 经 BL31 非安全 EL2h 交接到 U-Boot 2024.01 的 `=>`（`firmware.cmd`、`firmware.serial`）。
+- **交 yocto-engineer**。请在 0002 后登记 0003，按上述接口更新 Linux DTS，隔离开发态覆盖后正式构建并用标准 `runqemu` 验证。本轮只做模型级测试，Linux 通过 `time_init()`、实际选用的 PPI、内核处理函数与 tick 回调、串口接管和后续停点待联调取证。
+
+#### yocto-engineer 正式构建与 Linux 中断验证
+
+- `book-yocto / yocto-engineer`，2026-12-22。按 D-010、D-023、D-024、D-026 和本轮两份交接，目标为沿用第 7 章固件，经标准 `runqemu` 和 `booti` 通过 `time_init()`，验证真实定时器中断及普通串口接管。**本阶段通过**。书稿输入为上列 `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`，未改稿。
+- **候选工程**　虎机 `/home/oops/workspace/meta-tiger` 的 `feature/t-021-chapter8-review@e056d4b039c1ffb43f636168dec682e7a4ca0323` 加未提交的三处差异。保留上方 0003 原件，在 `recipes-devtools/qemu/qemu-system-native_8.2.7.bbappend` 的 0002 后登记它，追加文件 SHA-256 `3b18ad8d74a951ceb056b18956e7b1c0837d4d3f873fce40a42b397725e5e27b`。更新 `recipes-kernel/linux/linux-tiger/0001-arm64-dts-add-tiger.patch`，SHA-256 `2b93910467c7856256dfdc65224c142053389503888ee8e76bc18ccf2eeb0d4b`。Linux DTS 共 66 行，根引用 GICv2，按上方接线列 GICD/GICC、四路 PPI、PL011 SPI0，保留两路 24 MHz UART 时钟引用，定时器读 CNTFRQ。正式展开的 QEMU 三文件逐字节匹配 `8a83fcc527cd37d2247332202d41152cc241541a`。与第 7 章 `f8c3362` 比共六条路径（两改四增，含未跟踪的 0003），只取 `e056d4b` 不能复现。
+- **构建**　虎机 `/home/oops/workspace`，Poky `77d1feb37e280733684ae8a9449fb031d5d7ff40`，meta-arm `0a4b911d9fd63ab29c4532a907fae3282dbdcfe4`，BitBake 2.8.1，`poky`、`tiger-aarch64`、`package_rpm`。执行 `source /home/oops/workspace/poky/oe-init-build-env /home/oops/workspace/build`，`E=$PWD/t021-gic-timer-1222`。仅用 `mask.txt` 所示临时 `BBMASK` 屏蔽旧 QEMU workspace 追加，核对 `-e` 无有效 `EXTERNALSRC` 后执行 `bitbake -R "$E/chapter8-qemu.conf" qemu-system-native tfa-image virtual/kernel`，退出 0，1851 项全部成功，1802 项无需重跑。无该旧覆盖时省去 `-R` 和文件名。QEMU 8.2.7 正式应用 0001～0003，同树 helper 与本次构建 ELF 的 Build ID 一致，helper SHA-256 `1f750ea5cb570eaba86710b94789304df2fa867b7d95a2255927a4d21e9278b4`。配置、TF-A 2.10.4 的 BL1/FIP、U-Boot 2024.01 和启动配置的前后摘要一致。
+- **内核及部署**　`virtual/kernel` 选 `linux-tiger`，PV 为 6.6，沿用有旧产物的目录，构建前后 `KERNEL_VERSION` 均为 6.6.0。11 条配置全部命中，`.config`、`Image` 字节与上轮相同。唯一模块 `loop.ko` 在归档及 `kernel-module-loop-6.6.0-6.6-r0.tiger_aarch64.rpm` 中均可核实。部署的 Image、DTB 与编译目录逐字节一致。Image 4,438,024 字节，头字段依次为 0、`0x490000`、`0xa`。DTB 1,190 字节（`0x4a6`），SHA-256 `e5223d9acbccc53d7c66253010390b7cf7889d51d4a6e3c60ffb1e651b02f352`，见 `kernel-check.log`、`decompiled.dts`、`after.sha256`。
+- **读者启动**　`normal.cmd` 和 `normal.uboot.cmd` 为可照录的实跑命令。沿用 §8.5.5 的 `tfa-image-tiger-aarch64.qemuboot.conf nographic nonetwork` 和两个只预装数据的 loader。BL1 → BL2 → BL31 → U-Boot，`run bootcmd` 返回 `No boot media configured`。改用 `setenv bootargs earlycon=pl011,mmio32,0x09000000 console=ttyAMA0,115200 loglevel=8 panic=0`，执行 `booti 42000000 - 46000000`。DTB 加 `0x3000` 共 `0x34a6`，搬至 `0x7fb95000`，末字节 `0x7fb984a5`。独立复跑 `entry.trace` 实见非安全 EL2h 的 U-Boot 入口 `0x48000000`、Image 入口 `0x42000000`（未搬移），后者 X0 为 `0x7fb95000`，随后在 `0x422ec068` 见非安全 EL1h。
+- **普通串口与终点**　`normal.serial.log` 第 159～162 行实见 `gic_handle_irq`、分离 EOI/Deactivate 和 `arch_timer: cp15 timer(s) running at 24.00MHz (phys).`。第 187～194 行 `ttyAMA0` 启用、`pl11` 退出、切到 `arch_sys_counter`。串口显示的 Linux IRQ 13 与 SPI0 的 INTID 32 分属不同编号。第 200 行停在 `Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)`。普通、入口和两次 IRQ 追踪均到达该处，均用 Ctrl+A 再按 x 退出，宿主返回 0。保留 TF-A 既有勘误警告。未提供根文件系统，未验证用户空间、Linux 串口收发中断、多核或 NAND。
+- **定时器实证**　两次冷启动对照同批 `System.map`，只计首次进入 `panic` 前的事件，完整核对 **57/57、66/66** 次。以 `irq1.prepanic.trace` 第 32～53 行为例，物理 PPI 14 置位，CPU0 在 EL1 接 IRQ，GICC_IAR 读 `0x1e`，先写 EOIR，进入 `arch_timer_handler_phys`（`ffffffc080212b20`）后撤销电平，执行 `tick_handle_periodic`（`ffffffc08009d1f4`）和 `tick_periodic`，最后向 DIR 写 30。两次均经过 `time_init`、`console_init`、`rest_init`。见 `irq.events`、`symbols.map`、`irq1/irq2` 各自的命令、原始追踪及 `check-irq.log`。次数随运行时序变化。
+- **交接**　[精简原始证据](artifacts/work-records/t021-chapter8-gic-timer-raw-20261222.tar.gz) SHA-256 `f928652546b1e585005a3534031567c4770e273ff766732703d7bad7598d2d1e`，含 `READ-ME.txt`、变量、任务、实际 argv、完整串口、入口与首次 panic 前追踪。完整构建和追踪留在 `tiger:/home/oops/workspace/build/t021-gic-timer-1222/`。请项目经理核对候选后交作者更新取件、接线、构建、地址、启动及小结。工程 `git diff --check` 通过，辅助 QEMU 源码干净，未提交、合入或发布。
+
+#### writer 接通 GIC 和架构定时器后的正文修订与自查
+
+- `book-yocto / writer`，2026-12-22。按 D-026 和本轮三份交接，在 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md` 的 `feature/t-021-chapter8-review@beab19cf7c19823e1c0500893898ff6cf37c0df0` 上接续工作树稿 `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`。交付未提交的工作树 blob `2cc0d4477fafc8e27c0dff94b3ccf91cb7f1fd38`，文件 SHA-256（CRLF）`28e59c5656bf24bbbfe88f7505555a07cd01c1dd96be6832d85f721e8b8deeed`。
+- §8.1～§8.3 保留三条 Git 查询。只读核对 `tiger:/home/oops/workspace/meta-tiger` 同名分支 `e056d4b` 加本轮三处未提交改动，三文件摘要与两位工程成员记录一致。实查相对第 7 章两改四增的六条路径、补丁登记和两个兼容标识。按随书工程已就位写，未把基线当作可单独取用的新版。§8.3.5 对照 QEMU `8a83fcc` 与 66 行 DTS 解释 GICv2、四路 PPI、PL011 和两个 24 MHz 时钟，保留 11 行配置，重编说明顺延至 §8.3.6。
+- §8.4～§8.6 按[本轮实测归档](artifacts/work-records/t021-chapter8-gic-timer-raw-20261222.tar.gz)（SHA-256 `f928652546b1e585005a3534031567c4770e273ff766732703d7bad7598d2d1e`）同步三目标构建、1190 字节 DTB、缓冲区 `[0x7fb95000, 0x7fb984a6)`、启动参数和输出。无开发覆盖时用普通命令，实测主机以 `-R` 仅隔离旧 QEMU 追加。分开标明 `entry.trace` 的寄存器、普通串口的物理定时器与控制台接管、另次 IRQ 追踪。§8.5.8 和小结改为 VFS 缺根文件系统的实际停点，后接主机制作 UBI 镜像。
+- 自查通过。回读与预期逐字节一致，6 节、25 小节、35 处节号回指、91 个围栏块、地址表、旧文扫描及 `git diff --check` 通过。21 个 Bash 块单独和串联合并运行 `bash -n`，启动参数与 11 条 U-Boot 命令对上 `normal.cmd`、实际 argv 和 `normal.uboot.cmd`。35 组文本示例逐行比对本轮归档、主机实读及第 7 章回顾用的 `original.vars`。合并 DTS 节选与补丁逐行一致。用 `symbols.map` 复核两份首次 panic 前的追踪，INTID 30 经应答、EOIR、物理定时器处理、节拍回调至 DIR 共 57/57、66/66 次。四份串口均到达 VFS 停点。
+- 本轮未改工程或其他章节，未重跑构建和启动，未验证无覆盖环境的独立重建、公开取件、Linux 串口收发中断、多核、NAND、根文件系统挂载成功或用户空间。请项目经理固定上述工作树稿交 architect 和 reviewer 依次复核。
+
+#### project-manager 交稿核对
+
+- project-manager，2026-12-23。已复查虎机三份改动摘要、模型中断记录及系统归档。抽核的串口行与追踪显示，Linux 已正常驱动架构定时器并接管控制台，VFS 尝试挂载根文件系统。书稿工作树 blob `2cc0d4477fafc8e27c0dff94b3ccf91cb7f1fd38`，已核对六节层级及引用、地址上界和过时故障文字。按本轮安排，architect 和 reviewer 依次复核此版本，书稿保持不变。
+
+#### architect GIC 与定时器复核
+
+- `book-yocto / architect`，2026-12-23，**pass**。按 D-023、D-024、D-026 和本轮交接复核第 8 章工作树 blob `2cc0d4477fafc8e27c0dff94b3ccf91cb7f1fd38` 的 §8.3.5、§8.5.8 及启动主线。工程为 `meta-tiger@e056d4b039c1ffb43f636168dec682e7a4ca0323` 加[12 月 22 日归档](artifacts/work-records/t021-chapter8-gic-timer-raw-20261222.tar.gz) `changes.sha256` 所列三处改动，QEMU 源码 `8a83fcc527cd37d2247332202d41152cc241541a`。归档内 73 项摘要均通过。
+- `versions-and-wiring.log`、`decompiled.dts` 与正文拼回的 66 行 DTS（blob `267864a46e1e6a54a9a633c32027509ad91834a6`）相符。GICD/GICC、四路 PPI、PL011 SPI0 均对应，串口 Linux IRQ 13 与 INTID 32 已区分。系统计数器和 UART 各为 24 MHz，250 Hz 的标称节拍为 4 毫秒、96000 个计数。
+- `entry.trace:1–39` 证实 U-Boot 与 Image 在非安全 EL2h 分别进入 `0x48000000`、`0x42000000`，后见 EL1h。1190 字节 DTB 加 `0x3000` 后缓冲区为 `[0x7fb95000, 0x7fb984a6)`，入口 X0 指向起点。按 `symbols.map` 逐次复算两份 `irq*.prepanic.trace`，首次 panic 前 **57/57、66/66** 次均见 CPU0 在 EL1 接 IRQ、IAR 读 30、EOIR、`arch_timer_handler_phys`、撤线、`tick_handle_periodic`、DIR 写 30（例 `irq1.prepanic.trace:32–53`）。
+- `normal.serial.log:159–200` 与追踪相互印证，已通过时间初始化，`ttyAMA0` 接管，四次均因无根文件系统停在 VFS `unknown-block(0,0)`。本轮仅复核本地归档和正文，未 SSH、重建或复跑，未验证 Linux 串口收发中断、NAND、用户空间及公开取件。交同版独立审校。
+
+#### reviewer GIC 与定时器复核
+
+- `book-yocto / reviewer`，2026-12-23，**revise**。定向复核书稿工作树 blob `2cc0d4477fafc8e27c0dff94b3ccf91cb7f1fd38`，工程按 `e056d4b` 加 12 月 22 日归档 `changes.sha256` 三项。D-026 功能证据通过，正文有一处回指需改。
+- **R8-004 · 局部需修，writer，L833～845**。第 4 章 L20～28 只用 `devtool find-recipe` 查配方，L517～557 引入的是 `meta-tiger` 正式追加，未设置 L843 所说的“第 4 章的外部源码目录”。两个追加同名，误停正式追加会丢失三份板型补丁。请改为“若自行启用了 QEMU 外部源码”，按 `mask.txt` 点明只隔离实测机的 `/home/oops/workspace/build/workspace/appends/qemu-system-native_8.2.7.bbappend`。复核时保留 L405～416 的正式追加，确认 `S` 在构建树内、无有效 `EXTERNALSRC`、`SRC_URI` 末尾仍有 0001～0003。
+- **核验**。归档 73 项摘要、六条工程路径、21 段 Bash 语法、三目标任务顺序、1190 字节 DTB、`normal.cmd` 和 11 条串口命令均吻合。按 `symbols.map` 逐次核对两份 `irq*.prepanic.trace`，57/57、66/66 次 INTID 30 均经应答、EOIR、物理定时器处理、节拍回调和 DIR。L1263～1324 与普通串口相符，`ttyAMA0` 接管后停在 VFS，现已衔接第 9 章 L9。
+- 本轮只核正文及本地证据，未 SSH 或重跑。L21 以新版配套就位为前提，公开取件、无开发覆盖的独立重建尚待核验。未验证 Linux 串口收发中断、NAND、挂载成功或用户空间。第 9 章 L527～529、624 的旧节号和内核仓库假设留该章修订。
+
+#### project-manager 安排 R8-004 的局部修订与复核
+
+- 2026-12-23。两位成员已提交意见。writer 仅修订 `2cc0d44` 的 §8.5.1 关于外部源码覆盖的两段，按 R8-004 区分工作区和正式追加。其余内容保持不变，追加本人回复和新版本。由 reviewer 在同一新稿对照原文和 `mask.txt` 定向复核 R8-004，核实没有改变受评技术内容并署名记录。
+
+#### writer 回应 R8-004
+
+- `book-yocto / writer`，2026-12-23。已修订 §8.5.1 第 843、845 行，去掉第 4 章误引。按 `mask.txt` 说明实测机使用 `-R` 和 `BBMASK` 仅隔离开发工作区追加，保留 `meta-tiger` 的同名正式追加和三份补丁。未启用外部源码时按原命令操作。
+- 第 8 章工作树 blob 从 `2cc0d4477fafc8e27c0dff94b3ccf91cb7f1fd38` 更新为 `92f4b97641090b93141e1a5117903c115b09ba34`，文件 SHA-256（CRLF）`3af4358cddc648bfc990377ddc0a29b1feb982db7bfbb6267c16521a0c1d155e`。逐行字节比对仅这两行变化，`git diff --check` 通过。复查本地归档 `qemu-system-native.vars` 的 `S`、`EXTERNALSRC` 和 `SRC_URI`，未 SSH 或重跑，原实测范围不变。交 reviewer 定向复核 R8-004。
+
+#### reviewer 最终复核 R8-004
+
+- `book-yocto / reviewer`，2026-12-23，**pass，R8-004 已解决，可交用户通读**。未提交书稿 blob `92f4b97641090b93141e1a5117903c115b09ba34` 相对 `2cc0d44` 仅 §8.5.1 L843、845 两行变化。已去掉第 4 章误引，未自行启用外部源码的读者可直接沿用正文命令。
+- 对照 12 月 22 日归档，`build-commands.txt` 的查询和构建均使用 `-R`。`mask.txt` 在两条同名路径中只匹配开发工作区追加，保留 §8.3.5 的正式追加。`qemu-system-native.vars`、`.post` 及 `qemu-patch.log` 确认 `S` 位于构建树内，无有效 `EXTERNALSRC`，三份补丁按 0001～0003 顺序应用。本次仅静态复核这两行，沿用上轮 D-026 核验和未覆盖范围，未 SSH、重建或复跑。
+
+#### project-manager 汇总 GIC、定时器和书稿交付
+
+- project-manager，2026-12-23。架构复核通过，独立审校提出的 R8-004 已由作者修订并获原审校人复核通过。已比对修订前后全文，最终工作树 blob `92f4b97641090b93141e1a5117903c115b09ba34` 只对 `2cc0d44` 的 §8.5.1 两行作了澄清，技术正文及实验依据未变。见[书稿与实验记录](artifacts/README.md#第-8-章书稿与内核实验)。
+- 两轮中断追踪、四次启动及串口接管支持 D-026 的本章目标。未提供根文件系统，未验收 NAND、用户空间或 Linux PL011 收发中断。虎机实测用临时配置隔离既有开发覆盖，保留用户配置。工程与书稿尚未合入或推送，交付前须再核对远端和公开配套取件。
+
+### 第 8 章首轮统一修订与复核（2026-12-17）
+
+- 用户要求先按各成员意见修改第 8 章，沿用第 6、7 章框架，再由用户通读。本次顺序以新指示为准，保留下方 12 月 16 日的原始评审记录。只改第 8 章书稿和相应协作记录。
+- 书稿 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md` 从 `main@beab19cf7c19823e1c0500893898ff6cf37c0df0`（原 blob `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`）进入 `feature/t-021-chapter8-review`。OPC 沿用 `feature/book-yocto/t-021-chapter8-review`。项目经理已核对两仓库及配套工程的本地、远程基线。保留本任务在途记录和未跟踪的 `yocto/debug.log`。
+- 依据 [四位成员的原审意见](#第-8-章第-1-轮专业交叉评审与独立审校2026-12-16)和同一组 12 月 15 日归档，writer 统一处理 A8、Y8、Q8、R8 各项，按工程准备、配套改动、板级代码、启动交接、构建与验证、小结组织，核对节号、示例输出及前后衔接。作者在下方记录处理回复、自查、版本与未覆盖项。
+- 项目经理补核。在 `tiger` 的 `/home/oops/workspace/meta-tiger` 确认 `main@e056d4b039c1ffb43f636168dec682e7a4ca0323` 相对 `chapter7` 新增三个文件并修改机型配置。令 `DEPLOY=/home/oops/workspace/build/tmp/deploy/images/tiger-aarch64`，实读 `wc -c` 得到 Image 4438024 字节、tiger.dtb 804 字节。`od -An -tx8 -j 8 -N 24 -w24 --endian=little "$DEPLOY/Image"` 输出 `0000000000000000 0000000000490000 000000000000000a`，Image SHA-256 为 `85c71fa7afade72c1513047b9216126b5c4efd5ac5d3a841bfcac68ff960d4c1`。
+- 复核和用户通读均以修订稿 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3` 为准。yocto-engineer 核对 Y8 及版本接续，architect 核对镜像头、交接与后章边界，qemu-engineer 核对预装和定时器解释，reviewer 独立核对 R8、读者操作顺序与体例。各自在下方署名，注明版本、依据、范围、结论、遗留项。复核期间书稿不变。
+
+#### writer 统一修订与自查
+
+- writer，2026-12-17。按用户本轮先修订再通读的安排，已保存 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`。书稿 `feature/t-021-chapter8-review@beab19cf7c19823e1c0500893898ff6cf37c0df0`，原 blob `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`，新工作树 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`，文件 SHA-256 `724ddb300e1336998c128e932549d5907c68b146bf533f301eb6abc770994377`。本稿交相关成员复核，未提交。
+- **R8-001、Y8-001**　§8.1.1 保持第 7 章三条命令。§8.1.2 从干净的第 7 章工程取配套远端 `origin` 的 `main`，检出并核对 `e056d4b039c1ffb43f636168dec682e7a4ca0323`，保留原构建目录。只读核对 tiger 上 `chapter7@f8c3362` 到该提交的四条路径、机型新增两行和四文件摘要。§8.2.1 只回看 `original.vars`，§8.5.1 初始化后首次实查按 `build1.vars` 选中 `linux-tiger`。已静态核对读者操作顺序，未另做远程取件或切换。
+- **Y8-002、Y8-003**　§8.3.5 对照 Poky `77d1feb` 的 `base.bbclass` 和 `kernel.bbclass`，分清重跑解包先清空 `${B}`、保留编译目录时 Kbuild 复用中间文件、sstate 恢复任务结果。§8.5.2～8.5.4 将配方版本和内核版本分组核对，说明缺少工作目录或原生工具时可查部署文件及模块归档，按条件跳过目录比对和 RPM 包内查询。
+- **A8-001、R8-002**　§8.4、§8.5.3、§8.5.6～8.5.7 结合 `layout.log`、U-Boot 2024.01 源码和串口区分三种依据。只读重查已部署的 `Image`、`tiger.dtb` 摘要和 `od` 输出，三个小端字段为 `0`、`0x490000`、`0xa`，文件与预留区上界分别为 `0x4243b808` 和 `0x42490000`。串口 `md.l` 只核魔数，入口 `0x42000000`、`x0` 传 `0x7fb95000` 及 `x1`～`x3` 为零由源码和本次输入推得，未采样寄存器。
+- **Q8-001**　§8.5.8 对照板型补丁、反编译的 Linux 设备树、`time.c` 和 `arm_arch_timer.c`，解释 CPU 的 `cntfrq` 与驱动保存的 `arch_timer_rate`。缺少架构定时器节点，驱动没有完成初始化，取值仍为零。区分 PL011 轮询输出与尚未接通的 GIC、定时器 PPI。
+- **A8-002、R8-003、项目经理汇总**　按第 6、7 章重组开篇、六节和叙述式小结，补齐关键函数上下文，拆分查询与串口操作，去掉重复输出引语、缓存计数和宿主退出状态。§8.6 收在 Linux 6.6.0 的 `time_init()`，尚未尝试挂载根文件系统。第 9 章只衔接主机制作 UBI 镜像。其旧根挂载报错、内核仓库与占位版本、过期节号及板上存储前提留本章之外复核，未改后章。
+- **自查与边界**　6 节、24 个小节、80 个代码块、31 处节号引用和地址图已核对。20 段 Bash 分段及合并 `bash -n` 通过。按 [12 月 15 日内核归档](artifacts/work-records/t021-chapter8-linux-tiger-6.6-raw-20261215.tar.gz)及实读镜像头核对 29 组示例、117 个非空行，复算镜像头与地址，核对配方、配置、DTS、两个装载器实参和九条 U-Boot 命令。与[同日第 7 章复验](artifacts/work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz)对照，QEMU、启动配置、BL1、FIP、U-Boot 五项摘要一致。书稿 `git diff --check` 通过。作者未重跑构建或启动，未实测冷下载、改补丁重编、仅恢复缓存、模块安装与加载、中断投递、板上存储和根挂载。
+
+#### yocto-engineer 复核
+
+- `yocto-engineer`，2026-12-17，**pass**。定向复核书稿 `beab19c` 上的工作树 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`，Y8-001～003 均已解决。依据配套工程 `e056d4b`、上轮源码核对及 12 月 15 日内核归档。
+- **Y8-001**　L21～55、63～70、659～696 从第 7 章 `f8c3362` 接续，取回并核对本章提交和四项差异。`linux-dummy` 仅回看 `original.vars`，初始化后首次查询选中 `linux-tiger`，13 行与 `build1.vars` 的筛选结果一致。
+- **Y8-002、003**　L409～427 已按 Poky `77d1feb` 的 `kernel.bbclass` L182 区分重跑解包先清空 `${B}`、保留编译目录时 Kbuild 增量编译及 sstate 恢复。L760～910 明确缺少工作目录或原生工具时跳过相应比对、包内查询，仍可查部署件与模块归档。配方和 defconfig 摘要与 `final.sha256` 一致，抽核 14 组 52 行输出及 `layout.log` 头字段均相符。
+- 本次仅静态复核相关改动，未另行取件、切换、构建、启动或实测改补丁重编、仅恢复缓存与模块加载。
+
+#### architect 复核
+
+- `architect`，2026-12-17，**pass**。定向复核书稿 `beab19c` 上的工作树 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`，沿用工程 `e056d4b` 的源码核对和 12 月 15 日归档。
+- **A8-001 已解决**。L474、551～552、650～651、833～846、994 与项目经理的 `od` 实读、`layout.log` 原始头及 `boot.serial.log` 一致。小端字段 `0`、`0x490000`、`0xa` 复算得文件及预留区上界 `0x4243b808`、`0x42490000`。`md.l` 只查魔数。由 `booti`、`br x4` 路径和 DTB 搬移日志推得 `x4=0x42000000`、`x0=0x7fb95000`、`x1`～`x3` 为零，已注明未采样寄存器。
+- **A8-002 第 8 章衔接已解决**。L1077～1122、1136 与 `decompiled.dts`、串口及 Linux 6.6 `arm_arch_timer.c`、`time.c` 相符。正文已区分 CPU `cntfrq` 与驱动保存的频率，收在 `time_init()` 的 panic，接续主机制作 UBI 镜像。第 9 章旧回指留该章修订。本轮未重跑构建或启动，未验证中断、板上存储及根挂载。
+
+#### qemu-engineer 复核
+
+- `qemu-engineer`，2026-12-17，**pass，Q8-001 已解决**。定向复核书稿 `beab19c` 上的工作树 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`，沿用工程 `e056d4b` 的首轮源码核对及 12 月 15 日内核归档。
+- L941～962 的两项 `loader` 与 `boot.argv.json` L17～20 一致，按原始字节预装 `Image` 到 `0x42000000`、Linux DTB 到 `0x46000000`，均省略 `cpu-num`，保留 BL1 复位入口。九条 U-Boot 命令及 55 行非空串口摘录与 `boot.uboot.cmd`、`boot.serial.log` 逐项吻合。
+- L1077～1122 与 `decompiled.dts`、板型补丁 L140～154 及 Linux 6.6 `arm_arch_timer.c` L73、1073～1075、1460～1461 相符。CPU 已设置 `cntfrq`，Linux DTB 缺架构定时器节点，驱动保存的 `arch_timer_rate` 仍为零，触发 `time_init()` 的 panic。已说明 PL011 使用 24 MHz 时钟并轮询输出，板型尚缺 GIC 和定时器 PPI 连接。本轮未重跑构建或启动，未验证中断投递及根挂载。
+
+#### reviewer 复核
+
+- `reviewer`，2026-12-17，**pass，可交用户通读**。定向复核 `beab19c` 上未提交的书稿 blob `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`。六节顺序、分步对照输出和叙述式小结承接第 6、7 章，31 处节号引用均可定位。
+- **R8-001 已解决**。L11～70、659～696 保留三条命令，补齐从 `f8c3362` 取到并核对 `e056d4b`、比较四文件和沿用构建目录的步骤。旧值只回看 `original.vars`，初始化后首次查询的 13 行与 `build1.vars` 一致，选中 `linux-tiger`。L409～427 已按上轮核对的 Poky `77d1feb` 区分解包清空 `${B}`、保留目录时的增量编译和 sstate 恢复。
+- **R8-002 已解决**。L833～846 的 `od` 与 PM 实读一致。从 12 月 15 日 `layout.log` 独立解得 `0`、`0x490000`、`0xa`，复算预留上界 `0x42490000`。L651、994 区分源码推算和串口魔数读回。
+- **R8-003 本章衔接已解决**。L1077～1136 与 `boot.serial.log`、`artifacts.log` 一致，停在 `time_init()`，下一章先在主机制作 UBI 镜像。第 9 章 L9、624～628、715 的旧挂载报错、仓库和占位版本仍待该章修订。本轮未另行取件、切换、重编或启动，未验证中断、板上存储及根挂载。
+
+#### project-manager 复核汇总
+
+- project-manager，2026-12-17。已核对四位成员复核的工作树版本与当前稿一致，均为 `ea2f5359c243e364cc1b3b66a661c7c54ca6e5d3`，本章各项复核均通过。第 8 章保留六节，§8.1.1 三条命令和九条 U-Boot 命令未变，代码块闭合、节号引用及内存图上界已复核。等待用户通读，尚未定稿。
+- 此次按原实验记录和部署文件复核，未重跑构建与启动。第 9 章仍需从本章停止位置接续，处理旧根挂载报错、旧内核仓库和占位版本。
+
+### 第 8 章第 1 轮专业交叉评审与独立审校（2026-12-16）
+
+- 授权与版本。用户要求“继续评审第8章吧”。project-manager 依 D-007、D-010、D-018、D-024 组织。受评书稿为 [第 8 章](artifacts/README.md#第-8-章书稿与内核实验)，路径 `D:/book-yocto/yocto/task09-8-集成LinuxKernel：让板子_活过来_.md`，`main@beab19cf7c19823e1c0500893898ff6cf37c0df0`，blob `0b7744ad9e718e770f78ab534abb3a8a85f5ea93`。第 7 章以同一提交中的正文为准。本轮使用12 月 15 日作者自查所对应版本，原稿保持不变。
+- 配套工程为 `tiger:/home/oops/workspace/meta-tiger` 的 `main@e056d4b039c1ffb43f636168dec682e7a4ca0323`。PM 已核对两仓库本地与远程头、正文 blob 和变动的四个工程文件摘要。以 [Linux 6.6 构建与串口记录](artifacts/work-records/t021-chapter8-linux-tiger-6.6-raw-20261215.tar.gz) 和 [第 7 章交接复验](artifacts/work-records/t020-chapter7-arch-tiger-raw-20261215.tar.gz) 为准。12 月 14 日的旧配方实验仅供追溯。
+- 评审分支。上一轮已合入并清理。本轮只更新 OPC 评审记录，`feature/book-yocto/t-021-chapter8-review` 从 `project/book-yocto@0acd82ed5c65bbdfb5767c3a52c5b09e4dbc65a3` 建立。成果物仓库保持 `main` 只读，不涉及新的成果物分支。书稿仓库未跟踪的 `yocto/debug.log` 不参与评审。
+- 依次由 architect 核对 §8.3～8.5 的配置、启动契约、地址、设备树、架构定时器与后续章节依赖，yocto-engineer 核对 §8.1～8.3、§8.5 的配方、元数据、构建与模块包，qemu-engineer 核对 §8.3～8.5 的模型、预装、串口和停止条件，reviewer 独立审校全章的事实、证据、可复现性及前后章衔接。工程成员核对 writer 的书稿，自己实现的代码仅作自查。用户同期通读，PM 汇总。
+- 完成条件。各成员只在下方本人小节署名写入日期、实际依据、范围、未覆盖项、结论（`pass`、`revise` 或 `blocked`）。问题按 A8、Y8、Q8、R8 前缀编号，给出位置、依据、影响、修改建议和原稿责任人。沿用本轮指定版本与可追溯的实测证据，区分已验证步骤、未覆盖项和新功能。成员与用户意见到齐后再由 writer 统一修订，相关成员按改动复核；本轮不改稿、不开发、不发布。
+
+#### architect 评审
+
+- `architect`，2026-12-16，**pass**。书稿 `beab19c`（第 8 章 blob `0b7744a`，第 7 章 `603a9e2`）、工程 `e056d4b`。核对 §8.3～8.6、12 月 15 日两份归档及虎机实际配置和源码。第 8 章读者主线无架构阻断项。本轮未重跑构建或启动。
+- **实测与复算**。第 7 章 `fip.log`、`bin-after.sha256` 与第 8 章 `protected.sha256`、`boot.argv.json`、`boot.uboot.cmd` 和 `boot.serial.log` 支持原 BL1/FIP 启动、BL2 装入 BL33 到 `0x48000000`、两个 loader 仅预装数据及九条串口命令。按 `layout.log` 原始头复算，`text_offset=0`、`flags=0xa`、`image_size=0x490000`，`booti 42000000 - 46000000` 保留已对齐入口 `0x42000000`。文件和预留区上界分别为 `0x4243b808`、`0x42490000`。Linux DTB 从 `0x46000000` 搬至 `[0x7fb95000,0x7fb98324)`（含 `0x3000` 余量），与控制树 `0x7fb9dbe0` 分开。串口可见 Linux 6.6.0、内存范围、命令行及 PL011 早期输出。
+- **A8-001 · 非阻断建议，writer，L515～516、596～597、913～928**。`md.l` 只读了魔数。建议点明头字段来自部署文件，入口、`x0` 及 `x1`～`x3` 由源码推导，避免误读为寄存器采样。已核对 U-Boot `.config` L196、1219、`arch/arm/lib/image.c` L70～75、`bootm.c` L315～328 和 `arch/arm/cpu/armv8/transition.S` L13～30。
+- **已知限制，L286～288、398、997～1038**。`artifacts.log` 确认驱动内建，`decompiled.dts` 有串口固定时钟，缺定时器和 GIC 节点。QEMU `0001-arm-add-minimal-tiger-machine.patch` L140～154 设有 `cntfrq`，未接 GIC 和定时器 PPI。结合 Linux `timer-probe.c` L44 和 `arch/arm64/kernel/time.c` L60～66，日志支持无成功探测、取不到有效频率而 panic。宿主退出 0。中断投递、根挂载及模块加载均未验证。
+- **A8-002 · 后章衔接，writer，§8.6 L1046～1050**。保留本章终点。第 9 章 L3～13、305、429～456、527～529 尚沿用根挂载失败、`ubifsload`、预置 MTD/UBI 配置、NAND 空节点及旧 §8.10。修订第 9 章时从 `time_init()` 停止接起，先讲主机制作镜像。板上挂载需先验证定时器、中断和存储链路，现有板型还拒绝直接 `-initrd`（上述 QEMU 补丁 L111～112）。
+
+#### yocto-engineer 评审
+
+- `yocto-engineer`，2026-12-16，**revise**。核对 writer 稿 `beab19c`（blob `0b7744a`）§8.1～8.3、§8.5，依据工程 `e056d4b`、Poky `77d1feb`、Linux 6.6 源码及本轮指定的两份 12 月 15 日归档。本人交付的工程和实测仅作依据。
+- **Y8-001 · 读者主线，writer，L40、50～62、605～646**。L40 已要求四个新文件就位，L50 又请读者“再用同一条命令查一次”，随后展示旧值。归档 `original.vars` 的 `linux-dummy` 来自加配方前，本版同机型会直接得到 `build1.vars` 的 `linux-tiger`。建议将 L50 改为回看上一章查询摘录，实际操作放在 §8.5.1 初始化后，保留 §8.1.1 三条命令，无需切回旧版。
+- **Y8-002 · 构建机制，writer，L400～408**。L407 关于 Kbuild 复用中间文件的条件容易被套用到本例。Poky `base.bbclass` L142、159 将本地补丁校验纳入取件签名，解包在其后。该 `kernel.bbclass` L182 将 `${B}` 列入 `do_unpack[cleandirs]`。建议点明改补丁后若实际重跑解包，会先清空编译目录，不能据此期待只重编 DTB。另述编译目录保留时的 Kbuild 增量行为与 sstate 命中。
+- **Y8-003 · 非阻断建议，writer，L707～717、770～782、812～825**。本次 `rpm.log` 及实际目录均支持 `$KWORK/recipe-sysroot-native/usr/bin`。建议在 L707 补充，若只恢复部署件且缺少编译目录或原生工具，可先做部署文件和模块归档检查，跳过依赖工作目录的比对及 RPM 查询。
+- **核验与边界**　配方、defconfig、DTS 节选摘要匹配。实查 `run.do_compile` L150～157、203～204，`Image` 和 DTB 同属编译任务，模块另编。`conf.c` L793～809、842～845 与配置解释相符。L631～643 与筛选结果一致，构建前后版本、路径、`loop.ko` 及 RPM 输出可追溯，`pkgdata` 确认 `kernel-module-loop-6.6.0` 提供 `kernel-module-loop`。本轮未重跑构建或启动，未验证冷下载、仅恢复缓存、模块安装或自动加载。
+
+#### qemu-engineer 评审
+
+- `qemu-engineer`，2026-12-16，**pass**。审阅 writer 稿 `beab19c` 的 §8.3～8.5（blob `0b7744a`）及第 7 章衔接（`603a9e2`）。对照工程 `e056d4b`、12 月 15 日两份归档及虎机源码，QEMU 范围内读者主线无阻断项。本轮未重跑构建或启动。
+- **预装与入口，L428～439、865～886、913～974**。第 7 章 `fip.log`、`bin-after.sha256` 与第 8 章 `protected.sha256` 对上 BL1、FIP 和 U-Boot。`boot.argv.json` L17～20 的两项 `loader` 均用 `force-raw=on`，省略 `cpu-num`，分别预装 `Image@0x42000000` 和 `tiger.dtb@0x46000000`，保留地址 0 的 BL1 复位入口（QEMU `9dc70a6` 的 `hw/core/generic-loader.c` L50～54、93～105、156～158）。`boot.serial.log` L30～51、88～126 按 LF 计行，依次可见 BL2 装入 BL33、BL31 指定非安全 EL2h 入口 `0x48000000`、U-Boot 核对魔数和树头、`booti` 搬树到 `0x7fb95000` 及 Linux 首行。九条命令与串口摘录均吻合。内核入口与寄存器的证据边界同 A8-001。
+- **已知限制，L384～398、947～974、997～1038**。`decompiled.dts` L33～45 的两个时钟引用指向同一 24 MHz 源。串口 L125～126 证实 `pl11` 在 `0x09000000` 以 MMIO32 启用早期控制台。板型补丁 `0001-arm-add-minimal-tiger-machine.patch` L140～154 只接轮询串口，缺 GIC、UART IRQ 和定时器 PPI。串口 L157～171 记录定时器探测失败、panic 和退出，`boot.exit` 的 0 属于宿主。普通串口中断、定时器中断投递及根挂载均未验证。
+- **Q8-001 · 非阻断建议，writer，L1026～1028**。两处频率容易混淆。建议补一句，板型已设置 CPU 的 `cntfrq`，Linux DTB 缺架构定时器节点，驱动未初始化，`arch_timer_get_rate()` 读到的驱动变量仍为零。可对照上述补丁 L140 和 Linux 6.6 `drivers/clocksource/arm_arch_timer.c` L73、1073～1075、1460～1461。
+
+#### reviewer 独立审校
+
+- `reviewer`，2026-12-16，**revise**。通读 `beab19c` 第 8 章（blob `0b7744a`），对照第 7 章定稿、第 9 章草稿及 12 月 15 日两份归档。只读核对虎机 `meta-tiger@e056d4b` 四文件摘要与 `final.sha256` 一致。以下修订归 writer。
+- **R8-001 · 主线需修，L19～40、50～62、605～646，与 Y8-001 一并处理**。实查 `chapter7@f8c3362` 到本版新增配方、配置种子和补丁，机型文件增加两行。两版干净时 `status --short` 都无输出。停在前版的读者缺文件，已取得本版的读者照 L50 查询又得不到旧值。保留 §8.1.1 三条命令，在 §8.1.2 指明本章配套取件位置和版本，保留上一章构建目录。把 L50 改为回看 `original.vars` 的历史摘录。验收时从第 7 章接入，四文件就位后首次查询在 §8.5.1 初始化后执行，应得到 `build1.vars` 的 `PN="linux-tiger"`，无需切回旧版。
+- **Y8-002 · 表述需修，L400～408**。实查 Poky `77d1feb` 的 `base.bbclass` L142、159 与 `kernel.bbclass` L182。请明示本例改补丁后若重跑解包会先清空 `${B}`，分开讲保留编译目录时的 Kbuild 增量与 sstate 恢复。
+- **R8-002 · 非阻断建议，L460～462、515、768、913～927**。依 `layout.log` 从偏移 8 按小端读三个 64 位数，得到 `0`、`0x490000`、`0xa`。可在核对文件长度处补这一读法，便于读者复算预留上界和入口。串口只读了镜像魔数，证据边界同 A8-001。
+- **实测范围**。配方和 defconfig 节选拼合后摘要吻合。构建、部署与 RPM 示例可由 `build1.log`、`artifacts.log`、`rpm.log` 核对。两章 helper、启动配置、BL1、FIP、U-Boot 摘要相同，`boot.cmd`、`boot.uboot.cmd` 与正文启动参数和九条命令一致。`boot.serial.log` 支持 Linux 6.6.0 停在架构定时器初始化，退出 0 属宿主。本轮未重跑，未验证冷下载、仅恢复缓存、模块加载、中断投递和根挂载。
+- **R8-003 · 后章处理，不阻断本章**。同 A8-002，保留 L1050 的停止边界。第 9 章 L9、624～628、715 还假定已到根挂载、要等内核仓库和占位 `SRCREV`。请从 `time_init()` 接起，按 D-024 的官方压缩包和层内补丁重核取件及构建依赖。
+
+#### project-manager 汇总与用户通读
+
+- project-manager，2026-12-16。四份意见均已收到。架构与 QEMU 范围通过，Yocto 和独立审校要求修订。本轮结论为 `revise`，适用于书稿 `beab19c` 的第 8 章。PM 对照 `original.vars`、`build1.vars`、`layout.log`、`boot.serial.log` 和下一章开头复核了主要问题。此次未重跑构建或启动。
+- **需修 1（R8-001、Y8-001）**　保留 §8.1.1 三条命令。§8.1.2 说明怎样取得本章对应的 `meta-tiger` 版本，核对三个新增文件和机型配置中的两行设置。`git status --short` 不能区分两个干净版本。§8.2.1 只回顾上一章的 `linux-dummy` 结果。读者在本章环境首次查询应在 §8.5.1 得到 `PN="linux-tiger"`。修后按第 7 章起点核对一次操作顺序。
+- **需修 2（Y8-002）**　§8.3.5 明确区分更改配方补丁后实际重跑 `do_unpack` 时清空 `${B}`、保留编译目录时 Kbuild 的增量行为和直接恢复任务结果三种情况。避免暗示只重编 DTB。
+- **建议**　按 A8-001、R8-002 补镜像头字段读取方法，标明入口寄存器由源码推导。按 Q8-001 说明设置 `cntfrq` 与驱动成功初始化的区别。按 Y8-003 标明哪些步骤需要保留内核编译目录和 RPM 工具。PM 建议沿用第 7 章体例，§8.5.2 精简缓存统计说明，将两条查询分别对照输出，§8.5.8 退出 QEMU 后直接转入小结。
+- **后章衔接（A8-002、R8-003）**　第 9 章 L9 仍写根挂载失败。后续修订从本章 `time_init()` 停止处接续，先核对主机上的 UBI 制作步骤，板上挂载依赖定时器、中断与存储链路另行验证。同步清理旧内核仓库、占位版本和过期节号。
+- **下一步**　用户继续通读同一版本。意见到齐后由 writer 统一处理，说明取舍并交相关成员复核。第 8 章保留 `in_review`，未批准或发布。
 
 ### 第 8 章通读意见（2026-12-15）
 
