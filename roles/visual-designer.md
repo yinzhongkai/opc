@@ -30,6 +30,8 @@ knowledge: [visual-design]
 
 - [visual-design](../knowledge/visual-design.md)
 
+画作空间化项目可通过 `TEAM.roleKnowledge` 补充[二维画作空间化、运镜与交互漫游](../knowledge/spatial-illustration.md)。交付分层遮挡关系、净背景、补绘范围与参考机位对照图，标注原画和推断内容的边界，复核新视角下的风格和比例。
+
 项目采用 AI 生成角色图片时，可通过 `TEAM.roleKnowledge` 按需补充 [ai-character-image-consistency](../knowledge/ai-character-image-consistency.md)。该链接仅说明可选方法，不自动加入成员的有效知识集合。
 
 项目采用可灵制作角色、场景或关键帧时，还可按需补充[可灵主体与关键帧素材](../knowledge/kling-reference-assets.md)，负责参考职责、图像版本与身份/风格检查。视频生成执行仍按制作分工承接。组合与阅读覆盖见[可灵使用记录](../docs/kling-ai-source.md)。

@@ -65,6 +65,7 @@
 | [valuation-and-investment-discipline](valuation-and-investment-discipline.md) | 估值与投资研究纪律 |
 | [video-directing](video-directing.md) | 影视导演与分镜设计 |
 | [video-production-editing](video-production-editing.md) | 视频制作剪辑与后期 |
+| [spatial-illustration](spatial-illustration.md) | 二维画作空间化、运镜与交互漫游 |
 | [visual-design](visual-design.md) | 视觉设计 |
 | [wechat-miniprogram-development](wechat-miniprogram-development.md) | 微信小程序开发 |
 | [wechat-miniprogram-testing](wechat-miniprogram-testing.md) | 微信小程序测试 |

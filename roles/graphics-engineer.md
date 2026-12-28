@@ -28,4 +28,6 @@ knowledge: [software-engineering]
 
 - [software-engineering](../knowledge/software-engineering.md)
 
+空间绘画项目可通过 `TEAM.roleKnowledge` 补充[二维画作空间化、运镜与交互漫游](../knowledge/spatial-illustration.md)。核对场景与相机路线的坐标、时间和视野约定，验证自动播放与手动接管的衔接，提供实时预览和离屏输出的同帧对照及兼容性记录。
+
 身份与技能加载遵循 [会话协议](../SESSION_PROTOCOL.md)，任务、交接与评审遵循 [项目运行协议](../PROJECT_PROTOCOL.md)。
